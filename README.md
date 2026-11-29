@@ -33,6 +33,8 @@ Tested with **ESPHome 2026.10.1**, an ESP32-WROOM-32U DevKit (38 pin) and a **Nu
 | `scatola-esp32-anteprima.png` | Layout preview of the indoor enclosure. |
 | `internal-wiring.png` | Internal wiring of the indoor enclosure: route and length of every wire (power supply PCB, PowerBoost, battery, divider, LED strip, buzzer, JST SM connectors of the plate cables). |
 | `coperchio-logo-anteprima.png` | Lid with the OXID wordmark as a two-colour inlay (`logo_mode`: "inlay" with the `logo_dark` / `logo_accent` parts for a multi-material printer, or "engrave" and paint). On a black lid print `logo_dark` in white; the light box walls are a separate `lightbox` part to print in white. |
+| `doorbell_repeater.yaml` | ESPHome configuration of the doorbell repeater: a second ESP32 (WROOM-32 DevKit, 30 pins, USB powered) with a passive buzzer on another floor that plays the doorbell tune when HA tells it to. Volume and mute from HA. |
+| `doorbell-repeater-case.scad` | OpenSCAD case for the repeater (~56 × 51 × 35 mm): DevKit on ledges with a USB opening, buzzer under the lid behind sound holes, press-fit lid with the OXID wordmark, optional keyholes. |
 | `oxid_logo.scad` | OXID logo in OpenSCAD (wordmark and icon, 2D), used by the lid and the plate. |
 | `esp32-nuki-fingerprint.code-workspace` | VS Code / Studio Code Server workspace: opens the YAML files as plain YAML and declares the ESPHome tags (`!lambda`, `!secret`...), so the editor shows no false "Unresolved tag" errors. |
 | `plate-power-strip.png` | 3V3 / GND distribution strip behind the outdoor plate. |
@@ -144,6 +146,23 @@ nuki_installer_mode:
 ```
 
 Home Assistant entities and texts are in English; the messages on the OLED display are in Italian and can be changed in the display lambda and the `show_msg` calls. Renaming an entity changes its `entity_id` in Home Assistant.
+
+### Doorbell repeater (another floor)
+
+`doorbell_repeater.yaml` on a second ESP32 (buzzer module: VCC → 3V3, GND → GND, I/O → GPIO25; USB 5 V) and this automation in Home Assistant:
+
+```yaml
+alias: Doorbell - repeat upstairs
+triggers:
+  - trigger: state
+    entity_id: event.nuki_fingerprint_doorbell
+    not_from: unavailable
+actions:
+  - action: esphome.doorbell_repeater_ring
+mode: single
+```
+
+The repeater rings at most once every 5 s. "Chime Volume" and "Chime Mute" are kept across reboots (mute it at night from an automation, if you like).
 
 ## Safety
 

@@ -1,0 +1,120 @@
+# ============================================================
+#  DOORBELL REPEATER - ESP32 WROOM-32 DevKit (30 pins) + passive buzzer
+#
+#  A second chime on another floor. When the doorbell of the entrance
+#  node (nuki_fingerprint.yaml) rings, a Home Assistant automation calls
+#  the "ring" action of this node, which plays the same double ding-dong
+#  as the indoor buzzer. See the README ("Doorbell repeater") for the
+#  automation.
+#
+#  Wiring (same "low level trigger" passive buzzer module as the main box):
+#    buzzer VCC -> 3V3   GND -> GND   I/O -> GPIO25
+#  Power: USB 5 V on the board's micro-USB.
+#  Case: doorbell-repeater-case.scad
+#
+#  Home Assistant:
+#    action  esphome.doorbell_repeater_ring          the doorbell tune
+#    action  esphome.doorbell_repeater_play          any RTTTL tune (rtttl: "...")
+#    button  "Ring"                                  test
+#    number  "Chime Volume" (0-100 %, kept across reboots)
+#    switch  "Chime Mute" (e.g. at night; kept across reboots)
+# ============================================================
+
+packages:
+  base: !include common/base_config.yaml
+
+substitutions:
+  dev_friendly_name: "Quarto Piano"    # suffix of the package's diagnostic entities
+  wifi_power_save: "NONE"              # no Bluetooth here: best responsiveness
+  name: doorbell-repeater
+  friendly_name: Doorbell Repeater
+  # Same tune as the indoor buzzer of the entrance node
+  tone_bell: "bell:d=4,o=7,b=100:e,2c,4p,e,2c"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key        # this node's own key (ESPHome dashboard: <host>__api_key)
+  actions:
+    # The doorbell tune (called by the HA automation)
+    - action: ring
+      then:
+        - script.execute: ring
+    # Any RTTTL tune, e.g. rtttl: "beep:d=16,o=6,b=180:c"
+    - action: play
+      variables:
+        rtttl: string
+      then:
+        - if:
+            condition:
+              switch.is_off: chime_mute
+            then:
+              - rtttl.play: { id: chime, rtttl: !lambda "return rtttl;" }
+
+output:
+  - platform: ledc
+    id: chime_out
+    pin:
+      number: GPIO25
+      inverted: true     # "low level trigger" module: the pin idles high
+
+rtttl:
+  - id: chime
+    output: chime_out
+    gain: 50%            # set at boot from "Chime Volume"; 50% = maximum (duty cycle)
+
+script:
+  # mode single + final pause: at most one ring every 5 s, even if the
+  # automation fires several times
+  - id: ring
+    mode: single
+    then:
+      - if:
+          condition:
+            switch.is_off: chime_mute
+          then:
+            - rtttl.play: { id: chime, rtttl: "${tone_bell}" }
+      - delay: 5s
+
+button:
+  - platform: template
+    name: Ring
+    icon: mdi:bell-ring
+    on_press:
+      - script.execute: ring
+
+number:
+  # 100 % here = gain 50 % (the loudest a passive buzzer gets)
+  - platform: template
+    id: chime_volume
+    name: Chime Volume
+    icon: mdi:volume-high
+    unit_of_measurement: "%"
+    min_value: 5
+    max_value: 100
+    step: 5
+    initial_value: 100
+    optimistic: true
+    restore_value: true
+    on_value:
+      - lambda: "id(chime).set_gain(x / 200.0f);"
+
+switch:
+  - platform: template
+    id: chime_mute
+    name: Chime Mute
+    icon: mdi:bell-off
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_on:
+      - rtttl.stop: { id: chime }

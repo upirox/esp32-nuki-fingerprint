@@ -156,7 +156,8 @@ alias: Doorbell - repeat upstairs
 triggers:
   - trigger: state
     entity_id: event.nuki_fingerprint_doorbell
-    not_from: unavailable
+    not_from: [unavailable, unknown]
+    not_to: [unavailable, unknown]
 actions:
   - action: esphome.doorbell_repeater_ring
 mode: single

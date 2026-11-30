@@ -37,8 +37,8 @@ module_x   = 15;    // centre of the metal can, from the antenna end of the PCB
 // Free PCB under the board at each short end, up to the black plastic
 // strip of the pin headers (the ledges go there). Boards are often
 // asymmetric: measure both ends.
-end_free_usb = 5;   // USB end
-end_free_ant = 5;   // antenna end
+end_free_usb = 7.5;   // USB end
+end_free_ant = 4.5;   // antenna end
 usb_w      = 12;    // opening for the cable plug (overmould included)
 usb_h      = 8.5;
 usb_z      = 1.6;   // USB centre above the PCB top

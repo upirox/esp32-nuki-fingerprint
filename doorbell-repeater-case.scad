@@ -27,8 +27,8 @@ use <oxid_logo.scad>
 part = "all";   // [all, base, lid]
 
 /* [ESP32 DevKit (30 pins)] */
-esp_l      = 51.5;  // PCB length (USB end -> antenna end)
-esp_w      = 28.3;  // PCB width
+esp_l      = 51;    // PCB length (USB end -> antenna end), measured
+esp_w      = 27.5;  // PCB width, measured
 pcb_t      = 1.6;
 esp_top_h  = 4.5;   // tallest part above the PCB (USB, buttons)
 module_h   = 3.2;   // ESP32 module (metal can) height above the PCB

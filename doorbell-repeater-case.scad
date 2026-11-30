@@ -13,7 +13,7 @@
 //  wall screw, optional.
 //
 //  MEASURE YOUR BOARD: 30-pin DevKits differ (48-55 mm long). Set esp_l,
-//  esp_w and end_free (free PCB at each end, before the first pin).
+//  esp_w, end_free_usb and end_free_ant (free PCB at each end).
 //
 //  Print: base on its floor, lid outer face down (part = "lid" is already
 //  turned over). PETG or PLA, no supports.
@@ -34,7 +34,11 @@ esp_top_h  = 4.5;   // tallest part above the PCB (USB, buttons)
 module_h   = 3.2;   // ESP32 module (metal can) height above the PCB
 module_x   = 15;    // centre of the metal can, from the antenna end of the PCB
                     // (WROOM-32: ~6.5 mm antenna + half the can; measure it)
-end_free   = 5;     // free PCB at each end, before the first pin: ledges
+// Free PCB under the board at each short end, up to the black plastic
+// strip of the pin headers (the ledges go there). Boards are often
+// asymmetric: measure both ends.
+end_free_usb = 5;   // USB end
+end_free_ant = 5;   // antenna end
 usb_w      = 12;    // opening for the cable plug (overmould included)
 usb_h      = 8.5;
 usb_z      = 1.6;   // USB centre above the PCB top
@@ -92,6 +96,8 @@ bz_x   = in_l - ring_m;                 // buzzer centre: the ring clears the li
 bz_y   = in_w - ring_m;
 hole_x = bz_x - bz_hole_off;
 
+if (min(end_free_usb, end_free_ant) < 2.2)
+    echo("WARNING: less than 2.2 mm free at one end: the ledge there is very thin");
 echo(str("REPEATER CASE: outside ", out_l, " x ", out_w, " x ", box_h + lid_t,
          " mm; inside height ", in_h, " (", wiring, ")"));
 
@@ -117,13 +123,15 @@ module base() {
             }
     }
     // ledges under the two short ends of the DevKit (no pins there)
-    for (x = [esp_x0 + 0.5, esp_x0 + esp_l - end_free + 1.5])
-        translate([x, esp_y0 + 1, -0.01]) cube([end_free - 2, esp_w - 2, pcb_z + 0.01]);
+    led_usb = max(end_free_usb - 1, 1.2);       // 0.5 from the edge, 0.5 from the header
+    led_ant = max(end_free_ant - 1, 1.2);
+    translate([esp_x0 + 0.5, esp_y0 + 1, -0.01]) cube([led_usb, esp_w - 2, pcb_z + 0.01]);
+    translate([esp_x0 + esp_l - 0.5 - led_ant, esp_y0 + 1, -0.01]) cube([led_ant, esp_w - 2, pcb_z + 0.01]);
     // stops: antenna end and buzzer side
     stop_h = pcb_z + pcb_t + 1;
     translate([esp_x0 + esp_l + 0.3, esp_y0 + esp_w/2 - 5, -0.01]) cube([1.5, 10, stop_h]);
-    for (x = [esp_x0 + 1, esp_x0 + esp_l - end_free + 1])
-        translate([x, esp_y0 + esp_w + 0.3, -0.01]) cube([end_free - 2, 1.5, stop_h]);
+    translate([esp_x0 + 0.5, esp_y0 + esp_w + 0.3, -0.01]) cube([led_usb, 1.5, stop_h]);
+    translate([esp_x0 + esp_l - 0.5 - led_ant, esp_y0 + esp_w + 0.3, -0.01]) cube([led_ant, 1.5, stop_h]);
 }
 
 // ---------------- lid (assembly position: on top of the base) ----------------

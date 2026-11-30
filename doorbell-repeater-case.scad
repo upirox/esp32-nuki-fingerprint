@@ -32,7 +32,8 @@ esp_w      = 28.3;  // PCB width
 pcb_t      = 1.6;
 esp_top_h  = 4.5;   // tallest part above the PCB (USB, buttons)
 module_h   = 3.2;   // ESP32 module (metal can) height above the PCB
-module_x   = 8;     // can centre, from the antenna end
+module_x   = 15;    // centre of the metal can, from the antenna end of the PCB
+                    // (WROOM-32: ~6.5 mm antenna + half the can; measure it)
 end_free   = 5;     // free PCB at each end, before the first pin: ledges
 usb_w      = 12;    // opening for the cable plug (overmould included)
 usb_h      = 8.5;

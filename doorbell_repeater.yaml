@@ -29,7 +29,7 @@ substitutions:
   name: doorbell-repeater
   friendly_name: Doorbell Repeater
   # Same tune as the indoor buzzer of the entrance node
-  tone_bell: "bell:d=4,o=7,b=100:e,2c,4p,e,2c"
+  tone_bell: "bell:d=4,o=7,b=150:e,2c,8p,e,2c"
 
 esphome:
   name: ${name}

@@ -109,7 +109,7 @@ substitutions:
   aura_installer_color: PURPLE
   # Doorbell (INDOOR only): double ding-dong. Octave 7 (2-2.6 kHz) is where
   # passive buzzers resonate and sound loudest.
-  tone_bell: "bell:d=4,o=7,b=100:e,2c,4p,e,2c"
+  tone_bell: "bell:d=4,o=7,b=150:e,2c,8p,e,2c"
 
 esphome:
   name: ${name}

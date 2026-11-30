@@ -14,7 +14,7 @@
 #
 #  Home Assistant:
 #    action  esphome.doorbell_repeater_ring          the doorbell tune
-#    action  esphome.doorbell_repeater_play          any RTTTL tune (rtttl: "...")
+#    action  esphome.doorbell_repeater_play          any RTTTL tune (tune: "...")
 #    button  "Ring"                                  test
 #    number  "Chime Volume" (0-100 %, kept across reboots)
 #    switch  "Chime Mute" (e.g. at night; kept across reboots)
@@ -50,16 +50,17 @@ api:
     - action: ring
       then:
         - script.execute: ring
-    # Any RTTTL tune, e.g. rtttl: "beep:d=16,o=6,b=180:c"
+    # Any RTTTL tune, e.g. tune: "beep:d=16,o=6,b=180:c"
+    # (the variable can't be called "rtttl": that name is taken by the component)
     - action: play
       variables:
-        rtttl: string
+        tune: string
       then:
         - if:
             condition:
               switch.is_off: chime_mute
             then:
-              - rtttl.play: { id: chime, rtttl: !lambda "return rtttl;" }
+              - rtttl.play: { id: chime, rtttl: !lambda "return tune;" }
 
 output:
   - platform: ledc

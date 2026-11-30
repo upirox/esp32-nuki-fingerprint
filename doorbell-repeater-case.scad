@@ -69,9 +69,13 @@ lip_h    = 4;     // lid lip
 lip_w    = 1.2;
 lip_clr  = 0.15;  // per side: press fit (0.25 if too tight)
 keyholes = true;
-logo     = true;  // OXID wordmark engraved on the lid
-logo_w   = 30;
+logo     = true;  // OXID wordmark engraved on the lid, next to the buzzer holes
+logo_w   = 26;
 logo_d   = 0.6;
+vents    = true;  // diamond vents over the DevKit
+vent_s   = 3;     // diamond side (rotated square): ~4.2 mm across
+vent_p   = 6.5;   // grid pitch (staggered rows): ~1.6 mm bars between diamonds
+vent_m   = 3;     // margin from the inner walls (the lid lip is there)
 
 $fn = 48;
 
@@ -167,11 +171,24 @@ module lid() {
             translate([bz_x + p[0], bz_y + p[1], z0 - 1]) cylinder(d = 1.6, h = lid_t + 2);
         // pilot hole for an M3 self-tapping screw (2.5 mm)
         translate([hole_x, bz_y, z0 - bz_h - 1]) cylinder(d = 2.5, h = bz_h - 1);
-        // logo, engraved on the outside, over the DevKit
+        // logo, engraved on the outside, on the buzzer side, left of the holes
         if (logo)
-            translate([esp_x0 + esp_l/2, esp_y0 + esp_w/2, z0 + lid_t - logo_d])
+            translate([(vent_m + bz_x - ring_r) / 2, bz_y, z0 + lid_t - logo_d])
                 linear_extrude(logo_d + 1)
                     oxid_wordmark_2d(logo_w, "all", simple = logo_w < 70);
+        // diamond vents over the DevKit, clear of the hold-down finger
+        if (vents) {
+            fx = esp_x0 + esp_l - module_x;              // finger centre
+            fy = esp_y0 + esp_w/2;
+            h  = vent_s / sqrt(2);                       // half diagonal
+            for (j = [0 : floor(in_w / (vent_p/2))], i = [0 : floor(in_l / vent_p)])
+                let(cx = vent_m + h + i*vent_p + (j % 2) * vent_p/2,
+                    cy = vent_m + h + j*vent_p/2)
+                if (cx + h <= in_l - vent_m && cy + h <= esp_y0 + esp_w - 1
+                    && (abs(cx - fx) > 3 + h + 1.2 || abs(cy - fy) > 3 + h + 1.2))
+                    translate([cx, cy, z0 - 1]) rotate([0, 0, 45])
+                        translate([-vent_s/2, -vent_s/2, 0]) cube([vent_s, vent_s, lid_t + 2]);
+        }
     }
 }
 

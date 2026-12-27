@@ -121,7 +121,7 @@ The remaining module pins go to a spare header (J9) for future use: GPIO 14, 22,
 
 | Ref | Connector | Type | Pins |
 |---|---|---|---|
-| J1 | 230 V in | Phoenix MKDS 1,5/2-5,08 screw terminal, as J1 of `esp32-carrier-lab` (spares) | L, N |
+| J1 | 230 V in | MKDS 1,5/2-5,08 type screw terminal, 5.08 mm, as J1 of `esp32-carrier-lab` (from stock, not to order) | L, N |
 | J2 | battery pack | JST VH S2P-VH (side entry), 0.33–0.83 mm² contacts | BAT+, BAT− |
 | J3 | USB-C | GCT USB4105-GF-A, on the left edge behind a hole in the box | programming / logs, without opening the box |
 | J4 | plate **P1** (cable 1), 0.22 mm² wires | JST XH S7B-XH-A (side entry) | SCK, MOSI, CS, DC, RES, outdoor buzzer, shield |

@@ -6371,7 +6371,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "Phoenix MKDS 1,5/2-5,08 (1715721), as J1 of esp32-carrier-lab (spares)"
+		(property "MPN" "Phoenix MKDS 1,5/2-5,08 type, 5.08 mm screw terminal (from stock, as J1 of esp32-carrier-lab: not to order)"
 			(at 30.48 49.53 0)
 			(effects
 				(font

@@ -35,6 +35,7 @@ def uid():
 # --------------------------------------------------------------------------
 # Placement (board coordinates, rotation in degrees). See pcb/README.md.
 # --------------------------------------------------------------------------
+LOGO_AT = (62.5, 40.0)             # centre of the 20 mm logo (free area above the PowerBoost)
 PB_X0, PB_Y0 = 39.0, 73.0          # PowerBoost corner (Adafruit's origin, USB end, header edge)
 DY = -6.0                          # USB / CP2102N cluster: shift from its first position (y 46..62)
 # Board orientation = the enclosure seen from the front (lid removed). The cables
@@ -121,6 +122,7 @@ PLACE = {
     "H2": (W - 3.5, 3.5, 0),
     "H3": (3.5, 85.0, 0),
     "H4": (W - 3.5, H - 3.5, 0),
+    "LOGO1": (*LOGO_AT, 0),                 # oxid logo + project name and revision (front silkscreen)
 }
 
 # 230 V tracks, 1.5 mm, all on B.Cu as on the carrier (carrier coordinates, turned by _c)
@@ -175,7 +177,6 @@ HV_KEEPOUT = (W - 41.0, H - 31.2, W, H)      # no autorouted copper in the 230 V
 EDGE_CLR = 0.7                               # extra keepout around it for the router: slot edge clearance 0.5 + half track
 # reference texts moved (footprint-local position) where they would sit on a neighbour's silkscreen
 PROJECT, REVISION = "esp32-nuki-fingerprint", "v0.4"
-LOGO_AT = (62.5, 40.0)                       # centre of the 20 mm logo (free area above the PowerBoost)
 REF_LOCAL = {"F1": (2.54, 0.0), "F2": (2.54, 0.0), "RV1": (3.75, 1.15), "Q2": (0.0, 2.4)}
 LV_POUR = [(0, 0), (W, 0), (W, H - 31.7), (W - 45.0, H - 31.7), (W - 45.0, H), (0, H)]   # GND pours, >= 6 mm from 230 V copper
 
@@ -268,8 +269,29 @@ def nname(n):
 
 
 # --------------------------------------------------------------------------
+def logo_footprint():
+    """The oxid logo as ONE board-only footprint (as in RainIQ), with the project name and
+    revision as a text of the same footprint: it moves as a single item in KiCad."""
+    lib = open(os.path.join(KIC, "nuki_carrier.pretty", "Logo_oxid_20mm.kicad_mod")).read()
+    font = "(effects (font (size 1 1) (thickness 0.15)))"
+    polys = []
+    for poly in re.findall(r"\(fp_poly\s*\(pts([\s\S]*?)\)\s*\(layer", lib):
+        pts = " ".join(f"(xy {x} {y})" for x, y in re.findall(r"\(xy ([-\d.]+) ([-\d.]+)\)", poly))
+        polys.append(f'(fp_poly (pts {pts}) (stroke (width 0) (type solid)) (fill yes) (layer "F.SilkS") (uuid "{uid()}"))')
+    return (f'(footprint "nuki_carrier:Logo_oxid_20mm" (layer "F.Cu") (uuid "{uid()}") (at 0 0) '
+            f'(descr "Logo oxid, serigrafia 20 mm") '
+            f'(property "Reference" "LOGO1" (at 0 12 0) (layer "F.SilkS") (hide yes) (uuid "{uid()}") {font}) '
+            f'(property "Value" "Logo_oxid_20mm" (at 0 13.5 0) (layer "F.Fab") (hide yes) (uuid "{uid()}") {font}) '
+            f'(attr board_only exclude_from_pos_files exclude_from_bom) '
+            f'(fp_text user "{PROJECT} {REVISION}" (at 0 -11.4 0) (layer "F.SilkS") (uuid "{uid()}") '
+            f'(effects (font (size 1.2 1.2) (thickness 0.2) bold))) '
+            + " ".join(polys) + ' (embedded_fonts no))')
+
+
 def cmd_place():
     t = open(SRC).read()
+    if '"Reference" "LOGO1"' not in t:          # not yet on the board KiCad saved: add it
+        t = t.rstrip()[:-1].rstrip() + "\n\t" + logo_footprint() + "\n)\n"
     fps = footprints(t)
     missing = set(PLACE) - {ref_of(b) for _, b in fps}
     if missing:
@@ -294,15 +316,6 @@ def cmd_place():
     x1, y1, x2, y2 = SLOT
     items.append(f'\t(gr_rect (start {OX + x1} {OY + y1}) (end {OX + x2} {OY + y2}) (stroke (width 0.1) (type default)) '
                  f'(fill no) (layer "Edge.Cuts") (uuid "{uid()}"))')
-    # logo (same artwork and size as esp32-carrier-lab), project name and revision, front silkscreen
-    logo = open(os.path.join(KIC, "nuki_carrier.pretty", "Logo_oxid_20mm.kicad_mod")).read()
-    lx, ly = LOGO_AT
-    for poly in re.findall(r"\(fp_poly\s*\(pts([\s\S]*?)\)\s*\(layer", logo):
-        pts = " ".join(f"(xy {OX + lx + float(x):.3f} {OY + ly + float(y):.3f})"
-                       for x, y in re.findall(r"\(xy ([-\d.]+) ([-\d.]+)\)", poly))
-        items.append(f'\t(gr_poly (pts {pts}) (stroke (width 0) (type solid)) (fill yes) (layer "F.SilkS") (uuid "{uid()}"))')
-    items.append(f'\t(gr_text "{PROJECT} {REVISION}" (at {OX + lx} {OY + ly - 11.4} 0) (layer "F.SilkS") (uuid "{uid()}") '
-                 f'(effects (font (size 1.2 1.2) (thickness 0.2) bold)))')
     t = t.rstrip()
     assert t.endswith(")")
     t = t[:-1].rstrip() + "\n" + "\n".join(items) + "\n)\n"
@@ -350,6 +363,8 @@ def write_dsn(t):
             pins.append(f'(pin "{name}" "{pid}" {P(p["x"] - X, p["y"] - Y)})')
             if p["net"]:
                 nets.setdefault(nname(p["net"]), []).append(f'"{ref}"-"{pid}"')
+        if not pins and not keep:
+            continue                      # graphics only (logo)
         img = f"IMG_{ref}"
         images.append(f'(image "{img}" ' + " ".join(pins + keep) + ")")
         places.append(f'(component "{img}" (place "{ref}" {P(X, Y)} front 0))')

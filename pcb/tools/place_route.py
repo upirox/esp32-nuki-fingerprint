@@ -72,9 +72,9 @@ PLACE = {
     "J8": (PB_X0 + 12.827, PB_Y0 - 1.27, 90),
     "H5": (PB_X0 + 2.54, PB_Y0 - 2.54, 0),
     "H6": (PB_X0 + 2.54, PB_Y0 - 20.32, 0),
-    "R3": (PB_X0 + 16.0, PB_Y0 - 14.0, 90),   # battery divider, low parts under the PowerBoost
+    "R3": (PB_X0 + 15.0, PB_Y0 - 14.0, 90),   # battery divider, low parts under the PowerBoost
     "R4": (PB_X0 + 19.0, PB_Y0 - 14.0, 90),
-    "C4": (PB_X0 + 22.0, PB_Y0 - 14.0, 90),
+    "C4": (PB_X0 + 23.0, PB_Y0 - 14.0, 90),
     # ESP32 module top left, U.FL up (pigtail to the SMA in the top wall)
     "U1": (28.0, 18.0, 0),
     "C10": (15.5, 9.0, 90),
@@ -88,7 +88,7 @@ PLACE = {
     "C6": (50.0, 18.0, 0),
     # top edge: LED strip (330 R next to it), indoor buzzer; spare header below them
     "J6": (56.0, 5.2, 0),
-    "R16": (60.0, 11.0, 0),
+    "R16": (60.0, 12.5, 0),
     "J7": (68.0, 5.2, 0),
     "J9": (56.0, 25.0, 90),
     # USB-C on the left edge, CP2102N; auto-program transistors between it and the module
@@ -163,7 +163,7 @@ PRE_ROUTES = [(l, n, w, [(x, y + DY) for x, y in pts]) for l, n, w, pts in _PRE0
     ("F.Cu", "GND", 0.5, [(8.5, 23.5), (10.3, 25.3), (10.3, 30.7), (8.5, 32.5)]),   # EN and BOOT buttons
     # battery: J2 -> PowerBoost Bat pad, on B.Cu above the PSU, >= 6 mm from the 230 V pins
     ("B.Cu", "BAT", 0.8, [(3.5, H - 13.9), (9.5, H - 19.9), (9.5, 79.0), (11.0, 77.5), (46.0, 77.5),
-                          (49.5, 74.0), (53.8, 74.0), (PB_X0 + 15.367, 73.4), (PB_X0 + 15.367, PB_Y0 - 1.27)]),
+                          (49.9, 73.6), (53.8, 73.6), (PB_X0 + 15.367, 73.0), (PB_X0 + 15.367, PB_Y0 - 1.27)]),
 ]
 PRE_VIAS = [(n, x, y + DY) for n, x, y in
             [("USB_DP", 5.3, 54.75), ("USB_DP", 5.3, 55.75), ("USB_DP", 11.9, 56.3),
@@ -172,6 +172,9 @@ PRE_VIAS = [(n, x, y + DY) for n, x, y in
              ("USB_DN", 16.6, 54.05), ("USB_DN", 22.6, 56.6), ("GND", 16.3, 55.0)] +
             [("GND", 27.0 + dx, 55.0 + dy) for dx in (-0.8, 0.8) for dy in (-0.8, 0.8)]]   # U2 exposed pad
 HV_KEEPOUT = (W - 41.0, H - 31.2, W, H)      # no autorouted copper in the 230 V zone
+EDGE_CLR = 0.7                               # extra keepout around it for the router: slot edge clearance 0.5 + half track
+# reference texts moved (footprint-local position) where they would sit on a neighbour's silkscreen
+REF_LOCAL = {"F1": (2.54, 0.0), "F2": (2.54, 0.0), "RV1": (3.75, 1.15), "Q2": (0.0, 2.4)}
 LV_POUR = [(0, 0), (W, 0), (W, H - 31.7), (W - 45.0, H - 31.7), (W - 45.0, H), (0, H)]   # GND pours, >= 6 mm from 230 V copper
 
 POWER_NETS = {"GND", "+5V", "5V_PSU", "BAT", "+3V3", "VBUS"}
@@ -273,7 +276,12 @@ def cmd_place():
     for _, b in fps:
         ref = ref_of(b)
         X, Y, r = PLACE[ref]
-        new = new.replace(b, place_footprint(b, X, Y, r), 1)
+        nb = place_footprint(b, X, Y, r)
+        if ref in REF_LOCAL:
+            lx, ly = REF_LOCAL[ref]
+            nb = re.sub(r'(\(property "Reference" "[^"]+"\s*)\(at [-\d.]+ [-\d.]+((?: [-\d.]+)?)\)',
+                        lambda m: f"{m.group(1)}(at {lx} {ly}{m.group(2)})", nb, count=1)
+        new = new.replace(b, nb, 1)
     t = new
     # outline, rounded 1 mm corners would be nicer; plain rectangle for now
     items = [f'\t(gr_rect (start {OX} {OY}) (end {OX + W} {OY + H}) (stroke (width 0.1) (type default)) '
@@ -363,7 +371,7 @@ def write_dsn(t):
            f'(host_cad "KiCad\'s Pcbnew") (host_version "10.0")) (resolution um 10) (unit um) '
            f'(structure (layer F.Cu (type signal) (property (index 0))) (layer B.Cu (type signal) (property (index 1))) '
            f'(boundary (path pcb 0 {bnd})) '
-           f'(keepout "" (rect signal {P(x1, y2)} {P(x2, y1)})) '
+           f'(keepout "" (rect signal {P(x1 - EDGE_CLR, y2)} {P(x2, y1 - EDGE_CLR)})) '
            f'(via "{via}") (rule (width {W_SIG * U:.0f}) (clearance {CLR * U:.0f}) '
            f'(clearance {CLR * U:.0f} (type default_smd)) (clearance 100 (type smd_smd)))) '
            f'(placement {" ".join(places)}) '

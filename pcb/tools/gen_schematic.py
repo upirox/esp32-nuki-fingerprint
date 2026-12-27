@@ -32,6 +32,10 @@ def uid(tag=""):
     return str(uuid.uuid5(NS, f"{tag}#{_uid_n[0]}"))
 
 
+def fixed_uid(*parts):
+    return str(uuid.uuid5(NS, "/".join(parts)))
+
+
 # --------------------------------------------------------------------------
 # S-expression helpers
 # --------------------------------------------------------------------------
@@ -180,10 +184,10 @@ def project_symbols():
         right=[("power_out", "+Vo", "4"), None, ("passive", "-Vo", "3")],
         width=15.24, description="Mean Well IRM-10-5, 230 VAC -> 5 V 2 A")
     syms["Fuse"] = two_pin(
-        "Fuse", "F", "nuki_carrier:Fuseholder_5x20_P22.6",
+        "Fuse", "F", "Fuse:Fuseholder_TR5_Littelfuse_No560_No460",
         "(rectangle (start -0.762 -2.54) (end 0.762 2.54) (stroke (width 0.254) (type default)) (fill (type none))) "
         "(polyline (pts (xy 0 2.54) (xy 0 -2.54)) (stroke (width 0) (type default)) (fill (type none)))",
-        "Fuse T500mA 5x20 mm in a PCB holder")
+        "Fuse T1A TR5 in a socket")
     syms["Varistor"] = two_pin(
         "Varistor", "RV", "nuki_carrier:Varistor_Disc_P7.5",
         "(rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none))) "
@@ -204,7 +208,7 @@ def project_symbols():
         "MountingHole", "H", "MountingHole:MountingHole_3.2mm_M3", [], (-1.27, -1.27, 1.27, 1.27),
         "Mounting hole, no connection", in_bom=False,
         graphics="(circle (center 0 0) (radius 1.27) (stroke (width 1.27) (type default)) (fill (type none)))")
-    for n in (2, 3, 8, 9):
+    for n in (2, 3, 7, 8):
         syms[f"Conn_01x{n:02d}"] = conn_symbol(n)
     return syms
 
@@ -259,15 +263,15 @@ def C(ref, value, at, a, b, mpn=""):
 X, Y = 30, 50
 part("J1", f"{P}:Conn_01x02", "230V L N", "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
      (X, Y), {"1": "AC_L_IN", "2": "AC_N_IN"}, "Phoenix 1757242 + plug 1757019")
-part("F1", f"{P}:Fuse", "T500mA", "nuki_carrier:Fuseholder_5x20_P22.6", (X + 30, Y), {"1": "AC_L_IN", "2": "AC_L"},
-     "Schurter OGN 0031.8201 + T500mA 5x20")
-part("F2", f"{P}:Fuse", "T500mA", "nuki_carrier:Fuseholder_5x20_P22.6", (X + 50, Y), {"1": "AC_N_IN", "2": "AC_N"},
-     "Schurter OGN 0031.8201 + T500mA 5x20")
+part("F1", f"{P}:Fuse", "T1A", "Fuse:Fuseholder_TR5_Littelfuse_No560_No460", (X + 30, Y), {"1": "AC_L_IN", "2": "AC_L"},
+     "Littelfuse 37211000411 (TR5 T1A) + socket 56000001009 (spares of esp32-carrier-lab)")
+part("F2", f"{P}:Fuse", "T1A", "Fuse:Fuseholder_TR5_Littelfuse_No560_No460", (X + 50, Y), {"1": "AC_N_IN", "2": "AC_N"},
+     "Littelfuse 37211000411 (TR5 T1A) + socket 56000001009 (spares of esp32-carrier-lab)")
 part("RV1", f"{P}:Varistor", "10D471K", "nuki_carrier:Varistor_Disc_P7.5", (X + 70, Y), {"1": "AC_L", "2": "AC_N"})
 part("PS1", f"{P}:IRM-10-5", "IRM-10-5", "nuki_carrier:MeanWell_IRM-10", (X + 105, Y),
      {"2": "AC_L", "1": "AC_N", "4": "5V_PSU", "3": "GND"}, "Mean Well IRM-10-5")
-part("C1", "Device:C_Polarized", "220u 10V", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm", (X + 140, Y),
-     {"1": "5V_PSU", "2": "GND"}, "Panasonic EEU-FC1A221")
+part("C1", "Device:C_Polarized", "470u 10V", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm", (X + 140, Y),
+     {"1": "5V_PSU", "2": "GND"}, "Panasonic EEU-FR1A471 (spares of esp32-carrier-lab)")
 C("C2", "100n", (X + 155, Y), "5V_PSU", "GND")
 R("R1", "12k", (X + 175, Y), "5V_PSU", "MAINS_SENSE")
 R("R2", "20k", (X + 190, Y), "MAINS_SENSE", "GND")
@@ -275,8 +279,8 @@ C("C3", "100n", (X + 205, Y), "MAINS_SENSE", "GND")
 
 # ---- block 2: battery, PowerBoost header, battery divider ----
 X, Y = 30, 115
-part("J2", f"{P}:Conn_01x02", "BAT 18650x3", "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
-     (X, Y), {"1": "BAT", "2": "GND"}, "Phoenix 1757242 + plug 1757019")
+part("J2", f"{P}:Conn_01x02", "BAT 18650x3", "Connector_JST:JST_VH_S2P-VH_1x02_P3.96mm_Horizontal",
+     (X, Y), {"1": "BAT", "2": "GND"}, "JST S2P-VH + housing VHR-2N + 2 x SVH-21T-P1.1")
 part("J8", f"{P}:Conn_01x08", "PowerBoost 1000C", "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
      (X + 45, Y), {"1": "5V_PSU", "2": "BAT", "3": None, "4": None, "5": "GND", "6": "LBO", "7": "GND", "8": "+5V"},
      "female header 1x08, 8.5 mm (pads: USB Bat Vs EN GND LBO GND 5V)")
@@ -350,19 +354,27 @@ part("SW2", "Switch:SW_Push", "BOOT", "Button_Switch_THT:SW_PUSH_6mm", (X - 30, 
 
 # ---- block 6: outside world ----
 X, Y = 470, 50
-part("J4", f"{P}:Conn_01x09", "P1 plate cable 1", "Connector_Phoenix_MC:PhoenixContact_MC_1,5_9-G-3.81_1x09_P3.81mm_Horizontal",
-     (X, Y), {"1": "+3V3", "2": "GND", "3": "OLED_SCK", "4": "OLED_MOSI", "5": "OLED_CS", "6": "OLED_DC",
-              "7": "OLED_RES", "8": "BUZZ_OUT", "9": "GND"},
-     "Phoenix MC 1,5/9-G-3,81 + plug MC 1,5/9-ST-3,81 (9 = shield)")
-part("J5", f"{P}:Conn_01x09", "P2 plate cable 2", "Connector_Phoenix_MC:PhoenixContact_MC_1,5_9-G-3.81_1x09_P3.81mm_Horizontal",
-     (X, Y + 45), {"1": "GND", "2": "RING_LED", "3": "FP_TX", "4": "FP_RX", "5": "FP_WAKE", "6": "BUTTON",
-                   "7": "PIR", "8": "TAMPER", "9": "GND"},
-     "Phoenix MC 1,5/9-G-3,81 + plug MC 1,5/9-ST-3,81 (9 = shield)")
-R("R16", "330", (X - 25, Y + 85), "STRIP_IO13", "STRIP_DIN")
+XH7 = "Connector_JST:JST_XH_S7B-XH-A_1x07_P2.50mm_Horizontal"
+VH2 = "Connector_JST:JST_VH_S2P-VH_1x02_P3.96mm_Horizontal"
+# plate cable 1: the 0.50 mm2 pair (3V3, GND) on a VH, the six 0.22 mm2 wires and the shield on an XH
+part("J10", f"{P}:Conn_01x02", "P1 power", VH2, (X, Y - 15), {"1": "+3V3", "2": "GND"},
+     "JST S2P-VH + housing VHR-2N + 2 x SVH-21T-P1.1 (0.50 mm2 pair of cable 1)")
+part("J4", f"{P}:Conn_01x07", "P1 plate cable 1", XH7,
+     (X, Y + 5), {"1": "OLED_SCK", "2": "OLED_MOSI", "3": "OLED_CS", "4": "OLED_DC", "5": "OLED_RES",
+                  "6": "BUZZ_OUT", "7": "GND"},
+     "JST S7B-XH-A + housing XHP-7 + 7 x SXH-001T-P0.6 (7 = shield)")
+# plate cable 2: the 0.50 mm2 pair (GND, ring LED) on a VH
+part("J11", f"{P}:Conn_01x02", "P2 power", VH2, (X, Y + 30), {"1": "GND", "2": "RING_LED"},
+     "JST S2P-VH + housing VHR-2N + 2 x SVH-21T-P1.1 (0.50 mm2 pair of cable 2)")
+part("J5", f"{P}:Conn_01x07", "P2 plate cable 2", XH7,
+     (X, Y + 50), {"1": "FP_TX", "2": "FP_RX", "3": "FP_WAKE", "4": "BUTTON", "5": "PIR", "6": "TAMPER",
+                   "7": "GND"},
+     "JST S7B-XH-A + housing XHP-7 + 7 x SXH-001T-P0.6 (7 = shield)")
+R("R16", "330", (X - 25, Y + 95), "STRIP_IO13", "STRIP_DIN")
 part("J6", f"{P}:Conn_01x03", "LED strip", "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-     (X, Y + 85), {"1": "+5V", "2": "STRIP_DIN", "3": "GND"}, "JST B3B-XH-A")
+     (X, Y + 95), {"1": "+5V", "2": "STRIP_DIN", "3": "GND"}, "JST B3B-XH-A")
 part("J7", f"{P}:Conn_01x03", "indoor buzzer", "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-     (X, Y + 110), {"1": "+3V3", "2": "GND", "3": "BUZZ_IN"}, "JST B3B-XH-A")
+     (X, Y + 115), {"1": "+3V3", "2": "GND", "3": "BUZZ_IN"}, "JST B3B-XH-A")
 part("J9", f"{P}:Conn_01x08", "spare", "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
      (X, Y + 140), {"1": "IO14", "2": "IO22", "3": "IO2", "4": "IO35", "5": "LBO", "6": "+3V3", "7": "GND", "8": "GND"})
 
@@ -375,12 +387,12 @@ for i in range(2):
          (X + 60 + 12.7 * i, Y), {})
 
 NOTES = [
-    ((30, 30), "230 V INPUT AND PSU - the current PSU PCB, with a second T500mA fuse on N (L/N not guaranteed in Italy)"),
+    ((30, 30), "230 V INPUT AND PSU - the current PSU PCB, T1A TR5 fuses on L and N (L/N not guaranteed in Italy)"),
     ((30, 98), "BATTERY, POWERBOOST 1000C (stacked on J8), BATTERY DIVIDER - as today"),
     ((30, 165), "3.3 V - AMS1117 as on the ESP32-DevKitC V4; green LED = ESP powered"),
     ((30, 215), "USB-C, CP2102N, AUTO-PROGRAM - copy of the ESP32-DevKitC V4 (USB-C instead of micro-USB)"),
     ((240, 70), "ESP32-WROOM-32UE (U.FL antenna) - GPIOs as nuki_fingerprint.yaml"),
-    ((440, 30), "OUTSIDE WORLD - plate cables P1 / P2 (pole 9 = cable shield, GND on this side only), strip, buzzer, spare"),
+    ((440, 30), "OUTSIDE WORLD - plate cables P1 / P2: XH = 0.22 mm2 wires + shield (pole 7, GND on this side only), VH = 0.50 mm2 pair, strip, buzzer, spare"),
     ((300, 320), "MOUNTING: 4 x M3 board, 2 x M2.5 under the PowerBoost holes"),
 ]
 
@@ -428,12 +440,14 @@ def main():
         props.append(f'(property "Description" "" (at {X} {Y} 0) (effects (font (size 1.27 1.27)) (hide yes)))')
         if p["mpn"]:
             props.append(f'(property "MPN" "{p["mpn"]}" (at {X} {Y} 0) (effects (font (size 1.27 1.27)) (hide yes)))')
-        pin_uuids = " ".join(f'(pin "{pp["num"]}" (uuid "{uid(ref + pp["num"])}"))' for pp in pins)
+        # symbol and pin UUIDs depend only on the reference: adding a part does not
+        # change the others, so "Update PCB from Schematic" keeps the footprint links
+        pin_uuids = " ".join(f'(pin "{pp["num"]}" (uuid "{fixed_uid("pin", ref, pp["num"])}"))' for pp in pins)
         in_bom = "no" if (is_power or p["lib_id"].endswith("MountingHole")) else "yes"
         on_board = "no" if is_power else "yes"
         items.append(
             f'(symbol (lib_id "{p["lib_id"]}") (at {X} {Y} 0) (unit 1) (exclude_from_sim no) '
-            f'(in_bom {in_bom}) (on_board {on_board}) (dnp {"yes" if p["dnp"] else "no"}) (uuid "{uid(ref)}") '
+            f'(in_bom {in_bom}) (on_board {on_board}) (dnp {"yes" if p["dnp"] else "no"}) (uuid "{fixed_uid("symbol", ref)}") '
             + " ".join(props) + " " + pin_uuids +
             f' (instances (project "{PROJ}" (path "/{root}" (reference "{ref}") (unit 1)))))')
 

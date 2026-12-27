@@ -10,7 +10,7 @@ A single carrier board that replaces the parts the indoor box is built from toda
 |---|---|
 | `kicad/nuki_carrier.kicad_pro` / `.kicad_sch` | KiCad project, one A2 sheet. Open it with KiCad 10 and run **Inspect → Electrical Rules Checker** |
 | `kicad/nuki_carrier.kicad_sym`, `sym-lib-table` | project symbols: ESP32-WROOM-32UE (from Espressif's KiCad library), CP2102N, IRM-10-5, fuse, varistor, NPN, connectors, mounting hole |
-| `kicad/nuki_carrier.pretty/`, `fp-lib-table` | project footprints: ESP32-WROOM-32UE (Espressif), IRM-10-5, 5×20 fuse holder and varistor (from the PSU PCB in production). Everything else uses KiCad's standard footprints, with the names RainIQ already uses |
+| `kicad/nuki_carrier.pretty/`, `fp-lib-table` | project footprints: ESP32-WROOM-32UE (Espressif), IRM-10-5 and varistor (from the PSU PCB in production). Everything else uses KiCad's standard footprints, with the names RainIQ already uses |
 | `kicad/nets.md` | every net and the pins on it, for review |
 | `kicad/nuki_carrier.kicad_pcb` | the board, 100 × 125 mm, 2 layers. Open it, press **B** (fill zones), then **Inspect → Design Rules Checker** |
 | `kicad/nuki_carrier.dsn` / `.ses` | Specctra files exchanged with Freerouting (kept so the import can be redone without routing again) |
@@ -48,7 +48,7 @@ Extras that were considered and left out are listed at the end. They can be adde
 ```mermaid
 flowchart LR
     subgraph HV["230 V zone (isolation slot)"]
-        AC["L / N terminal"] --> F1["Fuses T500mA on L and N + MOV"] --> PSU["IRM-10-5 (5 V 2 A)"]
+        AC["L / N terminal"] --> F1["Fuses T1A TR5 on L and N + MOV"] --> PSU["IRM-10-5 (5 V 2 A)"]
     end
     PSU -- "5V_PSU" --> SENSE["Mains divider 12k/20k -> GPIO36"]
     PSU -- "5V_PSU" --> PB["PowerBoost 1000C (on header)"]
@@ -67,10 +67,16 @@ flowchart LR
 
 | Rail | Source | Load | Notes |
 |---|---|---|---|
-| **5V_PSU** | IRM-10-5 | PowerBoost "USB" (charger) input; mains divider | the current PSU PCB: 10D471K varistor, 220 µF + 100 nF on the output, divider 12k/20k (+ optional 100 nF) to GPIO36. **Fuses T500mA on both L and N** (Italian sockets and boxes don't guarantee which wire is live), the varistor after them |
+| **5V_PSU** | IRM-10-5 | PowerBoost "USB" (charger) input; mains divider | the current PSU PCB: 10D471K varistor, 470 µF + 100 nF on the output, divider 12k/20k (+ optional 100 nF) to GPIO36. **Fuses T1A (TR5) on both L and N** (Italian sockets and boxes don't guarantee which wire is live), the varistor after them |
 | **BAT** | 3×18650 in parallel, terminal on the board | PowerBoost "Bat" pad; divider 100k/100k + 100 nF to GPIO39 | the battery wires no longer go to the PowerBoost pads by hand |
 | **5V_SYS** | PowerBoost "5V" output; USB VBUS through a BAT760 Schottky | AMS1117, LED strip | exactly what happens today: the PowerBoost feeds the DevKit's 5V pin, and the DevKit has its own USB diode |
 | **3V3** | AMS1117-3.3, as on the DevKitC | ESP32, CP2102N, the plate, the indoor buzzer module | the same regulator the plate is powered from today |
+
+**USB with the board powered (reprogramming through the hole in the box):** safe, as on the DevKitC today.
+- D1 (Schottky) lets current go only from VBUS into 5V_SYS, never back into the PC.
+- The PowerBoost output (~5.2 V) is higher than VBUS minus the diode drop (~4.7 V), so with mains or battery present the board keeps running from the PowerBoost and the PC only talks to the CP2102N.
+- With the PowerBoost off, the PC powers the board through D1. The PowerBoost's boost converter does not accept current back into its output, so nothing flows into the battery side.
+- VBUS reaches the CP2102N only through the R8/R9 divider (VBUS sense), so the chip runs from the board's 3V3 in both cases.
 
 ## ESP32 section (DevKitC V4 copy)
 
@@ -116,10 +122,12 @@ The remaining module pins go to a spare header (J9) for future use: GPIO 14, 22,
 | Ref | Connector | Type | Pins |
 |---|---|---|---|
 | J1 | 230 V in | Phoenix MSTBA 2,5/2-G-5,08, pluggable | L, N |
-| J2 | battery pack | Phoenix MSTBA 2,5/2-G-5,08, pluggable | BAT+, BAT− |
-| J3 | USB-C | GCT USB4105-GF-A | programming / logs |
-| J4 | plate **P1** (cable 1) | Phoenix MC 1,5/9-G-3,81, pluggable | 3V3, GND (0.5 mm²) · SCK, MOSI, CS, DC, RES, outdoor buzzer · shield |
-| J5 | plate **P2** (cable 2) | Phoenix MC 1,5/9-G-3,81, pluggable | GND, LED+ (0.5 mm²) · R503 TX, R503 RX, WAKEUP, button, PIR, tamper · shield |
+| J2 | battery pack | JST VH S2P-VH (side entry), 0.33–0.83 mm² contacts | BAT+, BAT− |
+| J3 | USB-C | GCT USB4105-GF-A, on the left edge behind a hole in the box | programming / logs, without opening the box |
+| J4 | plate **P1** (cable 1), 0.22 mm² wires | JST XH S7B-XH-A (side entry) | SCK, MOSI, CS, DC, RES, outdoor buzzer, shield |
+| J10 | plate **P1** (cable 1), 0.50 mm² pair | JST VH S2P-VH (side entry) | 3V3, GND |
+| J5 | plate **P2** (cable 2), 0.22 mm² wires | JST XH S7B-XH-A (side entry) | R503 TX, R503 RX, WAKEUP, button, PIR, tamper, shield |
+| J11 | plate **P2** (cable 2), 0.50 mm² pair | JST VH S2P-VH (side entry) | GND, ring LED + |
 | J6 | LED strip | JST B3B-XH-A | 5V, DIN, GND |
 | J7 | indoor buzzer module | JST B3B-XH-A | 3V3, GND, I/O |
 | J8 | PowerBoost | **1×8 female header** 2.54 mm, under its pad row | USB, Bat, Vs, EN, GND, LBO, GND, 5V |
@@ -130,7 +138,9 @@ The remaining module pins go to a spare header (J9) for future use: GPIO 14, 22,
 - **Cable 1** carries power and the display: 3V3 and GND on the 0.50 mm² pair, plus the outdoor buzzer.
 - **Cable 2** carries the reader and the sensors: the second GND and the ring LED on the 0.50 mm² pair.
 
-The shields go to the `shield` pole of each connector, tied to GND **on this board only** and left open at the plate. The plate side gets the same two groups: its wiring is redone when the cables are changed.
+**Why two JST families:** XH contacts (SXH-001T-P0.6) take 0.08–0.33 mm², so the 0.22 mm² wires fit and the 0.50 mm² pair doesn't. The pair goes on a VH (SVH-21T-P1.1, 0.33–0.83 mm²). The battery uses a VH too. Crimping tools for XH and VH are needed; the 230 V input stays on a Phoenix 5.08 mm terminal.
+
+The shields go to pole 7 of the XH connectors, tied to GND **on this board only** and left open at the plate. The plate side gets the same two groups: its wiring is redone when the cables are changed.
 
 **PowerBoost:** stacked over the board. It gets a male header soldered pin-down under its pad row and is pressed into J8. A single header row holds only one edge, so the board also has **two M2.5 holes under the PowerBoost's mounting holes** for nylon standoffs: with a screw it can't rock out with vibration. The area under it is kept free of parts taller than 7 mm. Its exact outline and pad row get checked against Adafruit's design files before the layout.
 
@@ -141,7 +151,7 @@ The same rule as RainIQ (`irrigation-controller`, requirement R8): **solderable 
 - Allowed: through-hole, plus "easy" SMD only: **1206** (0805 where 1206 doesn't exist), SOT-23, SOT-223, SOD-123/323, SMA/SMB, SOIC.
 - **No 0603, no QFN.**
 - Fine-pitch exceptions, soldered with a stencil and a hot plate: the ESP32 module, the USB-C receptacle and the CP2102N.
-- Phoenix pluggable terminal blocks, Yageo / Samsung 1206 passives: the same families as RainIQ, so the parts in the drawer can be reused.
+- JST XH / VH connectors (Phoenix only for 230 V), Yageo / Samsung 1206 passives: the same families as RainIQ, so the parts in the drawer can be reused.
 - Sourcing from **DigiKey** for the prototype, with Farnell / TME as alternatives. JLCPCB for the bare PCB and the stencil.
 
 **The one QFN: CP2102N-A02-GQFN28**, the DevKitC's own chip, kept on purpose to practise hot-plate reflow. It goes on the plate together with the module and the USB-C. Layout for reflow:
@@ -180,7 +190,7 @@ The board is drawn as it sits in the indoor box, seen from the front with the li
 | top edge | J6 LED strip (330 Ω next to it), J7 indoor buzzer, J9 spare header, AMS1117 | the strip is at the top of the box |
 | left edge, middle | USB-C, USBLC6, CP2102N, auto-program | |
 
-For the box redesign: leave about 20 mm between the right edge and the wall (plugs of J1/J4/J5 and wire bends), and room on the left for a USB-C plug.
+For the box redesign: leave about 20 mm between the right edge and the wall (plugs of J1/J4/J5 and wire bends), and a hole in the left wall in front of the USB-C (J3), so the ESP32 can be reprogrammed without opening the box.
 
 Tracks: 230 V 1.0 mm (hand-routed), power 0.5 mm, signals 0.2 mm, clearance 0.15 mm, vias 0.6/0.3, GND pour on both layers outside the 230 V zone. The CP2102N exposed pad has 4 GND vias (tent them). Still to do by hand: the milled slot under the IRM-10-5, copper area under the AMS1117 tab, a look at the routing.
 
@@ -196,11 +206,11 @@ Tracks: 230 V 1.0 mm (hand-routed), power 0.5 mm, signals 0.2 mm, clearance 0.15
 | D1 | USB → 5V_SYS | BAT760 / 1N5819HW | SOD-323 / SOD-123 |
 | D2 | ESP power LED (3V3) | Kingbright KA-3528CGCKT green (as RainIQ) + 1 k | PLCC-2 3528 / 1206 |
 | PS1 | 230 V → 5 V 2 A | Mean Well IRM-10-5 | THT |
-| F1, F2 | fuses on L and N | T500mA 5×20 in PCB holders (or TR5) | THT |
-| RV1 | varistor | 10D471K | THT |
+| F1, F2 | fuses on L and N | Littelfuse 37211000411 TR5 T1A + socket 56000001009 (spares of `esp32-carrier-lab`) | THT |
+| RV1 | varistor | 10D471K (Bourns MOV-10D471K, as `esp32-carrier-lab`) | THT |
 | SW1, SW2 | EN, BOOT | 6 × 6 mm tactile switch | THT |
-| J1–J9 | connectors | see the table above | THT / SMD |
-| — | passives | Yageo RC1206 resistors, Samsung CL31 1206 capacitors (22 µF, 10 µF, 1 µF, 0.1 µF), 220 µF 10 V electrolytic for the PSU output | 1206 / radial |
+| J1–J11 | connectors | see the table above | THT / SMD |
+| — | passives | Yageo RC1206 resistors, Samsung CL31 1206 capacitors (22 µF, 10 µF, 1 µF, 0.1 µF), 470 µF 10 V Panasonic EEU-FR1A471 for the PSU output (spares of `esp32-carrier-lab`) | 1206 / radial |
 
 ## Left out on purpose (possible later revisions)
 

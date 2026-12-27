@@ -150,7 +150,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/525e17b7-9467-5250-aac3-6ea0eeb80b57")
+		(path "/7d41d506-036e-5a07-a72b-aa3098575777")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -320,7 +320,7 @@
 				)
 			)
 		)
-		(path "/776f136c-b925-5757-9fcf-eb2cc62d3990")
+		(path "/90969a70-65db-58d0-ab33-8872fe6607bc")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -618,7 +618,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/5bdcb38d-a62c-520c-af5e-6fd46309329a")
+		(path "/628ca2f1-4af4-521a-8132-6e837a619c49")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -776,7 +776,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/2288564e-f53b-56c3-bdc8-d405fba159e5")
+		(path "/6ddaa6ec-f86a-5a47-8632-4ce26259e801")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -925,7 +925,7 @@
 				)
 			)
 		)
-		(path "/46edf07a-8ac5-5f9d-b7c5-77d4228dd5c9")
+		(path "/96a2d5dd-a8fb-577c-89cb-3e809841f644")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -1288,7 +1288,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/4637e00b-ada2-5251-bde0-73ae287385f3")
+		(path "/1b68915e-2d69-5bbe-84b0-3cab22568099")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -1458,7 +1458,7 @@
 				)
 			)
 		)
-		(path "/1b808d9c-dbe4-527e-bc85-848085a1f0a8")
+		(path "/c94d606e-0d17-5462-a88c-984732715c55")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -1880,7 +1880,7 @@
 				)
 			)
 		)
-		(path "/94914f2e-1eb2-59de-a037-f5cc5a01e390")
+		(path "/764846c3-acea-5adf-b3e7-6be311b30baa")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -2260,7 +2260,7 @@
 				)
 			)
 		)
-		(path "/297a538f-84cf-5621-918b-820cdab67eff")
+		(path "/b61d30d7-dac3-5255-82a1-b89bc9ec3255")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -2447,7 +2447,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/a22fecbe-4cbe-532e-9583-beeca5f3352d")
+		(path "/e25db68b-d50f-5f25-b547-cea04daa43c2")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -2596,7 +2596,7 @@
 				)
 			)
 		)
-		(path "/6deb4d17-921b-5050-bbfb-d42e09464f1c")
+		(path "/a74e6461-6a9b-5893-8501-a406d8e59a14")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -2972,7 +2972,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/369f05d4-228e-5f1c-bd7f-aecd6723adf4")
+		(path "/a2c55f00-138a-50be-a296-8cd7b1c6a362")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -3130,7 +3130,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/11376b32-a8cd-518f-8433-5d96d84b1c4c")
+		(path "/502d71f8-71ef-587b-9cd5-5018ccc6f35d")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -3295,7 +3295,7 @@
 			)
 		)
 		(property ki_fp_filters "USB*C*Receptacle*")
-		(path "/45b2b76c-0fa2-532c-a1d1-0e3828deadec")
+		(path "/1d0e9a32-c859-5e12-ae85-254a5a2d9ab0")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -3682,7 +3682,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/78465dc0-3b73-5215-87a7-3f9a2859c368")
+		(path "/41ea1c41-6de4-5f33-93d8-52cf96b34fcc")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -3839,7 +3839,7 @@
 				)
 			)
 		)
-		(path "/3681c4b6-4405-571c-8de6-c9e2cd2e3778")
+		(path "/ac43b219-f6f2-5acf-8879-564fe3c1f91a")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -4158,7 +4158,7 @@
 				)
 			)
 		)
-		(path "/f014ccfb-3268-5441-b07c-7e7702e5b272")
+		(path "/d2fe4e07-936f-5e3e-bc04-5bb519ae6a83")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -4573,7 +4573,7 @@
 			)
 		)
 		(property ki_fp_filters "SOT?223*TabPin2*")
-		(path "/e47e7776-db62-587e-b9df-f6962a08e7e7")
+		(path "/3dab5636-6a16-5cdb-8676-7e23ec3dca61")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -4866,7 +4866,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/8220199b-1955-5f80-a838-01c10b9cce5e")
+		(path "/e4e64ba7-195d-59fe-9446-8b6edab3d055")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -5023,7 +5023,7 @@
 				)
 			)
 		)
-		(path "/c32bba11-5e0c-5398-9a90-36b29a5deca7")
+		(path "/a0b76625-ae45-504a-bcf7-a7b6f10d465a")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -5139,7 +5139,7 @@
 				)
 			)
 		)
-		(path "/2a2c9d97-0cae-5e6a-bc9a-fda044943141")
+		(path "/b41c4ddb-d433-5fd2-9117-7a4b6a2aaf83")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -5862,7 +5862,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/3f107971-ab32-5687-a56e-017ef58bce60")
+		(path "/cbe2f48b-e736-5081-bfea-4c47ddab6806")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -6019,7 +6019,7 @@
 				)
 			)
 		)
-		(path "/4064f0c1-3a3b-5508-b7bc-a96993292a4d")
+		(path "/40891725-feb8-5ad9-9dae-1ea55cacd69a")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -6147,7 +6147,7 @@
 				)
 			)
 		)
-		(path "/34ec6c15-11dd-5981-afb5-fc8296d6fca5")
+		(path "/efd66882-fef9-5c54-81e8-f49ba3f81527")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -6440,7 +6440,7 @@
 				)
 			)
 		)
-		(path "/8ad4498f-4ab4-57f7-b563-a268f74b723d")
+		(path "/0a616336-8a72-54ef-b885-28e0494db38c")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -6627,7 +6627,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/b479f250-54c6-504a-b5f0-99706cb2f1ce")
+		(path "/69d59b69-8dbe-570d-84da-4566651cfc50")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -6797,7 +6797,7 @@
 				)
 			)
 		)
-		(path "/c4767a23-3454-560f-8a70-8b5d0a10efd6")
+		(path "/b987687a-4ea7-5cd1-bb8f-696f741cffb5")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -7178,7 +7178,7 @@
 				)
 			)
 		)
-		(path "/f932a17b-ee72-569c-a201-4bb1de684114")
+		(path "/c5f366e8-1338-5fe3-9f83-0364aba776cd")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -7294,7 +7294,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/77a7526f-3d24-5ab7-9b6f-8ae8daeebac0")
+		(path "/d9417942-84c1-5984-a6d3-f30b26301433")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -7452,7 +7452,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/27e51b9b-b73a-52c0-8d67-66000bbea4c3")
+		(path "/247c1f0a-9496-5886-bce6-5e4441144ffc")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -7610,7 +7610,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/9f905116-1bce-58d9-b694-ac29b306bb54")
+		(path "/6964fc36-1670-5c78-8d47-df0b2a821411")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -7753,7 +7753,7 @@
 				)
 			)
 		)
-		(path "/443bf9e8-e03f-50f8-8332-0f2c6c7a9c06")
+		(path "/69000eb7-ad55-5531-80b6-6baaf19c0750")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -7929,7 +7929,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/615ca764-b6a0-56a7-9f54-ecfe7b41efe8")
+		(path "/c4fa5b6f-d15c-55dd-9814-37e287410a89")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -8087,7 +8087,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/118d0827-4d37-58b2-8096-404424a0ea12")
+		(path "/6a4d2145-3f3f-521e-a488-a709c5fb105e")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -8245,7 +8245,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/c358b24c-856f-5aa1-a7da-ad042f88f679")
+		(path "/2cbaa537-b53e-531f-b89a-62ddfa6074c5")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -8403,7 +8403,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/657f5d70-795e-507b-983e-ca778f097470")
+		(path "/3820bcb8-82e6-5133-a23e-f19a71f43da0")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -8573,7 +8573,7 @@
 				)
 			)
 		)
-		(path "/a7668d81-b6c9-58f9-a0a5-70a7bd3d97d2")
+		(path "/42884e67-3de2-552e-a38b-5dce250fd364")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -9345,7 +9345,7 @@
 			)
 		)
 		(property ki_fp_filters "CP_*")
-		(path "/59b6781b-53eb-538f-9d76-ccc98e5dffd8")
+		(path "/352937f9-96c7-5595-8b61-5161ac47e26f")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -11092,7 +11092,7 @@
 			)
 		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
-		(path "/2f91ba32-480e-53cc-a654-0169653a0f7d")
+		(path "/5d291ea5-6824-5ec9-a505-afd4cf2bff51")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -11328,7 +11328,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/d0d02993-8c9d-5d60-99a6-074688ea2012")
+		(path "/38b85836-3744-544d-95a5-1c4cb5212bad")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -11485,7 +11485,7 @@
 				)
 			)
 		)
-		(path "/a6531caa-66a2-53d3-af7f-f3d7afb97a8a")
+		(path "/831ef553-82e7-510c-b74d-0b9c97e300f5")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -11613,7 +11613,7 @@
 				)
 			)
 		)
-		(path "/b09fc037-6ab3-572c-b421-a1742959010b")
+		(path "/e25d6394-90a0-5de2-aaa8-af3efeaa3c40")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -11954,7 +11954,7 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
-		(path "/5742882e-3b11-57cd-a1f1-5f1d133235b5")
+		(path "/26c3c355-95c3-5a71-8ad4-3eeb8067bceb")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -12251,7 +12251,7 @@
 				)
 			)
 		)
-		(path "/feeefe8f-1fb2-5ec6-b530-f691d72685a6")
+		(path "/02cd7e4c-0059-5b93-bcd9-e8b9c6732aa4")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -12380,7 +12380,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/e02a48a0-70a3-5ad0-802a-01f5ecea7e8c")
+		(path "/2836c851-8368-549e-ab2b-8406085e7b61")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -12536,7 +12536,7 @@
 				)
 			)
 		)
-		(path "/70cfb5ad-05ae-5504-a1e3-f7ae95348729")
+		(path "/bef8b1f1-a475-5d93-98bc-881d2a097f54")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -12813,7 +12813,7 @@
 				)
 			)
 		)
-		(path "/eab4c089-595e-5d0f-97ad-36823ce16219")
+		(path "/da118ff5-a883-5aee-b3ee-c25f39bf1dc6")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -13108,7 +13108,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/ca0f8ebe-4522-5b9a-9a60-e70b6c5dba00")
+		(path "/13e46e88-e4c8-5c82-9661-6a457401c31d")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -13265,7 +13265,7 @@
 				)
 			)
 		)
-		(path "/ea76446c-7b2b-5fd3-82a5-d0a3a3e17183")
+		(path "/b82368d5-a9e8-59b1-8e7f-3f75344b3a04")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -13381,7 +13381,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/8124fa3a-6822-5c92-9474-225cb8778c35")
+		(path "/d1e7b290-feb0-5e8a-9fba-f43456eb12a1")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -13552,7 +13552,7 @@
 			)
 		)
 		(property ki_fp_filters "SOT?23*")
-		(path "/5c32c63f-44a6-5e63-ad19-51516ede6418")
+		(path "/ef7249e1-7cd9-5d03-a11b-e8e2922be246")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -13914,7 +13914,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/f59a2d12-46f2-59b9-a46f-ca34ba2b8562")
+		(path "/792a4762-118e-533d-87bf-c228fc696cda")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -14084,7 +14084,7 @@
 				)
 			)
 		)
-		(path "/789318e6-acac-5e36-944f-dfddbde324dd")
+		(path "/c04db1f8-496c-599d-a48c-132c07e0259b")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -14395,7 +14395,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/55a4af79-6875-5479-85d5-d215ec868c55")
+		(path "/11a2074e-acf5-5e8d-8bc1-85efd4a7c418")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -14566,7 +14566,7 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
-		(path "/fdc43b3c-85c4-5137-912d-7ca77e345223")
+		(path "/d9ba4d5b-8d82-54ea-b407-c15fe52f0d3c")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -14724,7 +14724,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/7559107d-bce5-5112-b764-05b3a30d80ac")
+		(path "/25723431-d826-5a6e-b7d1-63df4174ce2b")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units
@@ -14882,7 +14882,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/a3cbc0c3-9ac2-531d-a6f0-14af183c636f")
+		(path "/a5a51cca-cde0-5584-a01c-45fb7ae00808")
 		(sheetname "/")
 		(sheetfile "nuki_carrier.kicad_sch")
 		(units

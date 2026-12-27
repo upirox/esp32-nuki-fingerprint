@@ -2,7 +2,19 @@
 
 A single carrier board that replaces the parts the indoor box is built from today: the ESP32-WROOM-32U DevKit, its screw-terminal adapter, the 230 V power supply PCB, the battery-voltage divider board and the hand wiring. The **Adafruit PowerBoost 1000C stays a separate board**, plugged into a header on the carrier.
 
-**Status: specification, decisions closed.** Nothing has been drawn in KiCad yet. Schematic and layout come next.
+**Status: schematic v0.1, to be checked with ERC.** No layout yet.
+
+## Files
+
+| Path | What |
+|---|---|
+| `kicad/nuki_carrier.kicad_pro` / `.kicad_sch` | KiCad project, one A2 sheet. Open it with KiCad 10 and run **Inspect → Electrical Rules Checker** |
+| `kicad/nuki_carrier.kicad_sym`, `sym-lib-table` | project symbols: ESP32-WROOM-32UE (from Espressif's KiCad library), CP2102N, IRM-10-5, fuse, varistor, NPN, connectors, mounting hole |
+| `kicad/nuki_carrier.pretty/`, `fp-lib-table` | project footprints: ESP32-WROOM-32UE (Espressif), IRM-10-5, 5×20 fuse holder and varistor (from the PSU PCB in production). Everything else uses KiCad's standard footprints, with the names RainIQ already uses |
+| `kicad/nets.md` | every net and the pins on it, for review |
+| `tools/gen_schematic.py` | generator of the sheet. **The netlist is in this script** (`PARTS`): change it there and run `python3 pcb/tools/gen_schematic.py`, until the layout starts. After that the KiCad files become the source |
+
+**How the sheet is drawn:** every connected pin has a short wire and a **net label**, so the connections are defined by the names. It is less pretty than a hand-drawn schematic, but every connection is explicit and the checks are reliable. Unused pins have a no-connect flag. The 3D model of the ESP32 module comes from Espressif's library: install "Espressif KiCad library" from KiCad's Plugin and Content Manager to see it.
 
 ## Principle: copy what works, invent nothing
 
@@ -189,7 +201,7 @@ None of these exist in today's working build, so they are not on the board:
 ## Roadmap
 
 1. ~~Close the open decisions.~~
-2. Schematic in KiCad (`pcb/kicad/`), ERC clean, DigiKey codes.
+2. Schematic in KiCad (`pcb/kicad/`): **v0.1 generated**, ERC to run in KiCad 10, MPNs in the `MPN` field.
 3. Layout, DRC clean, 3D check.
 4. Gerbers for JLCPCB (5 boards + stencil), BOM for DigiKey.
 5. Bring-up:

@@ -35,7 +35,7 @@ def uid():
 # --------------------------------------------------------------------------
 # Placement (board coordinates, rotation in degrees). See pcb/README.md.
 # --------------------------------------------------------------------------
-LOGO_AT = (62.5, 40.0)             # centre of the 20 mm logo (free area above the PowerBoost)
+LOGO_AT = (62.5, 42.5)             # centre of the 20 mm logo (free area above the PowerBoost)
 PB_X0, PB_Y0 = 39.0, 73.0          # PowerBoost corner (Adafruit's origin, USB end, header edge)
 DY = -6.0                          # USB / CP2102N cluster: shift from its first position (y 46..62)
 # Board orientation = the enclosure seen from the front (lid removed). The cables
@@ -176,7 +176,7 @@ PRE_VIAS = [(n, x, y + DY) for n, x, y in
 HV_KEEPOUT = (W - 41.0, H - 31.2, W, H)      # no autorouted copper in the 230 V zone
 EDGE_CLR = 0.7                               # extra keepout around it for the router: slot edge clearance 0.5 + half track
 # reference texts moved (footprint-local position) where they would sit on a neighbour's silkscreen
-PROJECT, REVISION = "esp32-nuki-fingerprint", "v0.5"
+PROJECT, REVISION = "esp32-nuki-fingerprint", "v0.6"
 REF_LOCAL = {"F1": (2.54, 0.0), "F2": (2.54, 0.0), "RV1": (3.75, 1.15), "Q2": (0.0, 2.4)}
 LV_POUR = [(0, 0), (W, 0), (W, H - 31.7), (W - 45.0, H - 31.7), (W - 45.0, H), (0, H)]   # GND pours, >= 6 mm from 230 V copper
 

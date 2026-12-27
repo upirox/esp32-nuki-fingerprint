@@ -2,7 +2,7 @@
 
 A single carrier board that replaces the parts the indoor box is built from today: the ESP32-WROOM-32U DevKit, its screw-terminal adapter, the 230 V power supply PCB, the battery-voltage divider board and the hand wiring. The **Adafruit PowerBoost 1000C stays a separate board**, plugged into a header on the carrier.
 
-**Status: schematic v0.2 (JST plate connectors, carrier spares), layout v0.5: placed as in the indoor box and autorouted, 0 unconnected in our own check. ERC and DRC in KiCad to run.**
+**Status: schematic v0.2 (JST plate connectors, carrier spares), layout v0.6: placed as in the indoor box and autorouted, 0 unconnected in our own check. ERC and DRC in KiCad to run.**
 
 ## Files
 
@@ -175,7 +175,7 @@ Repair takes hot air. Plan B, only if needed: FT231XS (SSOP-20) in a second revi
 - Mounting holes M3 at the corners.
 - Final size follows the layout. The box gets redesigned around it afterwards.
 
-### Placement v0.5 (92 × 106 mm)
+### Placement v0.6 (92 × 106 mm)
 
 The board is drawn as it sits in the indoor box, seen from the front with the lid off. The cables keep the entries they have today (`internal-wiring.png`), because neither the 230 V cable nor the plate cables can be re-routed. The board goes against the **left wall**, so the right side keeps about 45 mm for the connectors and the wire bends.
 
@@ -190,9 +190,9 @@ The board is drawn as it sits in the indoor box, seen from the front with the li
 | top edge | J6 LED strip (330 Ω next to it), J7 indoor buzzer; J9 spare header and AMS1117 below | the strip is at the top of the box |
 | left edge, middle | USB-C (J3), USBLC6, CP2102N | reachable through a hole in the left wall of the box |
 
-**Revision rule:** every change to the board (placement, routing, footprints, silkscreen) raises the printed revision by 0.1 (`REVISION` in `place_route.py`, printed next to the project name). The README status and the commit message carry the same number. Current: **v0.5**.
+**Revision rule:** every change to the board (placement, routing, footprints, silkscreen) raises the printed revision by 0.1 (`REVISION` in `place_route.py`, printed next to the project name). The README status and the commit message carry the same number. Current: **v0.6**.
 
-**Front silkscreen:** the oxid logo (20 mm, the same artwork as `esp32-carrier-lab`, one board-only footprint `LOGO1` (`nuki_carrier.pretty/Logo_oxid_20mm`) as in RainIQ, so it moves as a single item) above the PowerBoost, with the project name and revision above it as a text of the same footprint: `esp32-nuki-fingerprint v0.5` (`PROJECT`, `REVISION` in `place_route.py`).
+**Front silkscreen:** the oxid logo (20 mm, the same artwork as `esp32-carrier-lab`, one board-only footprint `LOGO1` (`nuki_carrier.pretty/Logo_oxid_20mm`) as in RainIQ, so it moves as a single item) above the PowerBoost, with the project name and revision above it as a text of the same footprint: `esp32-nuki-fingerprint v0.6` (`PROJECT`, `REVISION` in `place_route.py`).
 
 For the box redesign: the board against the left wall with a hole in front of the USB-C; about 45 mm free between the right edge and the right wall for J1 and the JST plugs.
 
@@ -242,7 +242,7 @@ None of these exist in today's working build, so they are not on the board:
 
 1. ~~Close the open decisions.~~
 2. Schematic in KiCad (`pcb/kicad/`): **v0.1 generated**, ERC to run in KiCad 10, MPNs in the `MPN` field.
-3. Layout: **v0.5 placed (cable entries as in the indoor box, 230 V block of the lab carrier) and autorouted**; DRC clean, 3D check and manual clean-up to do.
+3. Layout: **v0.6 placed (cable entries as in the indoor box, 230 V block of the lab carrier) and autorouted**; DRC clean, 3D check and manual clean-up to do.
 4. Gerbers for JLCPCB (5 boards + stencil), BOM for DigiKey.
 5. Bring-up:
    - first a board with only the CP2102N and USB-C: the PC must see the serial port;

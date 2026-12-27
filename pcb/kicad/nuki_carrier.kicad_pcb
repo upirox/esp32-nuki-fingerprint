@@ -7918,7 +7918,7 @@
 			(layer "F.SilkS")
 			(uuid "50a40b6b-7fec-48c0-b3dc-3e075cf72728")
 		)
-		(fp_text user "esp32-nuki-fingerprint v0.5"
+		(fp_text user "esp32-nuki-fingerprint v0.6"
 			(at 0 -11.4 0)
 			(layer "F.SilkS")
 			(uuid "a20da4c6-1044-4ba1-8ea5-4453a118dae7")

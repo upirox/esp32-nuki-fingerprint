@@ -2,7 +2,7 @@
 
 A single carrier board that replaces the parts the indoor box is built from today: the ESP32-WROOM-32U DevKit, its screw-terminal adapter, the 230 V power supply PCB, the battery-voltage divider board and the hand wiring. The **Adafruit PowerBoost 1000C stays a separate board**, plugged into a header on the carrier.
 
-**Status: schematic v0.1 (ERC clean), layout v0.2: placed and autorouted, 0 unconnected in our own check. DRC in KiCad to run.**
+**Status: schematic v0.1 (ERC clean), layout v0.3: placed as in the indoor box and autorouted, 0 unconnected in our own check. DRC in KiCad to run.**
 
 ## Files
 
@@ -12,10 +12,10 @@ A single carrier board that replaces the parts the indoor box is built from toda
 | `kicad/nuki_carrier.kicad_sym`, `sym-lib-table` | project symbols: ESP32-WROOM-32UE (from Espressif's KiCad library), CP2102N, IRM-10-5, fuse, varistor, NPN, connectors, mounting hole |
 | `kicad/nuki_carrier.pretty/`, `fp-lib-table` | project footprints: ESP32-WROOM-32UE (Espressif), IRM-10-5, 5×20 fuse holder and varistor (from the PSU PCB in production). Everything else uses KiCad's standard footprints, with the names RainIQ already uses |
 | `kicad/nets.md` | every net and the pins on it, for review |
-| `kicad/nuki_carrier.kicad_pcb` | the board, 122 × 84 mm, 2 layers. Open it, press **B** (fill zones), then **Inspect → Design Rules Checker** |
+| `kicad/nuki_carrier.kicad_pcb` | the board, 100 × 125 mm, 2 layers. Open it, press **B** (fill zones), then **Inspect → Design Rules Checker** |
 | `kicad/nuki_carrier.dsn` / `.ses` | Specctra files exchanged with Freerouting (kept so the import can be redone without routing again) |
 | `tools/imported_footprints.kicad_pcb` | the board as KiCad wrote it after *Update PCB from Schematic* (F8): footprints only, never edited. Source for `place_route.py` |
-| `tools/place_route.py` | placement, outline, 230 V tracks, hand fan-out (USB-C, CP2102N pad), DSN export and SES import. `place` → Freerouting → `import`, see the script header |
+| `tools/place_route.py` | placement, outline, 230 V tracks, hand fan-out (USB-C, USBLC6 → CP2102N, CP2102N pad), DSN export and SES import. `place` → Freerouting → `import`, see the script header |
 | `tools/gen_schematic.py` | generator of the sheet. **The netlist is in this script** (`PARTS`): change it there and run `python3 pcb/tools/gen_schematic.py`, until the layout starts. After that the KiCad files become the source |
 
 **How the sheet is drawn:** every connected pin has a short wire and a **net label**, so the connections are defined by the names. It is less pretty than a hand-drawn schematic, but every connection is explicit and the checks are reliable. Unused pins have a no-connect flag. The 3D model of the ESP32 module comes from Espressif's library: install "Espressif KiCad library" from KiCad's Plugin and Content Manager to see it.
@@ -166,15 +166,21 @@ Repair takes hot air. Plan B, only if needed: FT231XS (SSOP-20) in a second revi
 - Mounting holes M3 at the corners.
 - Final size follows the layout. The box gets redesigned around it afterwards.
 
-### Placement v0.2 (122 × 84 mm)
+### Placement v0.3 (100 × 125 mm)
 
-| Area | What sits there |
-|---|---|
-| top left | 230 V zone: J1 (mains in, left edge), F1/F2, RV1, IRM-10-5. Outlined on Cmts.User, "230 V - DANGER" on both silkscreens, no GND pour |
-| top right | PowerBoost on J8 + 2 standoffs, its CHRG/DONE LEDs on the edge towards the front; D2 (green 3V3 LED) just below them; J2 battery on the right edge |
-| middle | ESP32 module (U.FL to the right, away from the 230 V), BOOT/EN buttons, AMS1117 with C5/C6 |
-| left edge | USB-C, USBLC6, CP2102N, auto-program transistors |
-| bottom edge | J4 (plate cable 1) and J5 (plate cable 2) side by side, wire entry outwards; J6 strip, J7 indoor buzzer; J9 spare header on the right |
+The board is drawn as it sits in the indoor box, seen from the front with the lid off. The cables keep the entries they have today (`internal-wiring.png`), because neither the 230 V cable nor the plate cables can be re-routed:
+
+| Area | What sits there | Why |
+|---|---|---|
+| bottom right | 230 V zone: J1 (mains in, right edge), F1/F2, RV1, IRM-10-5 AC side. Outlined on Cmts.User, "230 V - DANGER" on both silkscreens, no GND pour | the 230 V cable comes in from the right wall at mid height, as today into the 230 V bay |
+| right edge, above the 230 V | J5 (plate cable 2) right above the 230 V zone, J4 (plate cable 1) above it, wire entry to the right | the plate cables come in from the same wall, just above the 230 V |
+| bottom left | J2 battery (entry down), PSU output caps, mains sense, D2 green 3V3 LED | the battery comes up from the battery bay below |
+| left, lower half | PowerBoost on J8 + 2 standoffs, header edge (CHRG/DONE LEDs) down, D2 right below its LEDs | short battery and 5 V paths |
+| top left | ESP32 module, U.FL up; EN/BOOT buttons on the left edge | the antenna SMA is in the top wall, left |
+| top edge | J6 LED strip (330 Ω next to it), J7 indoor buzzer, J9 spare header, AMS1117 | the strip is at the top of the box |
+| left edge, middle | USB-C, USBLC6, CP2102N, auto-program | |
+
+For the box redesign: leave about 20 mm between the right edge and the wall (plugs of J1/J4/J5 and wire bends), and room on the left for a USB-C plug.
 
 Tracks: 230 V 1.0 mm (hand-routed), power 0.5 mm, signals 0.2 mm, clearance 0.15 mm, vias 0.6/0.3, GND pour on both layers outside the 230 V zone. The CP2102N exposed pad has 4 GND vias (tent them). Still to do by hand: the milled slot under the IRM-10-5, copper area under the AMS1117 tab, a look at the routing.
 
@@ -218,7 +224,7 @@ None of these exist in today's working build, so they are not on the board:
 
 1. ~~Close the open decisions.~~
 2. Schematic in KiCad (`pcb/kicad/`): **v0.1 generated**, ERC to run in KiCad 10, MPNs in the `MPN` field.
-3. Layout: **v0.2 placed and autorouted**; DRC clean, 3D check and manual clean-up to do.
+3. Layout: **v0.3 placed (cable entries as in the indoor box) and autorouted**; DRC clean, 3D check and manual clean-up to do.
 4. Gerbers for JLCPCB (5 boards + stencil), BOM for DigiKey.
 5. Bring-up:
    - first a board with only the CP2102N and USB-C: the PC must see the serial port;

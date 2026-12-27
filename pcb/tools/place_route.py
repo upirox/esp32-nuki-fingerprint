@@ -55,9 +55,9 @@ def _c(x, y):
 
 PLACE = {
     # 230 V zone, bottom right (esp32-carrier-lab block, turned)
-    "J1": (*_c(5.3, 15.0), 90),         # MKDS 1,5/2-5,08, entry to the right edge
+    "J1": (*_c(5.6, 15.0), 90),         # MKDS 1,5/2-5,08, entry to the right edge (pin-1 mark inside the edge)
     "F1": (*_c(15.0, 13.0), 180),       # TR5 on L
-    "F2": (*_c(15.0, 24.5), 180),       # TR5 on N
+    "F2": (*_c(15.0, 23.8), 180),       # TR5 on N (0.7 mm lower than on the carrier: outline clear of the slot)
     "RV1": (*_c(27.0, 14.0), 90),       # carrier x 26 + 1 mm: this varistor footprint is 6 mm wide
     "PS1": (*_c(37.0, 13.2), 180),      # AC pins on the right, DC pins on the left
     # PSU output and mains sense, above the PSU's DC end
@@ -128,11 +128,11 @@ PLACE = {
 # 230 V tracks, 1.5 mm, all on B.Cu as on the carrier (carrier coordinates, turned by _c)
 HV_W = 1.5
 _HV0 = [
-    ("B.Cu", "AC_L_IN", [(5.3, 15.0), (9.6517, 15.0), (11.6517, 13.0), (15.0, 13.0)]),
-    ("B.Cu", "AC_N_IN", [(5.3, 20.08), (9.72, 24.5), (15.0, 24.5)]),
+    ("B.Cu", "AC_L_IN", [(5.6, 15.0), (9.6517, 15.0), (11.6517, 13.0), (15.0, 13.0)]),
+    ("B.Cu", "AC_N_IN", [(5.6, 20.08), (9.32, 23.8), (15.0, 23.8)]),
     ("B.Cu", "AC_L", [(20.08, 13.01), (26.0, 13.01), (27.0, 14.0)]),
     ("B.Cu", "AC_L", [(27.0, 14.0), (27.8, 13.2), (37.0, 13.2)]),
-    ("B.Cu", "AC_N", [(20.08, 24.51), (21.19, 24.51), (24.2, 21.5), (27.0, 21.5)]),
+    ("B.Cu", "AC_N", [(20.08, 23.81), (21.69, 23.81), (24.0, 21.5), (27.0, 21.5)]),
     ("B.Cu", "AC_N", [(27.0, 21.5), (29.45, 23.95), (37.0, 23.95)]),
 ]
 HV_ROUTES = [(l, n, [_c(x, y) for x, y in pts]) for l, n, pts in _HV0]
@@ -176,7 +176,7 @@ PRE_VIAS = [(n, x, y + DY) for n, x, y in
 HV_KEEPOUT = (W - 41.0, H - 31.2, W, H)      # no autorouted copper in the 230 V zone
 EDGE_CLR = 0.7                               # extra keepout around it for the router: slot edge clearance 0.5 + half track
 # reference texts moved (footprint-local position) where they would sit on a neighbour's silkscreen
-PROJECT, REVISION = "esp32-nuki-fingerprint", "v0.4"
+PROJECT, REVISION = "esp32-nuki-fingerprint", "v0.5"
 REF_LOCAL = {"F1": (2.54, 0.0), "F2": (2.54, 0.0), "RV1": (3.75, 1.15), "Q2": (0.0, 2.4)}
 LV_POUR = [(0, 0), (W, 0), (W, H - 31.7), (W - 45.0, H - 31.7), (W - 45.0, H), (0, H)]   # GND pours, >= 6 mm from 230 V copper
 

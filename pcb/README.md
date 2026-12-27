@@ -68,7 +68,7 @@ flowchart LR
 | AMS1117-3.3 + 22 µF in / out | the same (SOT-223) | none |
 | EN: pull-up + 0.1 µF; C15 on GPIO0 not fitted | the same | none |
 | SW1 EN, SW2 BOOT | the same, 6 × 6 mm through-hole | package |
-| red power LED + 2 k | the same | 1206 |
+| red power LED + 2 k, on 3V3 | **green** LED on 3V3 (ESP powered), 1 k | colour, brightness for a light pipe; today the DevKit's red LED is masked and the light pipes show the PowerBoost LEDs |
 | 0402 passives | 1206 | package |
 
 ## Pin map (unchanged from the current build)
@@ -146,6 +146,7 @@ Repair takes hot air. Plan B, only if needed: FT231XS (SSOP-20) in a second revi
 - 2-layer board, 1.6 mm, 1 oz copper, solid GND on the bottom layer.
 - The module at a board edge, the U.FL reachable, away from the 230 V zone.
 - AMS1117 with a copper area for heat, as on the DevKitC.
+- The green 3V3 LED (D2) next to the PowerBoost's LEDs, on the side the light pipes come from, so the new lid can add one more pipe for it.
 - Mounting holes M3 at the corners.
 - Final size follows the layout. The box gets redesigned around it afterwards.
 
@@ -159,7 +160,7 @@ Repair takes hot air. Plan B, only if needed: FT231XS (SSOP-20) in a second revi
 | U4 | USB ESD | ST USBLC6-2SC6 | SOT-23-6 |
 | Q1, Q2 | auto-program | SS8050 (or MMBT8050) | SOT-23 |
 | D1 | USB → 5V_SYS | BAT760 / 1N5819HW | SOD-323 / SOD-123 |
-| D2 | power LED | red LED + 2 k | 1206 |
+| D2 | ESP power LED (3V3) | Kingbright KA-3528CGCKT green (as RainIQ) + 1 k | PLCC-2 3528 / 1206 |
 | PS1 | 230 V → 5 V 2 A | Mean Well IRM-10-5 | THT |
 | F1, F2 | fuses on L and N | T500mA 5×20 in PCB holders (or TR5) | THT |
 | RV1 | varistor | 10D471K | THT |

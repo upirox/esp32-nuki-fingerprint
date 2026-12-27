@@ -261,8 +261,8 @@ def C(ref, value, at, a, b, mpn=""):
 
 # ---- block 1: 230 V input and PSU (as the current PSU PCB, + fuse on N) ----
 X, Y = 30, 50
-part("J1", f"{P}:Conn_01x02", "230V L N", "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
-     (X, Y), {"1": "AC_L_IN", "2": "AC_N_IN"}, "Phoenix 1757242 + plug 1757019")
+part("J1", f"{P}:Conn_01x02", "230V L N", "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+     (X, Y), {"1": "AC_L_IN", "2": "AC_N_IN"}, "Phoenix MKDS 1,5/2-5,08 (1715721), as J1 of esp32-carrier-lab (spares)")
 part("F1", f"{P}:Fuse", "T1A", "Fuse:Fuseholder_TR5_Littelfuse_No560_No460", (X + 30, Y), {"1": "AC_L_IN", "2": "AC_L"},
      "Littelfuse 37211000411 (TR5 T1A) + socket 56000001009 (spares of esp32-carrier-lab)")
 part("F2", f"{P}:Fuse", "T1A", "Fuse:Fuseholder_TR5_Littelfuse_No560_No460", (X + 50, Y), {"1": "AC_N_IN", "2": "AC_N"},

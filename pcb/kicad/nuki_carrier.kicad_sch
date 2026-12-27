@@ -6353,7 +6353,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 			(at 30.48 49.53 0)
 			(effects
 				(font
@@ -6371,7 +6371,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "Phoenix 1757242 + plug 1757019"
+		(property "MPN" "Phoenix MKDS 1,5/2-5,08 (1715721), as J1 of esp32-carrier-lab (spares)"
 			(at 30.48 49.53 0)
 			(effects
 				(font

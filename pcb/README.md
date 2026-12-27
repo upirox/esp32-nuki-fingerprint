@@ -121,7 +121,7 @@ The remaining module pins go to a spare header (J9) for future use: GPIO 14, 22,
 
 | Ref | Connector | Type | Pins |
 |---|---|---|---|
-| J1 | 230 V in | Phoenix MSTBA 2,5/2-G-5,08, pluggable | L, N |
+| J1 | 230 V in | Phoenix MKDS 1,5/2-5,08 screw terminal, as J1 of `esp32-carrier-lab` (spares) | L, N |
 | J2 | battery pack | JST VH S2P-VH (side entry), 0.33–0.83 mm² contacts | BAT+, BAT− |
 | J3 | USB-C | GCT USB4105-GF-A, on the left edge behind a hole in the box | programming / logs, without opening the box |
 | J4 | plate **P1** (cable 1), 0.22 mm² wires | JST XH S7B-XH-A (side entry) | SCK, MOSI, CS, DC, RES, outdoor buzzer, shield |
@@ -138,7 +138,7 @@ The remaining module pins go to a spare header (J9) for future use: GPIO 14, 22,
 - **Cable 1** carries power and the display: 3V3 and GND on the 0.50 mm² pair, plus the outdoor buzzer.
 - **Cable 2** carries the reader and the sensors: the second GND and the ring LED on the 0.50 mm² pair.
 
-**Why two JST families:** XH contacts (SXH-001T-P0.6) take 0.08–0.33 mm², so the 0.22 mm² wires fit and the 0.50 mm² pair doesn't. The pair goes on a VH (SVH-21T-P1.1, 0.33–0.83 mm²). The battery uses a VH too. Crimping tools for XH and VH are needed; the 230 V input stays on a Phoenix 5.08 mm terminal.
+**Why two JST families:** XH contacts (SXH-001T-P0.6) take 0.08–0.33 mm², so the 0.22 mm² wires fit and the 0.50 mm² pair doesn't. The pair goes on a VH (SVH-21T-P1.1, 0.33–0.83 mm²). The battery uses a VH too. Crimping tools for XH and VH are needed; the 230 V input stays on the Phoenix MKDS 5.08 mm screw terminal of the lab carrier.
 
 The shields go to pole 7 of the XH connectors, tied to GND **on this board only** and left open at the plate. The plate side gets the same two groups: its wiring is redone when the cables are changed.
 

@@ -190,6 +190,8 @@ The board is drawn as it sits in the indoor box, seen from the front with the li
 | top edge | J6 LED strip (330 Ω next to it), J7 indoor buzzer; J9 spare header and AMS1117 below | the strip is at the top of the box |
 | left edge, middle | USB-C (J3), USBLC6, CP2102N | reachable through a hole in the left wall of the box |
 
+**Revision rule:** every change to the board (placement, routing, footprints, silkscreen) raises the printed revision by 0.1 (`REVISION` in `place_route.py`, printed next to the project name). The README status and the commit message carry the same number. Current: **v0.4**.
+
 **Front silkscreen:** the oxid logo (20 mm, the same artwork as `esp32-carrier-lab`, one board-only footprint `LOGO1` (`nuki_carrier.pretty/Logo_oxid_20mm`) as in RainIQ, so it moves as a single item) above the PowerBoost, with the project name and revision above it as a text of the same footprint: `esp32-nuki-fingerprint v0.4` (`PROJECT`, `REVISION` in `place_route.py`).
 
 For the box redesign: the board against the left wall with a hole in front of the USB-C; about 45 mm free between the right edge and the right wall for J1 and the JST plugs.

@@ -14,13 +14,13 @@ flowchart LR
         AC["L / N terminal"] --> F1["Fuses T500mA on L and N + MOV"] --> PSU["IRM-10-5 (5 V 2 A)"]
     end
     PSU -- "5V_PSU" --> SENSE["Mains sense divider -> GPIO36"]
-    PSU -- "5V_PSU -> USB pad" --> PB["PowerBoost 1000C (on header)"]
+    PSU -- "5V_IN" --> PB["PowerBoost 1000C (on header)"]
+    USB["USB-C"] -- "VBUS via Schottky -> 5V_IN" --> PB
     BAT["18650 pack terminal"] -- "BAT" --> PB
     BAT --> VBAT["BAT divider -> GPIO39"]
     PB -- "5V out" --> SYS["5V_SYS"]
-    USB["USB-C"] -- "VBUS via Schottky" --> SYS
     USB --> UART["USB-UART + auto-program"] --> ESP["ESP32-WROOM-32UE (U.FL)"]
-    SYS --> BUCK["3.3 V buck 2 A"] --> V33["3V3 (ESP)"]
+    SYS --> BUCK["3.3 V switching regulator TRACO TSR 1-2433 (SIP-3)"] --> V33["3V3 (ESP)"]
     V33 --> LIM["Current-limited switch"] --> PLATE["Plate connectors P1 / P2 (alarm cables, ESD + series R)"]
     SYS --> PTC["PTC"] --> STRIP["LED strip connector (5 V level shifter)"]
     ESP --> BUZ["Indoor buzzer module connector (lid)"]
@@ -31,30 +31,30 @@ flowchart LR
 
 | Rail | Source | Load | Notes |
 |---|---|---|---|
-| **5V_PSU** | IRM-10-5, on the board | PowerBoost USB input, mains-sense divider | the circuit of the current PSU PCB, with **a T500mA fuse on both L and N** (Italian sockets and boxes don't guarantee which wire is live), 10D471K varistor after the fuses, 220 µF + 100 nF output caps |
+| **5V_IN** | IRM-10-5, on the board; USB VBUS through a Schottky diode | PowerBoost USB (charger) input, mains-sense divider (on the PSU side of the OR-ing) | the circuit of the current PSU PCB, with **a T500mA fuse on both L and N** (Italian sockets and boxes don't guarantee which wire is live), 10D471K varistor after the fuses, 220 µF + 100 nF output caps |
 | **BAT** | 3×18650 in parallel, terminal on the board | PowerBoost Bat pad, divider to GPIO39 | the battery wires no longer go to the PowerBoost pads by hand |
-| **5V_SYS** | PowerBoost 5 V output; USB VBUS through a Schottky diode | 3.3 V buck, LED strip, level shifter | when the PowerBoost is running its 5.2 V reverse-biases the USB diode: nothing flows back into the PC |
-| **3V3** | synchronous buck, 2 A (candidate: TLV62569) | ESP32, USB-UART I/O | a buck instead of an LDO: on battery the PowerBoost gives at most ~1 A at 5 V, and an LDO would waste ~40 % of it |
+| **5V_SYS** | PowerBoost 5 V output only | 3.3 V regulator, LED strip, level shifter | USB feeds the PowerBoost input, not this rail: on the bench (no mains, no battery) USB alone runs the whole board through the PowerBoost, with no diode drop on 5V_SYS. With mains on, the PSU's 5.0 V reverse-biases the USB diode, so nothing flows back into the PC |
+| **3V3** | **TRACO TSR 1-2433**, 1 A switching regulator in a SIP-3 through-hole package (the same family as RainIQ's TSR 1-2450) | ESP32, USB-UART I/O, plate | switching, not an LDO: on battery the PowerBoost gives at most ~1 A at 5 V, and an LDO would waste ~40 % of it. Three pins, no inductor to lay out, short-circuit and thermal protection built in |
 | **3V3_PLATE** | 3V3 through a current-limited load switch (~500 mA) | the outdoor plate (R503, OLED, PIR, buzzer, ring LED) | a short in the 2 m cable trips the switch, the ESP keeps running and can report it |
 
-Power budget (peak): ESP32 ~500 mA, plate ~150 mA, LED strip (12 × WS2812, one colour at 60 %) ~250 mA at 5 V. With the buck, the 5V_SYS load stays around 0.7 A, inside what the PowerBoost delivers on battery.
+Power budget (peak): ESP32 ~500 mA, plate ~150 mA, LED strip (12 × WS2812, one colour at 60 %) ~250 mA at 5 V. With the switching regulator, the 5V_SYS load stays around 0.7 A, inside what the PowerBoost delivers on battery.
 
 **"Protected" 3.3 V:**
-- PTC + TVS on 5V_SYS before the buck;
-- the buck's own current limit and thermal shutdown;
+- PTC + TVS on 5V_SYS before the regulator;
+- the regulator's own short-circuit and thermal protection;
 - the plate output behind its own limited switch;
 - TVS / ESD arrays on every line that leaves the box.
 
 ## ESP32 section
 
 - **Module:** ESP32-WROOM-32**UE** (U.FL connector for the external antenna, like the current 32U). N8 (8 MB flash) recommended: more room for OTA updates. N4 also works with the current partitions.
-- **USB-C** (USB 2.0, 5.1 k CC pull-downs) for programming and logs. **USB-UART bridge:** CP2102N or CH340C (decision below), with ESD protection on D+/D−.
+- **USB-C** (USB 2.0, 5.1 k CC pull-downs) for programming and logs, ESD protection on D+/D−. **USB-UART bridge: FTDI FT231XS** (SSOP-20), see "Component format".
 - **Auto-program:** two NPN transistors on DTR/RTS → EN / GPIO0, as on the DevKits. No buttons need pressing to flash.
 - **Buttons:** EN (reset) and BOOT (GPIO0).
 - EN: 10 k pull-up + 1 µF.
 - Bulk decoupling: 22 µF + 100 nF at the module.
 - Status LED on 3V3.
-- **Antenna:** keep-out under the module's antenna end is not needed (U.FL), but the module sits at the board edge, away from the buck inductor and the 230 V zone.
+- **Antenna:** keep-out under the module's antenna end is not needed (U.FL), but the module sits at the board edge, away from the regulator and the 230 V zone.
 
 ## Pin map (unchanged from the current build)
 
@@ -101,6 +101,18 @@ Spare GPIOs on a small header for the future: 14, 22, 2 (strapping, LED-safe), w
 
 The shields go to the `shield` pole of each connector, tied to GND **on this board only** (left open at the plate). The plate side gets the same two groups: its wiring is redone when the cables are changed.
 
+## Component format
+
+The same rule as RainIQ (`irrigation-controller`, requirement R8): **solderable without hot air**.
+
+- Through-hole, plus "easy" SMD only: **1206** (0805 where 1206 doesn't exist), SOT-23 / SOT-23-5/6, SOT-223, SOD-123, SMA/SMB, SOIC.
+- **No 0603, no QFN.**
+- Fine-pitch exceptions, soldered with a stencil and a hot plate (or drag-soldered): the ESP32 module, the USB-C receptacle, the FT231XS (SSOP-20, 0.65 mm).
+- Radial PTC fuses (Bourns MF-R), Phoenix pluggable terminal blocks (MC 1,5 at 3.81 mm for signals, MSTBA 2,5 at 5.08 mm for power and 230 V), Yageo / Samsung 1206 passives: the same families as RainIQ, so the parts already in the drawer can be reused.
+- Sourcing from **DigiKey** (prototype), with Farnell / TME as alternatives. JLCPCB for the bare PCB and, if worthwhile, the stencil.
+
+**USB-UART:** the CP2102N chosen first only exists in QFN, which the rule excludes. The **FT231XS** (FTDI, SSOP-20) keeps what made the CP2102N attractive (reliable drivers, internal clock, full DTR/RTS for the auto-program circuit) in a package that can be drag-soldered. The CH340C (SOIC-16) would be easier to solder, but it is hard to find at DigiKey.
+
 ## Layout rules
 
 - **230 V zone** in one corner:
@@ -116,29 +128,37 @@ The shields go to the `shield` pole of each connector, tied to GND **on this boa
 
 ## Draft BOM
 
-| Ref | Part | Candidate |
-|---|---|---|
-| U1 | ESP32 module | ESP32-WROOM-32UE-N8 |
-| U2 | USB-UART | CP2102N-A02-GQFN24 (24 MHz internal clock, no crystal) |
-| Q1, Q2 | auto-program | 2 × MMBT3904 (or UMH3N dual) |
-| U3 | 3.3 V buck | TLV62569DBV + 2.2 µH inductor |
-| U4 | plate 3V3 load switch | AP22653 or TPS2553 (adjustable current limit, ~500 mA) |
-| U5 | 5 V level shifter | 74AHCT1G125 |
-| U6, U7 | ESD arrays for the plate lines | TPD4E05U06 / SP0504 class |
-| U8 | USB ESD | USBLC6-2SC6 |
-| J5 | PowerBoost | 1×8 female header 2.54 mm, 8.5 mm high |
-| PS1 | 230 V → 5 V | Mean Well IRM-10-5 |
-| F1, F4, RV1 | 2 × fuse T500mA (L and N), varistor 10D471K | in 5×20 holders or TR5 fuses |
-| F2, F3 | PTC 5V_SYS, PTC strip | 1.5 A / 0.5 A hold |
-| D1 | USB OR-ing Schottky | SS14 / B5819W |
-| J1–J9 | connectors | see table |
-
-Parts are meant for **JLCPCB assembly** (the SMD side), with the through-hole parts soldered by hand: terminals, IRM-10-5, header. Exact LCSC codes get filled in with the schematic.
+| Ref | Part | Candidate (DigiKey) | Package |
+|---|---|---|---|
+| U1 | ESP32 module, U.FL | Espressif ESP32-WROOM-32UE-N8 | module (stencil) |
+| U2 | USB-UART | FTDI FT231XS-R | SSOP-20 |
+| Q1, Q2 | auto-program | onsemi MMBT3904 (2×) | SOT-23 |
+| U3 | 3.3 V regulator 1 A | TRACO TSR 1-2433 | SIP-3 THT |
+| U4 | plate 3V3 current-limited switch | Diodes AP22653W6 (or TI TPS2553DBV), ~500 mA | SOT-23-6 |
+| U5 | 5 V level shifter (strip DIN) | TI SN74AHCT1G125DBVR | SOT-23-5 |
+| U6–U9 | ESD arrays, plate lines (4 × 4 channels) | TI TPD4E1U06DBVR | SOT-23-6 |
+| U10 | USB ESD | ST USBLC6-2SC6 | SOT-23-6 |
+| PS1 | 230 V → 5 V 2 A | Mean Well IRM-10-5 | THT |
+| F1, F4 | fuses on L and N | T500mA 5×20 in PCB holders (or TR5) | THT |
+| RV1 | varistor | 10D471K | THT |
+| F2, F3 | PTC 5V_SYS, PTC strip | Bourns MF-R110 (1.1 A), MF-R050 (0.5 A) | radial THT |
+| D1 | USB → 5V_IN OR-ing | Diodes 1N5819HW (B5819W) | SOD-123 |
+| D2 | TVS on 5V_SYS | Littelfuse SMAJ5.0A | SMA |
+| SW1, SW2 | EN, BOOT | 6 × 6 mm tactile switch | THT |
+| J1 | 230 V in | Phoenix MSTBA 2,5/2-G-5,08 + plug | THT |
+| J2 | battery pack | Phoenix MSTBA 2,5/2-G-5,08 + plug | THT |
+| J3 | USB-C | GCT USB4105-GF-A (as RainIQ) | SMD (stencil) |
+| J4, J5 | plate P1, P2 | Phoenix MC 1,5/9-G-3,81 + plug MC 1,5/9-ST-3,81 | THT |
+| J6 | LED strip | JST B3B-XH-A | THT |
+| J7 | indoor buzzer module | JST B3B-XH-A | THT |
+| J8 | PowerBoost | 1×8 female header 2.54 mm, 8.5 mm | THT |
+| J9 | spare GPIO | 1×5 male header 2.54 mm | THT |
+| — | passives | Yageo RC1206 resistors, Samsung CL31 1206 capacitors, 220 µF electrolytic for the PSU output | 1206 / radial |
 
 ## Decisions (closed)
 
 1. **230 V on the same board**, with fuses on both poles.
-2. **USB-UART: CP2102N.**
+2. **USB-UART: FT231XS** (CP2102N dropped: QFN only, see "Component format").
 3. **Plate wiring: two alarm cables** on pluggable terminal blocks (no ethernet).
 4. **Indoor buzzer on the lid** as now, with a 3-pin connector for the same module.
 5. **PowerBoost stacked over the board**, pressed into a female header. Because a single header row only holds one edge, the board also gets **two M2.5 pads under the PowerBoost's mounting holes** for nylon standoffs: a screw (or a printed spacer) keeps it from rocking out with vibration. The area under it is kept free of tall parts (< 7 mm). Its exact outline and pad row get checked against Adafruit's design files before the layout.
@@ -146,9 +166,9 @@ Parts are meant for **JLCPCB assembly** (the SMD side), with the through-hole pa
 ## Roadmap
 
 1. ~~Close the open decisions.~~
-2. Schematic in KiCad (`pcb/kicad/`), ERC clean, LCSC codes.
+2. Schematic in KiCad (`pcb/kicad/`), ERC clean, DigiKey codes.
 3. Layout, DRC clean, 3D check.
-4. Gerbers + BOM + CPL for JLCPCB, order 5 boards.
+4. Gerbers for JLCPCB (5 boards + stencil), BOM for DigiKey.
 5. Bring-up:
    - power rails without the module;
    - then flashing over USB-C;

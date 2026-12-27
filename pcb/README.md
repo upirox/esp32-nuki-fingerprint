@@ -16,6 +16,7 @@ A single carrier board that replaces the parts the indoor box is built from toda
 | `kicad/nuki_carrier.dsn` / `.ses` | Specctra files exchanged with Freerouting (kept so the import can be redone without routing again) |
 | `tools/imported_footprints.kicad_pcb` | the board as KiCad wrote it after *Update PCB from Schematic* (F8), with tracks, zones and outline taken out: footprints only. Source for `place_route.py` |
 | `tools/place_route.py` | placement, outline, 230 V tracks, hand fan-out (USB-C, USBLC6 → CP2102N, CP2102N pad), DSN export and SES import. `place` → Freerouting → `import`, see the script header |
+| `scatola-pcb-interna.scad` | indoor enclosure for the carrier, derived from `../scatola-esp32-interna.scad` (same outer size, cable opening, battery bay and door, LED window, logo). Board against the left wall with a hole for the USB-C, 230 V bay with a wall through the board's milled slot and a screwed cover, light pipes for the PowerBoost LEDs and D2. Check it with F5/F6 in OpenSCAD |
 | `tools/gen_schematic.py` | generator of the sheet. **The netlist is in this script** (`PARTS`): change it there and run `python3 pcb/tools/gen_schematic.py`, until the layout starts. After that the KiCad files become the source |
 
 **How the sheet is drawn:** every connected pin has a short wire and a **net label**, so the connections are defined by the names. It is less pretty than a hand-drawn schematic, but every connection is explicit and the checks are reliable. Unused pins have a no-connect flag. The 3D model of the ESP32 module comes from Espressif's library: install "Espressif KiCad library" from KiCad's Plugin and Content Manager to see it.
@@ -249,4 +250,4 @@ None of these exist in today's working build, so they are not on the board:
    - then the power rails;
    - then the module and flashing;
    - then the full firmware.
-6. Redesign of the indoor box around the board.
+6. Redesign of the indoor box around the board: **first version** `scatola-pcb-interna.scad`, to check in OpenSCAD and with a test print.

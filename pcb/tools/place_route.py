@@ -22,7 +22,7 @@ SRC = os.path.join(HERE, "imported_footprints.kicad_pcb")   # the board as KiCad
 DSN = os.path.join(KIC, "nuki_carrier.dsn")
 SES = os.path.join(KIC, "nuki_carrier.ses")
 OX, OY = 50.0, 40.0
-W, H = 100.0, 125.0
+W, H = 92.0, 106.0
 NS = uuid.UUID("0c7a2b1e-55aa-4d3e-8f00-1234abcd9876")
 _n = [0]
 
@@ -35,30 +35,39 @@ def uid():
 # --------------------------------------------------------------------------
 # Placement (board coordinates, rotation in degrees). See pcb/README.md.
 # --------------------------------------------------------------------------
-PB_X0, PB_Y0 = 3.0, 90.0           # PowerBoost corner (Adafruit's origin, USB end, header edge)
+PB_X0, PB_Y0 = 39.0, 73.0          # PowerBoost corner (Adafruit's origin, USB end, header edge)
 DY = -6.0                          # USB / CP2102N cluster: shift from its first position (y 46..62)
-# Board orientation = the enclosure seen from the front (lid removed): the cables
+# Board orientation = the enclosure seen from the front (lid removed). The cables
 # keep the entries they have today in the indoor box (internal-wiring.png):
 #   - 230 V from the right wall at mid height -> 230 V zone bottom right, J1 on the right edge;
-#   - plate cables from the right wall just above it -> J5 then J4 on the right edge;
+#   - plate cables from the right wall just above it -> J11/J5 then J10/J4 on the right edge;
 #   - battery from the battery bay below -> J2 on the bottom edge, left;
+#   - USB-C on the left edge, behind a hole in the left wall (board against that wall);
 #   - LED strip above -> J6 on the top edge; antenna to the top wall, left -> U.FL top left.
+# The 230 V block (J1, F1, F2, RV1, PS1, tracks, slot) is the one of esp32-carrier-lab
+# (pcb/kicad, top left, DRC clean, built), turned by 180 degrees: carrier (x, y) -> (W - x, H - y).
+
+
+def _c(x, y):
+    return (W - x, H - y)
+
+
 PLACE = {
-    # 230 V zone, bottom right (fuses, varistor and the IRM-10-5 AC side)
-    "J1": (W - 10.6, H - 12.0, 90),     # entry to the right edge
-    "F1": (W - 19.0, H - 6.0, 90),
-    "F2": (W - 30.0, H - 6.0, 90),
-    "PS1": (W - 40.0, H - 12.0, 180),   # AC pins on the right, DC pins on the left
-    "RV1": (W - 38.0, H - 31.0, 180),
-    # PSU output, mains sense, battery connector, 3V3 LED (bottom left)
-    "C1": (6.0, 104.0, 0),
-    "C2": (16.0, 104.0, 90),
-    "R1": (21.0, 95.0, 0),
-    "R2": (27.0, 95.0, 0),
-    "C3": (33.0, 95.0, 0),
-    "D2": (10.0, 94.0, 0),              # just below the PowerBoost CHRG/DONE LEDs (light pipes)
-    "R5": (10.0, 98.0, 0),
-    "J2": (8.0, H - 10.5, 0),           # battery, entry to the bottom edge
+    # 230 V zone, bottom right (esp32-carrier-lab block, turned)
+    "J1": (*_c(5.3, 15.0), 90),         # MKDS 1,5/2-5,08, entry to the right edge
+    "F1": (*_c(15.0, 13.0), 180),       # TR5 on L
+    "F2": (*_c(15.0, 24.5), 180),       # TR5 on N
+    "RV1": (*_c(27.0, 14.0), 90),       # carrier x 26 + 1 mm: this varistor footprint is 6 mm wide
+    "PS1": (*_c(37.0, 13.2), 180),      # AC pins on the right, DC pins on the left
+    # PSU output and mains sense, above the PSU's DC end
+    "C1": (16.0, 73.5, 0),
+    "C2": (25.5, 75.0, 0),
+    "R1": (25.0, 70.5, 0),
+    "R2": (30.0, 70.5, 0),
+    "C3": (35.0, 70.5, 0),
+    "D2": (44.0, 75.5, 0),              # just below the PowerBoost CHRG/DONE LEDs (light pipes)
+    "R5": (38.5, 75.5, 0),
+    "J2": (3.5, H - 13.9, 0),           # battery (JST VH), entry to the bottom edge
     # PowerBoost: female header under its pad row, M2.5 under its two holes
     "J8": (PB_X0 + 12.827, PB_Y0 - 1.27, 90),
     "H5": (PB_X0 + 2.54, PB_Y0 - 2.54, 0),
@@ -77,12 +86,12 @@ PLACE = {
     "U3": (46.0, 10.0, 0),
     "C5": (42.0, 18.0, 0),
     "C6": (50.0, 18.0, 0),
-    # top edge: LED strip (330 R next to it), indoor buzzer, spare header
-    "J6": (58.0, 4.0, 0),
+    # top edge: LED strip (330 R next to it), indoor buzzer; spare header below them
+    "J6": (56.0, 4.0, 0),
     "R16": (60.0, 11.0, 0),
-    "J7": (70.0, 4.0, 0),
-    "J9": (84.0, 10.0, 0),
-    # USB-C on the left edge, CP2102N, auto-program
+    "J7": (68.0, 4.0, 0),
+    "J9": (56.0, 25.0, 90),
+    # USB-C on the left edge, CP2102N; auto-program transistors between it and the module
     "J3": (3.1, 55.0 + DY, 270),
     "D1": (12.0, 46.0 + DY, 0),
     "R6": (11.0, 50.0 + DY, 0),
@@ -97,32 +106,35 @@ PLACE = {
     "R9": (34.8, 62.0 + DY, 0),
     "R11": (36.0, 52.0 + DY, 0),
     "R12": (36.0, 56.0 + DY, 0),
-    "R13": (39.5, 46.0 + DY, 0),
-    "Q1": (44.0, 46.0 + DY, 0),
-    "R14": (39.5, 60.0 + DY, 0),
-    "Q2": (44.0, 60.0 + DY, 0),
-    # right edge: plate cables, entry to the right, J5 (cable 2) just above the 230 V zone
-    "J4": (W - 8.5, 41.5, 90),
-    "J5": (W - 8.5, 78.5, 90),
+    "R13": (40.0, 31.0, 0),
+    "Q1": (45.0, 31.0, 0),
+    "R14": (40.0, 35.5, 0),
+    "Q2": (45.0, 35.5, 0),
+    # right edge, entries to the right: cable 2 just above the 230 V zone, cable 1 above it.
+    # VH = 0.50 mm2 pair, XH = 0.22 mm2 wires + shield
+    "J11": (W - 13.9, 72.0, 90),
+    "J5": (W - 9.7, 61.6, 90),
+    "J10": (W - 13.9, 40.2, 90),
+    "J4": (W - 9.7, 29.85, 90),
     # board mounting
     "H1": (3.5, 3.5, 0),
     "H2": (W - 3.5, 3.5, 0),
-    "H3": (3.5, 96.0, 0),
+    "H3": (3.5, 85.0, 0),
     "H4": (W - 3.5, H - 3.5, 0),
 }
 
-# 230 V tracks drawn by hand (layer, net, points), 1 mm wide. Drawn for the
-# first layout (230 V top left) and turned by 180 degrees with the zone.
-HV_W = 1.0
+# 230 V tracks, 1.5 mm, all on B.Cu as on the carrier (carrier coordinates, turned by _c)
+HV_W = 1.5
 _HV0 = [
-    ("F.Cu", "AC_L_IN", [(10.6, 12.0), (16.6, 6.0), (19.0, 6.0)]),
-    ("B.Cu", "AC_N_IN", [(10.6, 17.08), (26.5, 17.08), (30.0, 13.58), (30.0, 6.0)]),
-    ("B.Cu", "AC_L", [(19.0, 28.6), (19.0, 34.0), (36.5, 34.0), (38.0, 32.5), (38.0, 31.0)]),
-    ("B.Cu", "AC_L", [(38.0, 31.0), (38.0, 24.75), (40.0, 22.75)]),
-    ("F.Cu", "AC_N", [(30.0, 28.6), (33.0, 25.6), (33.0, 15.0), (36.0, 12.0), (40.0, 12.0)]),
-    ("F.Cu", "AC_N", [(30.0, 28.6), (30.0, 31.0), (35.0, 36.0), (43.0, 36.0), (45.5, 33.5), (45.5, 31.0)]),
+    ("B.Cu", "AC_L_IN", [(5.3, 15.0), (9.6517, 15.0), (11.6517, 13.0), (15.0, 13.0)]),
+    ("B.Cu", "AC_N_IN", [(5.3, 20.08), (9.72, 24.5), (15.0, 24.5)]),
+    ("B.Cu", "AC_L", [(20.08, 13.01), (26.0, 13.01), (27.0, 14.0)]),
+    ("B.Cu", "AC_L", [(27.0, 14.0), (27.8, 13.2), (37.0, 13.2)]),
+    ("B.Cu", "AC_N", [(20.08, 24.51), (21.19, 24.51), (24.2, 21.5), (27.0, 21.5)]),
+    ("B.Cu", "AC_N", [(27.0, 21.5), (29.45, 23.95), (37.0, 23.95)]),
 ]
-HV_ROUTES = [(l, n, [(W - x, H - y) for x, y in pts]) for l, n, pts in _HV0]
+HV_ROUTES = [(l, n, [_c(x, y) for x, y in pts]) for l, n, pts in _HV0]
+SLOT = (W - 41.0, H - 31.2, W - 2.0, H - 29.2)   # milled slot between the 230 V block and the plate connectors
 # Hand fan-out of the USB-C pads (A6/B6 = D+, A7/B7 = D- interleaved at 0.5 mm),
 # VBUS, and the CP2102N exposed-pad vias. (layer, net, width, points)
 _PRE0 = [
@@ -147,15 +159,17 @@ _PRE0 = [
     ("B.Cu", "CP_VBUS", 0.2, [(24.4, 59.2), (24.4, 59.9), (26.0, 61.5), (30.3, 61.5), (31.46, 60.34)]),
     ("F.Cu", "CP_VBUS", 0.2, [(31.46, 60.34), (31.46, 62.0)]),
 ]
-PRE_ROUTES = [(l, n, w, [(x, y + DY) for x, y in pts]) for l, n, w, pts in _PRE0]
+PRE_ROUTES = [(l, n, w, [(x, y + DY) for x, y in pts]) for l, n, w, pts in _PRE0] + [
+    ("F.Cu", "GND", 0.5, [(8.5, 23.5), (10.3, 25.3), (10.3, 30.7), (8.5, 32.5)]),   # EN and BOOT buttons
+]
 PRE_VIAS = [(n, x, y + DY) for n, x, y in
             [("USB_DP", 5.3, 54.75), ("USB_DP", 5.3, 55.75), ("USB_DP", 11.9, 56.3),
              ("USB_DN", 7.9, 54.25), ("USB_DN", 7.9, 55.25), ("USB_DN", 11.5, 53.65),
              ("CP_VBUS", 24.4, 59.2), ("CP_VBUS", 31.46, 60.34),
              ("USB_DN", 16.6, 54.05), ("USB_DN", 22.6, 56.6), ("GND", 16.3, 55.0)] +
             [("GND", 27.0 + dx, 55.0 + dy) for dx in (-0.8, 0.8) for dy in (-0.8, 0.8)]]   # U2 exposed pad
-HV_KEEPOUT = (W - 52.0, H - 39.0, W, H)      # no autorouted copper in the 230 V zone
-LV_POUR = [(0, 0), (W, 0), (W, H - 43), (W - 54, H - 43), (W - 54, H), (0, H)]   # GND pours, >= 6 mm from 230 V
+HV_KEEPOUT = (W - 41.0, H - 31.2, W, H)      # no autorouted copper in the 230 V zone
+LV_POUR = [(0, 0), (W, 0), (W, H - 31.7), (W - 45.0, H - 31.7), (W - 45.0, H), (0, H)]   # GND pours, >= 6 mm from 230 V copper
 
 POWER_NETS = {"GND", "+5V", "5V_PSU", "BAT", "+3V3", "VBUS"}
 W_SIG, W_PWR, CLR = 0.2, 0.5, 0.15
@@ -200,13 +214,16 @@ def xform(X, Y, r, x, y):
 
 
 def place_footprint(b, X, Y, r):
-    """Move/rotate a footprint block. Pad and text angles in KiCad files are absolute."""
+    """Move/rotate a footprint block. Pad and text angles in KiCad files are absolute,
+    so they turn by the difference between the new rotation and the one in the source."""
+    m0 = re.match(r'\(footprint "[^"]+"\s*\(layer "[^"]+"\)\s*\(uuid "[^"]+"\)\s*\(at [-\d.]+ [-\d.]+(?: ([-\d.]+))?\)', b)
+    r0 = float(m0.group(1) or 0)
     b = re.sub(r'^(\(footprint "[^"]+"\s*\(layer "[^"]+"\)\s*\(uuid "[^"]+"\)\s*)\(at [^)]*\)',
                lambda m: m.group(1) + f"(at {X + OX:.4f} {Y + OY:.4f}{' ' + str(r) if r else ''})", b, count=1)
 
     def rot_at(m):
         x, y, a = m.group(2), m.group(3), float(m.group(4) or 0)
-        a = (a + r) % 360
+        a = (a - r0 + r) % 360
         return f"{m.group(1)}(at {x} {y}{' ' + format(a, 'g') if a else ''})"
     # pads, properties and fp_text carry absolute angles
     b = re.sub(r'(\((?:pad "[^"]*" \w+ \w+|property "[^"]+" "[^"]*"|fp_text \w+ "[^"]*")\s*)\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)',
@@ -261,9 +278,12 @@ def cmd_place():
     x1, y1, x2, y2 = HV_KEEPOUT
     items.append(f'\t(gr_rect (start {OX + x1} {OY + y1}) (end {OX + x2} {OY + y2}) (stroke (width 0.15) (type dash)) '
                  f'(fill no) (layer "Cmts.User") (uuid "{uid()}"))')
-    items.append(f'\t(gr_text "230 V - DANGER" (at {OX + W - 26} {OY + H - 37.0} 0) (layer "F.SilkS") (uuid "{uid()}") '
+    x1, y1, x2, y2 = SLOT
+    items.append(f'\t(gr_rect (start {OX + x1} {OY + y1}) (end {OX + x2} {OY + y2}) (stroke (width 0.1) (type default)) '
+                 f'(fill no) (layer "Edge.Cuts") (uuid "{uid()}"))')
+    items.append(f'\t(gr_text "230 V - DANGER" (at {OX + W - 21.5} {OY + H - 2.2} 0) (layer "F.SilkS") (uuid "{uid()}") '
                  f'(effects (font (size 1.5 1.5) (thickness 0.25) bold)))')
-    items.append(f'\t(gr_text "230 V - DANGER" (at {OX + W - 26} {OY + H - 37.0} 0) (layer "B.SilkS") (uuid "{uid()}") '
+    items.append(f'\t(gr_text "230 V - DANGER" (at {OX + W - 21.5} {OY + H - 2.2} 0) (layer "B.SilkS") (uuid "{uid()}") '
                  f'(effects (font (size 1.5 1.5) (thickness 0.25) bold) (justify mirror)))')
     t = t.rstrip()
     assert t.endswith(")")

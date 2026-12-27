@@ -269,7 +269,7 @@ part("F2", f"{P}:Fuse", "T1A", "Fuse:Fuseholder_TR5_Littelfuse_No560_No460", (X 
      "Littelfuse 37211000411 (TR5 T1A) + socket 56000001009 (spares of esp32-carrier-lab)")
 part("RV1", f"{P}:Varistor", "10D471K", "nuki_carrier:Varistor_Disc_P7.5", (X + 70, Y), {"1": "AC_L", "2": "AC_N"})
 part("PS1", f"{P}:IRM-10-5", "IRM-10-5", "nuki_carrier:MeanWell_IRM-10", (X + 105, Y),
-     {"2": "AC_L", "1": "AC_N", "4": "5V_PSU", "3": "GND"}, "Mean Well IRM-10-5")
+     {"1": "AC_L", "2": "AC_N", "4": "5V_PSU", "3": "GND"}, "Mean Well IRM-10-5")
 part("C1", "Device:C_Polarized", "470u 10V", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm", (X + 140, Y),
      {"1": "5V_PSU", "2": "GND"}, "Panasonic EEU-FR1A471 (spares of esp32-carrier-lab)")
 C("C2", "100n", (X + 155, Y), "5V_PSU", "GND")

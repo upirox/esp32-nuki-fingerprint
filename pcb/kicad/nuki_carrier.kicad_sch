@@ -4839,7 +4839,7 @@
 				(size 1.27 1.27))
 			(justify right bottom))
 		(uuid "b6d32f9e-0add-5cb5-b7c6-b6ebc3428bbb"))
-	(label "AC_L"
+	(label "AC_N"
 		(at 121.92 46.99 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4847,7 +4847,7 @@
 				(size 1.27 1.27))
 			(justify right bottom))
 		(uuid "ab4ad618-ff2c-591a-9f7e-51ae33d4f35b"))
-	(label "AC_N"
+	(label "AC_L"
 		(at 121.92 52.07 180)
 		(fields_autoplaced yes)
 		(effects

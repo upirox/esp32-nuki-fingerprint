@@ -167,7 +167,6 @@ Repair takes hot air. Plan B, only if needed: FT231XS (SSOP-20) in a second revi
   - at least **6 mm creepage** to the low-voltage side;
   - a **milled slot** between the 230 V block and the low-voltage side, as on `esp32-carrier-lab`;
   - no copper pours or vias across the gap;
-  - top and bottom silkscreen warning.
 - Fuses and varistor on the line side, as close as possible to the terminal.
 - 2-layer board, 1.6 mm, 1 oz copper, solid GND on the bottom layer.
 - The module at a board edge, the U.FL reachable, away from the 230 V zone.
@@ -182,7 +181,7 @@ The board is drawn as it sits in the indoor box, seen from the front with the li
 
 | Area | What sits there | Why |
 |---|---|---|
-| bottom right | 230 V block of `esp32-carrier-lab` (built, DRC clean), turned by 180°: J1 MKDS on the right edge, F1/F2 TR5, RV1, IRM-10-5 AC side, 1.5 mm tracks on B.Cu, **2 mm milled slot** above it. Outlined on Cmts.User, "230 V - DANGER" on both silkscreens, no GND pour | the 230 V cable comes in from the right wall at mid height, as today into the 230 V bay |
+| bottom right | 230 V block of `esp32-carrier-lab` (built, DRC clean), turned by 180°: J1 MKDS on the right edge, F1/F2 TR5, RV1, IRM-10-5 AC side, 1.5 mm tracks on B.Cu, **2 mm milled slot** above it. Outlined on Cmts.User (not printed), no GND pour | the 230 V cable comes in from the right wall at mid height, as today into the 230 V bay |
 | right edge, above the slot | cable 2: J11 (VH, 0.50 mm² pair) then J5 (XH, 0.22 mm² + shield); cable 1: J10 (VH) then J4 (XH). Entries to the right | the plate cables come in from the same wall, just above the 230 V |
 | bottom left | J2 battery (JST VH, entry down) | the battery comes up from the battery bay below |
 | above the IRM-10-5 DC end | C1 470 µF, C2, mains sense divider, D2 green 3V3 LED + R5 | |
@@ -190,6 +189,8 @@ The board is drawn as it sits in the indoor box, seen from the front with the li
 | top left | ESP32 module, U.FL up; EN/BOOT buttons on the left edge; auto-program transistors on its right | the antenna SMA is in the top wall, left |
 | top edge | J6 LED strip (330 Ω next to it), J7 indoor buzzer; J9 spare header and AMS1117 below | the strip is at the top of the box |
 | left edge, middle | USB-C (J3), USBLC6, CP2102N | reachable through a hole in the left wall of the box |
+
+**Front silkscreen:** the oxid logo (20 mm, the same artwork as `esp32-carrier-lab`, footprint copy in `nuki_carrier.pretty/Logo_oxid_20mm`) above the PowerBoost, with the project name and revision above it: `esp32-nuki-fingerprint v0.4` (`PROJECT`, `REVISION` in `place_route.py`).
 
 For the box redesign: the board against the left wall with a hole in front of the USB-C; about 45 mm free between the right edge and the right wall for J1 and the JST plugs.
 

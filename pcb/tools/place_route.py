@@ -174,6 +174,8 @@ PRE_VIAS = [(n, x, y + DY) for n, x, y in
 HV_KEEPOUT = (W - 41.0, H - 31.2, W, H)      # no autorouted copper in the 230 V zone
 EDGE_CLR = 0.7                               # extra keepout around it for the router: slot edge clearance 0.5 + half track
 # reference texts moved (footprint-local position) where they would sit on a neighbour's silkscreen
+PROJECT, REVISION = "esp32-nuki-fingerprint", "v0.4"
+LOGO_AT = (62.5, 40.0)                       # centre of the 20 mm logo (free area above the PowerBoost)
 REF_LOCAL = {"F1": (2.54, 0.0), "F2": (2.54, 0.0), "RV1": (3.75, 1.15), "Q2": (0.0, 2.4)}
 LV_POUR = [(0, 0), (W, 0), (W, H - 31.7), (W - 45.0, H - 31.7), (W - 45.0, H), (0, H)]   # GND pours, >= 6 mm from 230 V copper
 
@@ -292,10 +294,15 @@ def cmd_place():
     x1, y1, x2, y2 = SLOT
     items.append(f'\t(gr_rect (start {OX + x1} {OY + y1}) (end {OX + x2} {OY + y2}) (stroke (width 0.1) (type default)) '
                  f'(fill no) (layer "Edge.Cuts") (uuid "{uid()}"))')
-    items.append(f'\t(gr_text "230 V - DANGER" (at {OX + W - 21.5} {OY + H - 2.2} 0) (layer "F.SilkS") (uuid "{uid()}") '
-                 f'(effects (font (size 1.5 1.5) (thickness 0.25) bold)))')
-    items.append(f'\t(gr_text "230 V - DANGER" (at {OX + W - 21.5} {OY + H - 2.2} 0) (layer "B.SilkS") (uuid "{uid()}") '
-                 f'(effects (font (size 1.5 1.5) (thickness 0.25) bold) (justify mirror)))')
+    # logo (same artwork and size as esp32-carrier-lab), project name and revision, front silkscreen
+    logo = open(os.path.join(KIC, "nuki_carrier.pretty", "Logo_oxid_20mm.kicad_mod")).read()
+    lx, ly = LOGO_AT
+    for poly in re.findall(r"\(fp_poly\s*\(pts([\s\S]*?)\)\s*\(layer", logo):
+        pts = " ".join(f"(xy {OX + lx + float(x):.3f} {OY + ly + float(y):.3f})"
+                       for x, y in re.findall(r"\(xy ([-\d.]+) ([-\d.]+)\)", poly))
+        items.append(f'\t(gr_poly (pts {pts}) (stroke (width 0) (type solid)) (fill yes) (layer "F.SilkS") (uuid "{uid()}"))')
+    items.append(f'\t(gr_text "{PROJECT} {REVISION}" (at {OX + lx} {OY + ly - 11.4} 0) (layer "F.SilkS") (uuid "{uid()}") '
+                 f'(effects (font (size 1.2 1.2) (thickness 0.2) bold)))')
     t = t.rstrip()
     assert t.endswith(")")
     t = t[:-1].rstrip() + "\n" + "\n".join(items) + "\n)\n"

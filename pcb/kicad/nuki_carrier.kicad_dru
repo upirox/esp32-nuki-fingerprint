@@ -1,0 +1,20 @@
+(version 1)
+# Rules of esp32-carrier-lab (pcb/kicad), same 230 V block
+# Reinforced insulation 230 V: >= 6 mm between mains and low voltage (copper and holes)
+(rule "MAINS vs SELV"
+  (condition "A.NetClass == 'MAINS' && B.NetClass != 'MAINS'")
+  (constraint clearance (min 6mm))
+  (constraint hole_clearance (min 6mm)))
+# Mains to board edge and milled slot
+(rule "MAINS vs edge"
+  (condition "A.NetClass == 'MAINS'")
+  (constraint edge_clearance (min 3mm)))
+# Between the mains conductors (functional insulation between the poles)
+(rule "MAINS L-N"
+  (condition "A.NetClass == 'MAINS' && B.NetClass == 'MAINS'")
+  (constraint clearance (min 2.4mm))
+  (constraint hole_clearance (min 2.4mm)))
+# GCT USB4105 footprint (KiCad library): its shell pads sit 0.19 mm from the locating holes by design
+(rule "USB-C footprint holes"
+  (condition "A.Parent == 'J3' && B.Parent == 'J3'")
+  (constraint hole_clearance (min 0.15mm)))

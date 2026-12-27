@@ -87,9 +87,9 @@ PLACE = {
     "C5": (42.0, 18.0, 0),
     "C6": (50.0, 18.0, 0),
     # top edge: LED strip (330 R next to it), indoor buzzer; spare header below them
-    "J6": (56.0, 4.0, 0),
+    "J6": (56.0, 5.2, 0),
     "R16": (60.0, 11.0, 0),
-    "J7": (68.0, 4.0, 0),
+    "J7": (68.0, 5.2, 0),
     "J9": (56.0, 25.0, 90),
     # USB-C on the left edge, CP2102N; auto-program transistors between it and the module
     "J3": (3.1, 55.0 + DY, 270),
@@ -161,6 +161,9 @@ _PRE0 = [
 ]
 PRE_ROUTES = [(l, n, w, [(x, y + DY) for x, y in pts]) for l, n, w, pts in _PRE0] + [
     ("F.Cu", "GND", 0.5, [(8.5, 23.5), (10.3, 25.3), (10.3, 30.7), (8.5, 32.5)]),   # EN and BOOT buttons
+    # battery: J2 -> PowerBoost Bat pad, on B.Cu above the PSU, >= 6 mm from the 230 V pins
+    ("B.Cu", "BAT", 0.8, [(3.5, H - 13.9), (9.5, H - 19.9), (9.5, 79.0), (11.0, 77.5), (46.0, 77.5),
+                          (49.5, 74.0), (53.8, 74.0), (PB_X0 + 15.367, 73.4), (PB_X0 + 15.367, PB_Y0 - 1.27)]),
 ]
 PRE_VIAS = [(n, x, y + DY) for n, x, y in
             [("USB_DP", 5.3, 54.75), ("USB_DP", 5.3, 55.75), ("USB_DP", 11.9, 56.3),
@@ -172,7 +175,7 @@ HV_KEEPOUT = (W - 41.0, H - 31.2, W, H)      # no autorouted copper in the 230 V
 LV_POUR = [(0, 0), (W, 0), (W, H - 31.7), (W - 45.0, H - 31.7), (W - 45.0, H), (0, H)]   # GND pours, >= 6 mm from 230 V copper
 
 POWER_NETS = {"GND", "+5V", "5V_PSU", "BAT", "+3V3", "VBUS"}
-W_SIG, W_PWR, CLR = 0.2, 0.5, 0.15
+W_SIG, W_PWR, CLR = 0.2, 0.4, 0.2       # clearance = the project's Default netclass
 
 
 # --------------------------------------------------------------------------
@@ -426,7 +429,7 @@ def cmd_import():
         pts = " ".join(f"(xy {OX + x} {OY + y})" for x, y in LV_POUR)
         items.append(f'\t(zone (net "/GND") (layer "{layer}") (uuid "{uid()}") (name "GND {layer}") '
                      f'(hatch edge 0.5) (connect_pads (clearance 0.3)) (min_thickness 0.25) '
-                     f'(fill (thermal_gap 0.5) (thermal_bridge_width 0.5) (island_removal_mode 1) (island_area_min 10)) '
+                     f'(fill (thermal_gap 0.5) (thermal_bridge_width 0.5) (island_removal_mode 0)) '
                      f'(polygon (pts {pts})))')
     t = t.rstrip()
     t = t[:-1].rstrip() + "\n" + "\n".join(items) + "\n)\n"

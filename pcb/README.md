@@ -193,9 +193,11 @@ The board is drawn as it sits in the indoor box, seen from the front with the li
 
 For the box redesign: the board against the left wall with a hole in front of the USB-C; about 45 mm free between the right edge and the right wall for J1 and the JST plugs.
 
+Design rules (`kicad/nuki_carrier.kicad_dru`, netclasses in the project) are the ones of `esp32-carrier-lab`: MAINS netclass (`AC_*` nets) ≥ 6 mm from everything else, ≥ 3 mm from the edge and the slot, 2.4 mm between L and N. The USB-C footprint gets a local exception for its own shell pads, 0.19 mm from its locating holes.
+
 Clearances checked on the routed board (own script, pads approximated by their bounding box): 230 V copper to any low-voltage copper ≥ 7.2 mm; L to N ≥ 2.48 mm (the J1 pitch), as the 2.4 mm rule of the carrier.
 
-Tracks: 230 V 1.5 mm (hand-routed, as on the carrier), power 0.5 mm, signals 0.2 mm, clearance 0.15 mm, vias 0.6/0.3, GND pour on both layers outside the 230 V zone. The CP2102N exposed pad has 4 GND vias (tent them). Still to do by hand: copper area under the AMS1117 tab, a look at the routing.
+Tracks: 230 V 1.5 mm (hand-routed, as on the carrier), power 0.4 mm (battery 0.8 mm, hand-routed), signals 0.2 mm, clearance 0.2 mm (project Default netclass), vias 0.6/0.3, GND pour on both layers outside the 230 V zone. The CP2102N exposed pad has 4 GND vias (tent them). Still to do by hand: copper area under the AMS1117 tab, a look at the routing.
 
 ## Draft BOM
 

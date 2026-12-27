@@ -48,7 +48,7 @@ Power budget (peak): ESP32 ~500 mA, plate ~150 mA, LED strip (12 × WS2812, one 
 ## ESP32 section
 
 - **Module:** ESP32-WROOM-32**UE** (U.FL connector for the external antenna, like the current 32U). N8 (8 MB flash) recommended: more room for OTA updates. N4 also works with the current partitions.
-- **USB-C** (USB 2.0, 5.1 k CC pull-downs) for programming and logs, ESD protection on D+/D−. **USB-UART bridge: FTDI FT231XS** (SSOP-20), see "Component format".
+- **USB-C** (USB 2.0, 5.1 k CC pull-downs) for programming and logs, ESD protection on D+/D−. **USB-UART bridge: Silicon Labs CP2102N** (QFN-24), the one deliberate exception to the component format, see below.
 - **Auto-program:** two NPN transistors on DTR/RTS → EN / GPIO0, as on the DevKits. No buttons need pressing to flash.
 - **Buttons:** EN (reset) and BOOT (GPIO0).
 - EN: 10 k pull-up + 1 µF.
@@ -107,11 +107,16 @@ The same rule as RainIQ (`irrigation-controller`, requirement R8): **solderable 
 
 - Through-hole, plus "easy" SMD only: **1206** (0805 where 1206 doesn't exist), SOT-23 / SOT-23-5/6, SOT-223, SOD-123, SMA/SMB, SOIC.
 - **No 0603, no QFN.**
-- Fine-pitch exceptions, soldered with a stencil and a hot plate (or drag-soldered): the ESP32 module, the USB-C receptacle, the FT231XS (SSOP-20, 0.65 mm).
+- Fine-pitch exceptions, soldered with a stencil and a hot plate: the ESP32 module, the USB-C receptacle and the CP2102N.
 - Radial PTC fuses (Bourns MF-R), Phoenix pluggable terminal blocks (MC 1,5 at 3.81 mm for signals, MSTBA 2,5 at 5.08 mm for power and 230 V), Yageo / Samsung 1206 passives: the same families as RainIQ, so the parts already in the drawer can be reused.
 - Sourcing from **DigiKey** (prototype), with Farnell / TME as alternatives. JLCPCB for the bare PCB and, if worthwhile, the stencil.
 
-**USB-UART:** the CP2102N chosen first only exists in QFN, which the rule excludes. The **FT231XS** (FTDI, SSOP-20) keeps what made the CP2102N attractive (reliable drivers, internal clock, full DTR/RTS for the auto-program circuit) in a package that can be drag-soldered. The CH340C (SOIC-16) would be easier to solder, but it is hard to find at DigiKey.
+**The one QFN: CP2102N** (QFN-24, 4 × 4 mm, 0.5 mm pitch), a deliberate exception to practise hot-plate reflow. It goes on the plate together with the module and the USB-C, so it adds no extra step. Layout for reflow:
+- stencil aperture on the exposed pad split into a 2 × 2 window grid (~50 % paste), so the chip doesn't float on it;
+- the exposed pad tied to GND with 4 vias, tented or filled, so the paste isn't sucked away;
+- the pads lengthened 0.3 mm outside the body, to inspect with a loupe.
+
+Plan B if it goes wrong: the **FT231XS** (SSOP-20, same functions, iron-solderable) gets a second footprint revision only if needed. Repair of the QFN takes hot air.
 
 ## Layout rules
 
@@ -131,7 +136,7 @@ The same rule as RainIQ (`irrigation-controller`, requirement R8): **solderable 
 | Ref | Part | Candidate (DigiKey) | Package |
 |---|---|---|---|
 | U1 | ESP32 module, U.FL | Espressif ESP32-WROOM-32UE-N8 | module (stencil) |
-| U2 | USB-UART | FTDI FT231XS-R | SSOP-20 |
+| U2 | USB-UART | Silicon Labs CP2102N-A02-GQFN24R | QFN-24 (hot plate, the only QFN) |
 | Q1, Q2 | auto-program | onsemi MMBT3904 (2×) | SOT-23 |
 | U3 | 3.3 V regulator 1 A | TRACO TSR 1-2433 | SIP-3 THT |
 | U4 | plate 3V3 current-limited switch | Diodes AP22653W6 (or TI TPS2553DBV), ~500 mA | SOT-23-6 |
@@ -158,7 +163,7 @@ The same rule as RainIQ (`irrigation-controller`, requirement R8): **solderable 
 ## Decisions (closed)
 
 1. **230 V on the same board**, with fuses on both poles.
-2. **USB-UART: FT231XS** (CP2102N dropped: QFN only, see "Component format").
+2. **USB-UART: CP2102N**, the only QFN on the board, reflowed on the hot plate as practice.
 3. **Plate wiring: two alarm cables** on pluggable terminal blocks (no ethernet).
 4. **Indoor buzzer on the lid** as now, with a 3-pin connector for the same module.
 5. **PowerBoost stacked over the board**, pressed into a female header. Because a single header row only holds one edge, the board also gets **two M2.5 pads under the PowerBoost's mounting holes** for nylon standoffs: a screw (or a printed spacer) keeps it from rocking out with vibration. The area under it is kept free of tall parts (< 7 mm). Its exact outline and pad row get checked against Adafruit's design files before the layout.

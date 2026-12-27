@@ -3,3 +3,5 @@ secrets.yaml
 .esphome/
 *.stl
 logo/
+pcb/kicad/.history/
+pcb/kicad/logs/

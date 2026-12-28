@@ -6,10 +6,10 @@ Quantity,DigiKey Part Number,Manufacturer Part Number,Manufacturer,Customer Refe
 6,MMBT3904LT1GOSCT-ND,MMBT3904LT1G,onsemi,"Q1, Q2 NPN transistor, auto-program"
 3,1N5819HW-FDICT-ND,1N5819HW-7-F,Diodes Inc.,D1 Schottky diode USB -> 5V_SYS
 3,,AA3528CGSK,Kingbright,"D2 Green LED, ESP power"
-3,,MOV-10D471K,Bourns,"RV1 Varistor 470 V, 10 mm"
+3,495-3788-ND,B72210S0301K101,TDK,"RV1 Varistor 470 V, 10 mm"
 18,1276-1017-1-ND,CL31B104KBCNNNC,Samsung,"C2, C3, C4, C8, C9, C11 Capacitor 100 nF 50 V X7R 1206"
 6,1276-2769-1-ND,CL31B226KPHNNNE,Samsung,"C5, C6 Capacitor 22 uF 10 V X7R 1206"
-6,,CL31B106KAHNNNE,Samsung,"C7, C10 Capacitor 10 uF 25 V X7R 1206"
+6,490-6518-1-ND,GRM31CR71E106KA12L,Murata,"C7, C10 Capacitor 10 uF 25 V X7R 1206"
 3,1276-1097-1-ND,CL31B105KAHNNNE,Samsung,C12 Capacitor 1 uF 25 V X7R 1206
 3,,RC1206FR-0712KL,Yageo,R1 Resistor 12 k 1206
 3,,RC1206FR-0720KL,Yageo,R2 Resistor 20 k 1206

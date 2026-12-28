@@ -91,6 +91,9 @@ DIGIKEY = {
     # AA3528CGSK is the same Kingbright green 570 nm PLCC-2 3528, cut tape.
     # Fallback: Broadcom HSME-A100-L01J1 (516-2490-1-ND).
     "KA-3528CGCKT": ("", ("AA3528CGSK", "Kingbright")),
+    # Backordered at checkout (28/12/2026): same specs, in stock.
+    "CL31B106KAHNNNE": ("490-6518-1-ND", ("GRM31CR71E106KA12L", "Murata")),
+    "MOV-10D471K": ("495-3788-ND", ("B72210S0301K101", "TDK")),     # S10K300, 10 mm, P7.5
     "CL31B104KBCNNNC": ("1276-1017-1-ND", None),
     "CL31B226KPHNNNE": ("1276-2769-1-ND", None),
     "CL31B105KAHNNNE": ("1276-1097-1-ND", None),

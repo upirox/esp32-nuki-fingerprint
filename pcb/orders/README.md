@@ -63,3 +63,6 @@ If the spares are not enough, add the missing rows to `farnell.csv` before uploa
   footprint, clear of the PowerBoost). J6, J7 are straight (B3B-XH-A). No JST PH on the carrier.
 - DigiKey had `CP2102N-A02-GQFN28R` on backorder: `digikey.csv` has `CP2102N-A02-GQFN28`
   (336-5889-ND), the same chip in a tube instead of tape.
+- Backordered at the DigiKey checkout: `MOV-10D471K` and `CL31B106KAHNNNE`. `digikey.csv` has
+  TDK `B72210S0301K101` (S10K300: 10 mm disc, 470 V, 300 VAC, 7.5 mm pitch, 495-3788-ND) and Murata
+  `GRM31CR71E106KA12L` (10 uF 25 V X7R 1206, 490-6518-1-ND).

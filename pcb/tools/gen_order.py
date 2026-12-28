@@ -107,8 +107,7 @@ DIGIKEY = {
 # there, so housings and contacts are bought as a JST VH kit elsewhere.
 DK_SKIP = {"SVH-21T-P1.1": "VH kit (housings + contacts)",
            "VHR-2N": "VH kit (housings + contacts)",
-           "S2P-VH(LF)(SN)": "VH kit: straight B2P-VH headers fit (same holes, "
-                             "no courtyard clash); not B2PS-VH (past the board edge)"}
+           "S2P-VH(LF)(SN)": "VH kit, right-angle headers (see orders/README.md)"}
 SKIP_DESC = {"Nylon screw M2.5 x 6": "hardware store"}
 
 
@@ -173,12 +172,6 @@ def main():
             w.writerow(head)
             w.writerows(rows)
         print(f"{name}: {len(rows)} lines")
-    # J11 sits next to the PowerBoost (stacked 11 mm up): a straight VH header
-    # from the kit would put the mated housing against the PowerBoost edge, so
-    # J11 takes a side-entry B2PS-VH (same holes; it sticks out about 1 mm past
-    # the board edge, where the enclosure has 46 mm of free space).
-    dk.append([boards, "", "B2PS-VH(LF)(SN)", "JST",
-               "J11 JST VH 2 pins side entry (straight header hits the PowerBoost)"])
     with open(os.path.join(OUT, "digikey.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Quantity", "DigiKey Part Number", "Manufacturer Part Number",

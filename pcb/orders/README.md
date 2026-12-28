@@ -54,11 +54,12 @@ If the spares are not enough, add the missing rows to `farnell.csv` before uploa
   BOM manager offers: reels of 2000 only.
 - DigiKey sells the VH contacts (`SVH-21T-P1.1`, `SVH-21T-1.1`) only on reels of 4500 or 20000:
   the whole VH set (9 headers, 9 housings `VHR-2N`, 18 contacts plus spares) is left out of
-  `digikey.csv` and bought as a JST VH 3.96 mm kit. Kits usually have the straight header B2P-VH:
-  same two holes as S2P-VH, and on J2 and J10 nothing is in the way (checked on v0.7; the cable
-  leaves upwards). Not on J11: its latch side faces the PowerBoost, stacked 11 mm above the
-  carrier, and the mated housing would hit the PowerBoost edge by about 1 mm. J11 takes a
-  side-entry B2PS-VH from DigiKey (3 in `digikey.csv`): same holes, its pins stick out about 1 mm
-  past the right board edge, where the enclosure has 46 mm of free space.
+  `digikey.csv` and bought as a JST VH 3.96 mm kit with **right-angle** headers. Both kinds fit
+  the S2P-VH holes: S2P-VH style (with the PCB stabilizer) or B2PS-VH style (pins about 1 mm past the
+  board edge; the enclosure has 46 mm free on the right of J10/J11 and 37 mm below J2).
+  Straight headers (B2P-VH) fit J2 and J10 but not J11: its latch side faces the PowerBoost, stacked
+  11 mm above the carrier, and the mated housing would hit the PowerBoost edge by about 1 mm.
+- XH: J4, J5 are side entry (S7B-XH-A) as drawn; a straight B7B-XH-A also fits there (smaller
+  footprint, clear of the PowerBoost). J6, J7 are straight (B3B-XH-A). No JST PH on the carrier.
 - DigiKey had `CP2102N-A02-GQFN28R` on backorder: `digikey.csv` has `CP2102N-A02-GQFN28`
   (336-5889-ND), the same chip in a tube instead of tape.

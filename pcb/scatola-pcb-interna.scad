@@ -12,8 +12,8 @@
 //      of the IRM-10-5) gets a bay: a wall that rises from the floor THROUGH
 //      the milled slot of the board, walls off the board, and a screwed cover
 //      above the components ("lid230");
-//    - light pipes for the PowerBoost LEDs AND for the green "ESP powered" LED
-//      (D2 on the carrier).
+//    - status LEDs (4 PowerBoost LEDs + the green "ESP powered" LED, D2) brought to
+//      a single row on the lid with PMMA optical fibre, meaning engraved under each.
 //  The mains cable enters from the right wall straight into the 230 V bay
 //  (lower part of the side opening), the plate cables enter above the rib and
 //  reach J11/J5/J10/J4 on the right edge of the board.
@@ -202,35 +202,50 @@ door_icon  = true;  // battery symbol engraved on the door
 /* [PowerBoost 1000C, stacked on the carrier (J8 + 2 x M2.5)] */
 // Mount it on 2 x M2.5 x 11 mm female-female nylon standoffs screwed from UNDER the
 // carrier, the PowerBoost simply resting on them (held by the header): no screw head,
-// nut or stud above its holes, the DONE and D2 light pipes pass 0.1-0.3 mm from them.
+// nut or stud above its holes: the DONE fibre guide passes 0.6 mm from them.
 pb_corner   = [39, 73];  // board position of the PowerBoost origin (micro-USB end, pad row)
 pb_lift     = 11;        // PowerBoost bottom above the carrier top: 8.5 mm female header
                          // + 2.5 mm plastic of the male header soldered under it
 // PowerBoost coordinates (Adafruit, y up, from the micro-USB / pad-row corner) -> enclosure
 function pbp(p) = bp([pb_corner[0] + p[0], pb_corner[1] - p[1]]);
 
-/* [Light pipes (lid): PowerBoost LEDs + ESP "powered" LED] */
-// Clear acrylic rods from the LEDs to the lid, flush with its face. Each rod
-// runs in its own tube hanging from the lid, so the light of an LED doesn't
-// leak into the rod next to it. Rod lengths: see the LIGHT PIPES line in the
-// console. Sand the outer end matt (grit 400-600), keep the LED end polished.
+/* [Status LEDs on the lid: PMMA optical fibre (PowerBoost LEDs + ESP "powered" LED)] */
+// End-glow PMMA fibre (light only at the tip) from each LED to a hole in a single
+// row on the lid, with the meaning engraved under each hole. The row starts in line
+// with the left end of the LED strip.
+//   LED end: a guide tube hangs from the lid down to the LED; its top part is open
+//   on the side facing the row (slot): lay the fibre in, push its end down to the LED.
+//   On its way the fibre is pressed into a notch of a comb under the lid, then goes
+//   up through its guide boss and hole; cut it flush and sand the tip matt (400-600).
+// Keep the bends gentle (see the fibre's minimum bend radius). Fibre lengths: see the
+// FIBRES line in the console (with 20 mm extra to trim).
 use_lightpipes = true;
-lp_d        = 2;      // rod diameter (2 mm acrylic rod)
-lp_hole     = 2.4;    // hole in the lid (the rod must push in; too tight: ream with a 2 mm drill)
-lp_bore     = 2.8;    // bore of the tubes: loose guide
-lp_wall     = 1;      // tube wall
-lp_led_gap  = 0.5;    // rod end to LED top
+fiber_d     = 1.5;    // fibre diameter: SET IT to the fibre you bought (1, 1.5, 2 mm...)
+fiber_hole  = fiber_d + 0.3;   // hole in the lid (snug; ream it if too tight)
+fiber_bore  = fiber_d + 0.6;   // bore of the guides
+lp_wall     = 1;      // guide wall
+lp_led_gap  = 0.5;    // fibre end to LED top
+slot_h      = 9;      // open side of the LED guides, from the lid down
 // PowerBoost LEDs (Adafruit Eagle file, Rev B): [x, y, name, stop higher by]
-// (LOW sits next to the 6 mm tall JST battery socket: its tube stops above it)
+// (LOW sits next to the 6 mm tall JST battery socket: its guide stops above it)
 pb_leds = [[5.429, 20.861, "LOW", 6], [6.223, 1.143, "DONE", 0], [9.779, 1.143, "CHRG", 0], [33.723, 1.556, "PWR", 0]];
-// green "ESP powered" LED on the carrier (D2, Kingbright KA-3528, 1.9 mm tall), just
-// below the PowerBoost edge. On the lid its pipe sits in the row of DONE, CHRG and PWR,
-// one LED pitch (3.556 mm, as DONE-CHRG) left of DONE: the rod leans ~9 degrees from
-// the LED to that point, passing beside the PowerBoost edge (0.5 mm or more) and its
-// mounting stud. Its tube starts above the PowerBoost; below it the rod is free.
+// green "ESP powered" LED on the carrier (D2, Kingbright KA-3528, 1.9 mm tall)
 d2_at       = [41.667, 76.3];   // board position (KiCad), carrier v0.7
 d2_h        = 1.9;
-d2_tube_z   = 22.5;             // bottom of its tube (above the PowerBoost top and stud)
+// row on the lid, left to right: [LED, engraved label]
+// LED: "D2" (ESP powered), or a pb_leds name (PWR = PowerBoost 5 V out on,
+// CHRG = charging, DONE = charged, LOW = battery low)
+led_row     = [["D2", "ESP"], ["PWR", "5V"], ["CHRG", "CARICA"], ["DONE", "PIENA"], ["LOW", "BASSA"]];
+row_pitch   = 15;
+row_y       = strip_y - 16;     // below the light window
+row_x0      = -led_n * led_pitch / 2;   // left end of the LED strip
+label_size  = 2.8;
+label_dy    = 4.6;              // label centre below the hole
+label_depth = 0.6;
+label_font  = "Liberation Sans:style=Bold";
+boss_h      = 8;                // guide under each lid hole
+comb_y      = 50;               // comb under the lid holding the fibres on their way
+comb_h      = 3;
 
 
 /* [230 V bay (bottom right corner of the board)] */
@@ -593,15 +608,16 @@ module lid_assembled() {
         // logo recess on the visible face
         if (logo_mode != "none")
             translate([0, 0, z0 + lid_t - logo_depth]) logo_solid("all", logo_depth + 0.1);
-        // light pipe holes (through the lid and the tubes)
-        if (use_lightpipes) for (p = lp_all)
-            translate([p[0], p[1], lp_bot + p[2] - 0.1]) {
-                cylinder(d = lp_bore, h = base_h - lp_bot - p[2] + 0.1, $fn = 24);
-                translate([0, 0, base_h - lp_bot - p[2]]) cylinder(d = lp_hole, h = lid_t + 0.3, $fn = 24);
+        // fibre holes in the row, through the lid and the bosses, and engraved labels
+        if (use_lightpipes) {
+            for (r = row_pos) translate([r[0], r[1], base_h - boss_h - 0.1]) {
+                cylinder(d = fiber_bore, h = boss_h + 0.1, $fn = 24);
+                translate([0, 0, boss_h]) cylinder(d = fiber_hole, h = lid_t + 0.3, $fn = 24);
             }
-        if (use_lightpipes) {   // D2, along its leaning line
-            d2_rod(lp_bore, d2_tube_z - 0.1, base_h);
-            d2_rod(lp_hole, base_h - 0.01, base_h + lid_t + 0.3);
+            for (i = [0:len(led_row)-1])
+                translate([row_pos[i][0], row_pos[i][1] - label_dy, z0 + lid_t - label_depth])
+                    linear_extrude(label_depth + 0.1)
+                        text(led_row[i][1], size = label_size, font = label_font, halign = "center", valign = "center");
         }
         // light window + diffuser pocket (on the inside)
         translate([0, strip_y, z0 - 0.1])
@@ -646,37 +662,50 @@ module logo_part_print(which) {
 lp_pcb_top = pcb_top + pb_lift + 1.6;  // PowerBoost top face
 lp_led_top = lp_pcb_top + 0.8;         // + 0805 LED
 lp_div_t   = 0.8;                      // divider between DONE and CHRG
-lp_bot = lp_led_top + lp_led_gap;      // bottom of the PowerBoost tubes and rods
-lp_len = base_h + lid_t - lp_bot;      // rod length, flush with the lid face
+lp_bot = lp_led_top + lp_led_gap;      // bottom of the PowerBoost LED guides
 lp_pos = [for (l = pb_leds) [pbp(l)[0], pbp(l)[1], l[3]]];
-lp_all = lp_pos;
-// D2: leaning rod from the LED (d2_p0) to the lid face (d2_p1)
-d2_bot = pcb_top + d2_h + lp_led_gap;  // rod end above the LED
-d2_p0  = [bp(d2_at)[0], bp(d2_at)[1], d2_bot];
-d2_p1  = [lp_pos[1][0] - 3.556, lp_pos[1][1], base_h + lid_t];   // in the row, left of DONE
-function d2_at_z(z) = d2_p0 + (z - d2_p0[2]) / (d2_p1[2] - d2_p0[2]) * (d2_p1 - d2_p0);
-d2_len = norm(d2_p1 - d2_p0);
-d2_tilt = atan(norm([d2_p1[0] - d2_p0[0], d2_p1[1] - d2_p0[1]]) / (d2_p1[2] - d2_p0[2]));
-// oblique cylinder along the D2 line between heights z0 and z1 (horizontal sections: circles)
-module d2_rod(d, z0, z1) {
-    hull() for (z = [z0, z1]) translate(d2_at_z(z)) cylinder(d = d, h = 0.01, $fn = 24);
-}
+d2_pos = bp(d2_at);
+d2_bot = pcb_top + d2_h + lp_led_gap;
+// LED end of each fibre: [x, y, bottom of its guide]
+function led_end(n) = n == "D2" ? [d2_pos[0], d2_pos[1], d2_bot]
+    : let(i = search([n], [for (l = pb_leds) l[2]])[0]) [lp_pos[i][0], lp_pos[i][1], lp_bot + lp_pos[i][2]];
+row_pos = [for (i = [0:len(led_row)-1]) [row_x0 + i*row_pitch, row_y]];
+// where each fibre crosses the comb (straight line in plan from the LED to its hole)
+function comb_x(i) = let(e = led_end(led_row[i][0]), r = row_pos[i])
+    e[0] + (comb_y - e[1]) / (r[1] - e[1]) * (r[0] - e[0]);
+fiber_len = [for (i = [0:len(led_row)-1]) let(e = led_end(led_row[i][0]), r = row_pos[i])
+    round(norm([r[0] - e[0], r[1] - e[1]]) + (base_h - e[2]) + lid_t + 20)];
 
 module lp_tubes() {
-    for (p = lp_pos) translate([p[0], p[1], lp_bot + p[2]])
-        cylinder(d = lp_bore + 2*lp_wall, h = base_h - lp_bot - p[2] + 0.5, $fn = 24);
-    // DONE and CHRG are close: join their tubes with a web (stiffer, no gap)
-    hull() for (i = [1, 2]) translate([lp_pos[i][0], lp_pos[i][1], lp_bot])
-        cylinder(d = lp_bore + 2*lp_wall, h = base_h - lp_bot + 0.5, $fn = 24);
-    // divider between DONE and CHRG, down to just above the LED tops
-    translate([(lp_pos[1][0] + lp_pos[2][0])/2 - lp_div_t/2, lp_pos[1][1] - (lp_bore/2 + lp_wall),
+    // LED-end guides (DONE and CHRG joined, with a divider between their LEDs)
+    for (n = concat(["D2"], [for (l = pb_leds) l[2]])) let(e = led_end(n))
+        translate([e[0], e[1], e[2]])
+            difference() {
+                cylinder(d = fiber_bore + 2*lp_wall, h = base_h - e[2] + 0.5, $fn = 24);
+                translate([0, 0, -0.1]) cylinder(d = fiber_bore, h = base_h - e[2] + 1, $fn = 24);
+                // open side towards the row, from the lid down (2 mm of ring kept at the bottom)
+                translate([-fiber_bore/2, 0, max(2, base_h - e[2] - slot_h)])
+                    cube([fiber_bore, fiber_bore + 2*lp_wall, base_h]);
+            }
+    translate([(lp_pos[1][0] + lp_pos[2][0])/2 - lp_div_t/2, lp_pos[1][1] - (fiber_bore/2 + lp_wall),
                lp_led_top + 0.1])
-        cube([lp_div_t, lp_bore + 2*lp_wall, lp_bot - lp_led_top - 0.1 + 0.5]);
-    // D2 (on the carrier): leaning tube, from above the PowerBoost into the lid
-    d2_rod(lp_bore + 2*lp_wall, d2_tube_z, base_h + 0.5);
+        cube([lp_div_t, fiber_bore + 2*lp_wall, base_h - lp_led_top + 0.4]);
+    // guide bosses under the row holes
+    for (r = row_pos) translate([r[0], r[1], base_h - boss_h])
+        difference() {
+            cylinder(d = fiber_bore + 2*lp_wall, h = boss_h + 0.5, $fn = 24);
+            translate([0, 0, -0.1]) cylinder(d = fiber_bore, h = boss_h + 1, $fn = 24);
+        }
+    // comb: a bar under the lid with one notch per fibre (press the fibre in from below)
+    xs = [for (i = [0:len(led_row)-1]) comb_x(i)];
+    translate([0, comb_y, base_h - comb_h])
+        difference() {
+            translate([min(xs) - 4, -1.5, 0]) cube([max(xs) - min(xs) + 8, 3, comb_h + 0.5]);
+            for (x = xs) translate([x - fiber_d/2 + 0.05, -2, -0.1]) cube([fiber_d - 0.1, 4, comb_h - 0.6]);
+        }
 }
-echo(str("LIGHT PIPES: acrylic rods d", lp_d, " mm: DONE, CHRG, PWR ", lp_len,
-         " mm, LOW ", lp_len - pb_leds[0][3], " mm, ESP (D2) ", d2_len, " mm, leaning ", d2_tilt,
+echo(str("FIBRES (", fiber_d, " mm, end glow), cut lengths incl. 20 mm extra: ",
+         [for (i = [0:len(led_row)-1]) str(led_row[i][1], " ", fiber_len[i], " mm")]));
          " deg (sand its lid end flush with the lid)"));
 
 // ---------------- BATTERY DOOR (in assembled position) ----------------

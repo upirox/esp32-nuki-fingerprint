@@ -16,7 +16,7 @@ A single carrier board that replaces the parts the indoor box is built from toda
 | `kicad/nuki_carrier.dsn` / `.ses` | Specctra files exchanged with Freerouting (kept so the import can be redone without routing again) |
 | `tools/imported_footprints.kicad_pcb` | the board as KiCad wrote it after *Update PCB from Schematic* (F8), with tracks, zones and outline taken out: footprints only. Source for `place_route.py` |
 | `tools/place_route.py` | placement, outline, 230 V tracks, hand fan-out (USB-C, USBLC6 → CP2102N, CP2102N pad), DSN export and SES import. `place` → Freerouting → `import`, see the script header |
-| `scatola-pcb-interna.scad` | indoor enclosure for the carrier, derived from `../scatola-esp32-interna.scad` (same outer size, cable opening, battery bay and door, LED window, logo). Board against the left wall with a hole for the USB-C, 230 V bay with a wall through the board's milled slot and a screwed cover, light pipes for the PowerBoost LEDs and D2. Check it with F5/F6 in OpenSCAD |
+| `scatola-pcb-interna.scad` | indoor enclosure for the carrier, derived from `../scatola-esp32-interna.scad` (same outer size, cable opening, battery bay and door, LED window, logo). Board against the left wall with a hole for the USB-C, 230 V bay with a wall through the board's milled slot and a screwed cover, the 5 status LEDs brought to one labelled row on the lid with PMMA optical fibre. Check it with F5/F6 in OpenSCAD |
 | `tools/gen_schematic.py` | generator of the sheet. **The netlist is in this script** (`PARTS`): change it there and run `python3 pcb/tools/gen_schematic.py`, until the layout starts. After that the KiCad files become the source |
 
 **How the sheet is drawn:** every connected pin has a short wire and a **net label**, so the connections are defined by the names. It is less pretty than a hand-drawn schematic, but every connection is explicit and the checks are reliable. Unused pins have a no-connect flag. The 3D model of the ESP32 module comes from Espressif's library: install "Espressif KiCad library" from KiCad's Plugin and Content Manager to see it.
@@ -143,7 +143,7 @@ The remaining module pins go to a spare header (J9) for future use: GPIO 14, 22,
 
 The shields go to pole 7 of the XH connectors, tied to GND **on this board only** and left open at the plate. The plate side gets the same two groups: its wiring is redone when the cables are changed.
 
-**PowerBoost:** stacked over the board. It gets a male header soldered pin-down under its pad row and is pressed into J8. A single header row holds only one edge, so the board also has **two M2.5 holes under the PowerBoost's mounting holes** for nylon standoffs, so it can't rock out with vibration. **Nothing may stand above the PowerBoost at those holes** (the light pipes of DONE and of D2 pass 0.1-0.3 mm away): use M2.5 x 11 mm female-female nylon standoffs screwed from under the carrier, and let the PowerBoost rest on them, held by the header (a dab of glue on the standoff tops if wanted). No screw heads, nuts or studs on top. The area under it is kept free of parts taller than 7 mm. Its exact outline and pad row get checked against Adafruit's design files before the layout.
+**PowerBoost:** stacked over the board. It gets a male header soldered pin-down under its pad row and is pressed into J8. A single header row holds only one edge, so the board also has **two M2.5 holes under the PowerBoost's mounting holes** for nylon standoffs, so it can't rock out with vibration. **Nothing may stand above the PowerBoost at those holes** (the fibre guide of DONE passes 0.6 mm away): use M2.5 x 11 mm female-female nylon standoffs screwed from under the carrier, and let the PowerBoost rest on them, held by the header (a dab of glue on the standoff tops if wanted). No screw heads, nuts or studs on top. The area under it is kept free of parts taller than 7 mm. Its exact outline and pad row get checked against Adafruit's design files before the layout.
 
 ## Component format
 
@@ -186,7 +186,7 @@ The board is drawn as it sits in the indoor box, seen from the front with the li
 | right edge, above the slot | cable 2: J11 (VH, 0.50 mm² pair) then J5 (XH, 0.22 mm² + shield); cable 1: J10 (VH) then J4 (XH). Entries to the right | the plate cables come in from the same wall, just above the 230 V |
 | bottom left | J2 battery (JST VH, entry down) | the battery comes up from the battery bay below |
 | above the IRM-10-5 DC end | C1 470 µF, C2, mains sense divider, D2 green 3V3 LED + R5 | |
-| middle right | PowerBoost on J8 + 2 standoffs, header edge (CHRG/DONE LEDs) down; D2 just below its edge, under the point one LED pitch left of DONE (its light pipe leans 9° up into the row of the PowerBoost pipes); battery divider under it | |
+| middle right | PowerBoost on J8 + 2 standoffs, header edge (CHRG/DONE LEDs) down; D2 just below its edge (the enclosure brings all 5 LEDs to one row on the lid with optical fibre); battery divider under it | |
 | top left | ESP32 module, U.FL up; EN/BOOT buttons on the left edge; auto-program transistors on its right | the antenna SMA is in the top wall, left |
 | top edge | J6 LED strip (330 Ω next to it), J7 indoor buzzer; J9 spare header and AMS1117 below | the strip is at the top of the box |
 | left edge, middle | USB-C (J3), USBLC6, CP2102N | reachable through a hole in the left wall of the box |

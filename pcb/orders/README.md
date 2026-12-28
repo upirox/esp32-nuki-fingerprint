@@ -51,5 +51,6 @@ If the spares are not enough, add the missing rows to `farnell.csv` before uploa
   `digikey.csv` has `AA3528CGSK` (Kingbright, green 570 nm, 2.1 V, PLCC-2 3528, cut tape, same
   footprint). Fallback: Broadcom `HSME-A100-L01J1` (516-2490-1-ND). Not the OSRAM LG T676 the
   BOM manager offers: reels of 2000 only.
-- DigiKey sells `SVH-21T-P1.1` only on reels of 4500: `digikey.csv` has `SVH-21T-1.1`, the same VH
-  contact (18-22 AWG) on cut strip.
+- DigiKey sells the VH contacts (`SVH-21T-P1.1`, `SVH-21T-1.1`) only on reels of 4500 or 20000:
+  housings `VHR-2N` (9) and contacts (18, plus spares) are left out of `digikey.csv` and bought as a
+  JST VH 3.96 mm kit. The S2P-VH headers stay in the DigiKey order.

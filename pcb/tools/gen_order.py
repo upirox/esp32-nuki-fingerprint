@@ -88,9 +88,6 @@ DIGIKEY = {
     # AA3528CGSK is the same Kingbright green 570 nm PLCC-2 3528, cut tape.
     # Fallback: Broadcom HSME-A100-L01J1 (516-2490-1-ND).
     "KA-3528CGCKT": ("", ("AA3528CGSK", "Kingbright")),
-    # SVH-21T-P1.1 only on reels of 4500 at DigiKey; SVH-21T-1.1 is the same
-    # contact on cut strip.
-    "SVH-21T-P1.1": ("", ("SVH-21T-1.1", "JST")),
     "CL31B104KBCNNNC": ("1276-1017-1-ND", None),
     "CL31B226KPHNNNE": ("1276-2769-1-ND", None),
     "CL31B105KAHNNNE": ("1276-1097-1-ND", None),
@@ -103,6 +100,10 @@ DIGIKEY = {
     "USB4105-GF-A": ("2073-USB4105-GF-ACT-ND", None),
     "61300811821": ("732-61300811821-ND", None),
 }
+# Not in the DigiKey order: VH contacts come only on reels of 4500 or more
+# there, so housings and contacts are bought as a JST VH kit elsewhere.
+DK_SKIP = {"SVH-21T-P1.1": "VH kit (housings + contacts)",
+           "VHR-2N": "VH kit (housings + contacts)"}
 SKIP_DESC = {"Nylon screw M2.5 x 6": "hardware store"}
 
 
@@ -155,6 +156,9 @@ def main():
         # DigiKey takes everything, in the quantity the boards need: no
         # spares, minimum quantities are handled in the BOM manager.
         dqty = need
+        if mpn in DK_SKIP:
+            left.append(f"{desc} x {need} (DigiKey): {DK_SKIP[mpn]}")
+            continue
         dpn, alt = DIGIKEY.get(mpn, ("", None))
         dmpn, dman = alt or (mpn, man)
         dk.append([dqty, dpn, dmpn, dman, f"{r['Refs']} {desc}"])

@@ -84,7 +84,10 @@ DIGIKEY = {
     "USBLC6-2SC6": ("497-5235-1-ND", None),
     "MMBT3904LT1G": ("MMBT3904LT1GOSCT-ND", None),
     "1N5819HW-7-F": ("1N5819HW-FDICT-ND", None),
-    "KA-3528CGCKT": ("754-2067-1-ND", ("AA3528CGCK", "Kingbright")),  # KA- not stocked
+    # KA-3528CGCKT and AA3528CGCK are not sold in small quantities at DigiKey:
+    # AA3528CGSK is the same Kingbright green 570 nm PLCC-2 3528, cut tape.
+    # Fallback: Broadcom HSME-A100-L01J1 (516-2490-1-ND).
+    "KA-3528CGCKT": ("", ("AA3528CGSK", "Kingbright")),
     "CL31B104KBCNNNC": ("1276-1017-1-ND", None),
     "CL31B226KPHNNNE": ("1276-2769-1-ND", None),
     "CL31B105KAHNNNE": ("1276-1097-1-ND", None),

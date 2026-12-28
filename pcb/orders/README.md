@@ -47,5 +47,7 @@ If the spares are not enough, add the missing rows to `farnell.csv` before uploa
 - Sullins pin headers (`PRPC040SAAN-RC`, `PPTC081LFBN-RC`) are not at Farnell: the BOM uses the
   Wurth WR-PHD ones, `61304011121` (male 1 x 40, Farnell 2356175) and `61300811821` (female 1 x 8,
   8.5 mm, the same height as the Sullins one).
-- DigiKey does not stock Kingbright `KA-3528CGCKT`: `digikey.csv` has `AA3528CGCK` (green 570 nm,
-  PLCC-2 3528, same footprint).
+- DigiKey does not sell Kingbright `KA-3528CGCKT` (nor `AA3528CGCK`) in small quantities:
+  `digikey.csv` has `AA3528CGSK` (Kingbright, green 570 nm, 2.1 V, PLCC-2 3528, cut tape, same
+  footprint). Fallback: Broadcom `HSME-A100-L01J1` (516-2490-1-ND). Not the OSRAM LG T676 the
+  BOM manager offers: reels of 2000 only.

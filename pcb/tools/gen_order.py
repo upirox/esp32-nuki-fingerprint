@@ -23,6 +23,10 @@ HOME = {
     "IRM-10-5": "at home",
     "SXH-001T-P0.6": "strip of 100 at home (irrigation-controller)",
     "970110155": "at home",
+    "S7B-XH-A(LF)(SN)": "at home",
+    "B3B-XH-A(LF)(SN)": "at home",
+    "XHP-7": "at home",
+    "XHP-3": "at home",
 }
 # Not sold by Farnell as a bare part: MPN -> (supplier, note).
 ELSEWHERE = {
@@ -39,15 +43,36 @@ REPLACE = {
         ("970110155", "Wurth Elektronik",
          "if not found: Harwin R25-1001102 (brass, Farnell 3754478)"),
 }
-# Farnell order codes picked by hand where the BOM tool finds more than one
-# article for the MPN: MPN -> (order code, sales multiple).
+# Farnell order code and quantity for 3 boards, as set in the Farnell BOM tool
+# (minimum and multiple order quantities included): MPN -> (order code, qty).
+# A part listed here is ordered in that quantity; an empty code lets the BOM
+# tool match the MPN.
 FARNELL = {
-    "1N5819HW-7-F": ("1773475", 5),        # Diodes Inc., cut tape, min 5 / mult 5
-    "CP2102N-A02-GQFN28R": ("3387003", 1),
-    "S7B-XH-A(LF)(SN)": ("1516295", 1),
+    "CP2102N-A02-GQFN28R": ("3387003", 4),
+    "AZ1117CH-3.3TRG1": ("3483073", 5),
+    "USBLC6-2SC6": ("1269406", 5),
+    "MMBT3904LT1G": ("1459100", 10),       # cut tape, not the 3000 reel
+    "1N5819HW-7-F": ("1773475", 5),        # Diodes Inc., not Multicomp Pro
+    "KA-3528CGCKT": ("1686099", 5),
+    "MOV-10D471K": ("3774547", 3),
+    "CL31B104KBCNNNC": ("3013521", 30),
+    "CL31B226KPHNNNE": ("3013530", 10),
+    "CL31B106KAHNNNE": ("3013526", 10),
+    "CL31B105KAHNNNE": ("3013523", 5),
+    "RC1206FR-0712KL": ("9236880", 10),
+    "RC1206FR-0720KL": ("3496176", 10),
+    "RC1206FR-07100KL": ("9241060", 10),
+    "RC1206FR-071KL": ("9240942", 10),
+    "RC1206FR-075K1L": ("3496270", 10),
+    "CRCW120622K1FKEA": ("", 10),
+    "RC1206FR-0747K5L": ("3496246", 10),
+    "RC1206JR-070RL": ("9240276", 10),
+    "RC1206FR-0710KL": ("9241000", 20),
+    "RC1206FR-07330RL": ("9240918", 10),
+    "B3F-1000": ("176432", 10),
+    "USB4105-GF-A": ("3588205", 4),
+    "61300811821": ("3583755", 10),
     "61304011121": ("2356175", 1),
-    "CL31B106KAHNNNE": ("3013526", 5),
-    "MMBT3904LT1G": ("1459100", 1),          # Sullins headers are not at Farnell
 }
 SKIP_DESC = {"Nylon screw M2.5 x 6": "hardware store"}
 
@@ -90,10 +115,12 @@ def main():
             need = math.ceil(boards * 8 / 40)      # 8 pins a board, 40 a strip
         qty = need + spares(mpn, desc, need)
         where, why = ELSEWHERE.get(mpn, ("farnell", ""))
-        code, mult = FARNELL.get(mpn, ("", 1))
-        qty = math.ceil(qty / mult) * mult
+        if where == "farnell" and mpn in FARNELL:
+            code, qty = FARNELL[mpn]
+        else:
+            code = ""
         note = "; ".join(x for x in (note, why) if x)
-        lists[where].append([mpn, man, qty, code if where == "farnell" else "",
+        lists[where].append([mpn, man, qty, code,
                              r["Refs"], desc, note])
     for name, rows in lists.items():
         with open(os.path.join(OUT, f"{name}.csv"), "w", newline="") as f:

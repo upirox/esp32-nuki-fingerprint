@@ -9,7 +9,7 @@ of each IC, diode and LED, one more USB-C, and extra VH crimp contacts.
 
 | File | Supplier | What |
 |---|---|---|
-| `digikey.csv` | DigiKey | **the order in use**: everything, for the DigiKey BOM manager (quantities as set in the Farnell BOM tool) |
+| `digikey.csv` | DigiKey | **the order in use**: everything, for the DigiKey BOM manager, in the quantity 3 boards need (no spares: minimums are set in the BOM manager) |
 | `farnell.csv` | Farnell Italia | everything Farnell sells as a bare part |
 | `tme.csv` | TME | the ESP32-WROOM-32UE-N8 module (Farnell has it only on dev boards) and the S2P-VH headers (not at Farnell) |
 

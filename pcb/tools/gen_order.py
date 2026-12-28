@@ -146,9 +146,9 @@ def main():
         note = "; ".join(x for x in (note, why) if x)
         lists[where].append([mpn, man, qty, code,
                              r["Refs"], desc, note])
-        # DigiKey takes everything; quantities as for Farnell (minimums set
-        # there), computed for the rest.
-        dqty = FARNELL[mpn][1] if mpn in FARNELL else need + spares(mpn, desc, need)
+        # DigiKey takes everything, in the quantity the boards need: no
+        # spares, minimum quantities are handled in the BOM manager.
+        dqty = need
         dpn, alt = DIGIKEY.get(mpn, ("", None))
         dmpn, dman = alt or (mpn, man)
         dk.append([dqty, dpn, dmpn, dman, f"{r['Refs']} {desc}"])

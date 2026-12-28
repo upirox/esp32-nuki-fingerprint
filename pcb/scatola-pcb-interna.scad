@@ -739,7 +739,8 @@ if (part == "door") door_print();
 if (part == "all") {
     base();
     // carrier board (outline, slot cut) and PowerBoost, for the preview
-    color("DarkGreen") translate([0, 0, floor_t + standoff_h]) linear_extrude(pcb_t) difference() {
+    // 0.05 mm above the standoffs: touching faces would make the preview non-manifold
+    color("DarkGreen") translate([0, 0, floor_t + standoff_h + 0.05]) linear_extrude(pcb_t) difference() {
         translate([pcb_x0, pcb_y0 - pcb_h]) square([pcb_w, pcb_h]);
         translate([slot_x0, slot_y - 1]) square([slot_b[2] - slot_b[0], 2]);
     }

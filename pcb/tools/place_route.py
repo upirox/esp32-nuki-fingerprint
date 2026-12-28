@@ -66,8 +66,10 @@ PLACE = {
     "R1": (25.0, 70.5, 0),
     "R2": (30.0, 70.5, 0),
     "C3": (35.0, 70.5, 0),
-    "D2": (44.0, 75.5, 0),              # just below the PowerBoost CHRG/DONE LEDs (light pipes)
-    "R5": (38.5, 75.5, 0),
+    # D2: in line with DONE, one LED pitch (3.556 mm) left of it, just below the PowerBoost
+    # edge; its light pipe leans 9 degrees up to the row of the PowerBoost pipes in the lid
+    "D2": (PB_X0 + 6.223 - 3.556, 76.3, 0),
+    "R5": (35.5, 75.5, 0),
     "J2": (3.5, H - 13.9, 0),           # battery (JST VH), entry to the bottom edge
     # PowerBoost: female header under its pad row, M2.5 under its two holes
     "J8": (PB_X0 + 12.827, PB_Y0 - 1.27, 90),
@@ -176,7 +178,7 @@ PRE_VIAS = [(n, x, y + DY) for n, x, y in
 HV_KEEPOUT = (W - 41.0, H - 31.2, W, H)      # no autorouted copper in the 230 V zone
 EDGE_CLR = 0.7                               # extra keepout around it for the router: slot edge clearance 0.5 + half track
 # reference texts moved (footprint-local position) where they would sit on a neighbour's silkscreen
-PROJECT, REVISION = "esp32-nuki-fingerprint", "v0.6"
+PROJECT, REVISION = "esp32-nuki-fingerprint", "v0.7"
 REF_LOCAL = {"F1": (2.54, 0.0), "F2": (2.54, 0.0), "RV1": (3.75, 1.15), "Q2": (0.0, 2.4)}
 LV_POUR = [(0, 0), (W, 0), (W, H - 31.7), (W - 45.0, H - 31.7), (W - 45.0, H), (0, H)]   # GND pours, >= 6 mm from 230 V copper
 

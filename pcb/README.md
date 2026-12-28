@@ -2,7 +2,7 @@
 
 A single carrier board that replaces the parts the indoor box is built from today: the ESP32-WROOM-32U DevKit, its screw-terminal adapter, the 230 V power supply PCB, the battery-voltage divider board and the hand wiring. The **Adafruit PowerBoost 1000C stays a separate board**, plugged into a header on the carrier.
 
-**Status: schematic v0.2 (JST plate connectors, carrier spares), layout v0.6: placed as in the indoor box and autorouted, 0 unconnected in our own check. ERC and DRC in KiCad to run.**
+**Status: schematic v0.2 (JST plate connectors, carrier spares), layout v0.7: placed as in the indoor box and autorouted, 0 unconnected in our own check. ERC and DRC in KiCad to run.**
 
 ## Files
 
@@ -143,7 +143,7 @@ The remaining module pins go to a spare header (J9) for future use: GPIO 14, 22,
 
 The shields go to pole 7 of the XH connectors, tied to GND **on this board only** and left open at the plate. The plate side gets the same two groups: its wiring is redone when the cables are changed.
 
-**PowerBoost:** stacked over the board. It gets a male header soldered pin-down under its pad row and is pressed into J8. A single header row holds only one edge, so the board also has **two M2.5 holes under the PowerBoost's mounting holes** for nylon standoffs: with a screw it can't rock out with vibration. The area under it is kept free of parts taller than 7 mm. Its exact outline and pad row get checked against Adafruit's design files before the layout.
+**PowerBoost:** stacked over the board. It gets a male header soldered pin-down under its pad row and is pressed into J8. A single header row holds only one edge, so the board also has **two M2.5 holes under the PowerBoost's mounting holes** for nylon standoffs, so it can't rock out with vibration. **Nothing may stand above the PowerBoost at those holes** (the light pipes of DONE and of D2 pass 0.1-0.3 mm away): use M2.5 x 11 mm female-female nylon standoffs screwed from under the carrier, and let the PowerBoost rest on them, held by the header (a dab of glue on the standoff tops if wanted). No screw heads, nuts or studs on top. The area under it is kept free of parts taller than 7 mm. Its exact outline and pad row get checked against Adafruit's design files before the layout.
 
 ## Component format
 
@@ -176,7 +176,7 @@ Repair takes hot air. Plan B, only if needed: FT231XS (SSOP-20) in a second revi
 - Mounting holes M3 at the corners.
 - Final size follows the layout. The box gets redesigned around it afterwards.
 
-### Placement v0.6 (92 × 106 mm)
+### Placement v0.7 (92 × 106 mm)
 
 The board is drawn as it sits in the indoor box, seen from the front with the lid off. The cables keep the entries they have today (`internal-wiring.png`), because neither the 230 V cable nor the plate cables can be re-routed. The board goes against the **left wall**, so the right side keeps about 45 mm for the connectors and the wire bends.
 
@@ -186,14 +186,14 @@ The board is drawn as it sits in the indoor box, seen from the front with the li
 | right edge, above the slot | cable 2: J11 (VH, 0.50 mm² pair) then J5 (XH, 0.22 mm² + shield); cable 1: J10 (VH) then J4 (XH). Entries to the right | the plate cables come in from the same wall, just above the 230 V |
 | bottom left | J2 battery (JST VH, entry down) | the battery comes up from the battery bay below |
 | above the IRM-10-5 DC end | C1 470 µF, C2, mains sense divider, D2 green 3V3 LED + R5 | |
-| middle right | PowerBoost on J8 + 2 standoffs, header edge (CHRG/DONE LEDs) down, D2 right below its LEDs; battery divider under it | |
+| middle right | PowerBoost on J8 + 2 standoffs, header edge (CHRG/DONE LEDs) down; D2 just below its edge, under the point one LED pitch left of DONE (its light pipe leans 9° up into the row of the PowerBoost pipes); battery divider under it | |
 | top left | ESP32 module, U.FL up; EN/BOOT buttons on the left edge; auto-program transistors on its right | the antenna SMA is in the top wall, left |
 | top edge | J6 LED strip (330 Ω next to it), J7 indoor buzzer; J9 spare header and AMS1117 below | the strip is at the top of the box |
 | left edge, middle | USB-C (J3), USBLC6, CP2102N | reachable through a hole in the left wall of the box |
 
-**Revision rule:** every change to the board (placement, routing, footprints, silkscreen) raises the printed revision by 0.1 (`REVISION` in `place_route.py`, printed next to the project name). The README status and the commit message carry the same number. Current: **v0.6**.
+**Revision rule:** every change to the board (placement, routing, footprints, silkscreen) raises the printed revision by 0.1 (`REVISION` in `place_route.py`, printed next to the project name). The README status and the commit message carry the same number. Current: **v0.7**.
 
-**Front silkscreen:** the oxid logo (20 mm, the same artwork as `esp32-carrier-lab`, one board-only footprint `LOGO1` (`nuki_carrier.pretty/Logo_oxid_20mm`) as in RainIQ, so it moves as a single item) above the PowerBoost, with the project name and revision above it as a text of the same footprint: `esp32-nuki-fingerprint v0.6` (`PROJECT`, `REVISION` in `place_route.py`).
+**Front silkscreen:** the oxid logo (20 mm, the same artwork as `esp32-carrier-lab`, one board-only footprint `LOGO1` (`nuki_carrier.pretty/Logo_oxid_20mm`) as in RainIQ, so it moves as a single item) above the PowerBoost, with the project name and revision above it as a text of the same footprint: `esp32-nuki-fingerprint v0.7` (`PROJECT`, `REVISION` in `place_route.py`).
 
 For the box redesign: the board against the left wall with a hole in front of the USB-C; about 45 mm free between the right edge and the right wall for J1 and the JST plugs.
 
@@ -243,7 +243,7 @@ None of these exist in today's working build, so they are not on the board:
 
 1. ~~Close the open decisions.~~
 2. Schematic in KiCad (`pcb/kicad/`): **v0.1 generated**, ERC to run in KiCad 10, MPNs in the `MPN` field.
-3. Layout: **v0.6 placed (cable entries as in the indoor box, 230 V block of the lab carrier) and autorouted**; DRC clean, 3D check and manual clean-up to do.
+3. Layout: **v0.7 placed (cable entries as in the indoor box, 230 V block of the lab carrier) and autorouted**; DRC clean, 3D check and manual clean-up to do.
 4. Gerbers for JLCPCB (5 boards + stencil), BOM for DigiKey.
 5. Bring-up:
    - first a board with only the CP2102N and USB-C: the PC must see the serial port;

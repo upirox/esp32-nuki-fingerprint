@@ -200,6 +200,9 @@ door_icon  = true;  // battery symbol engraved on the door
 
 
 /* [PowerBoost 1000C, stacked on the carrier (J8 + 2 x M2.5)] */
+// Mount it on 2 x M2.5 x 11 mm female-female nylon standoffs screwed from UNDER the
+// carrier, the PowerBoost simply resting on them (held by the header): no screw head,
+// nut or stud above its holes, the DONE and D2 light pipes pass 0.1-0.3 mm from them.
 pb_corner   = [39, 73];  // board position of the PowerBoost origin (micro-USB end, pad row)
 pb_lift     = 11;        // PowerBoost bottom above the carrier top: 8.5 mm female header
                          // + 2.5 mm plastic of the male header soldered under it
@@ -220,11 +223,14 @@ lp_led_gap  = 0.5;    // rod end to LED top
 // PowerBoost LEDs (Adafruit Eagle file, Rev B): [x, y, name, stop higher by]
 // (LOW sits next to the 6 mm tall JST battery socket: its tube stops above it)
 pb_leds = [[5.429, 20.861, "LOW", 6], [6.223, 1.143, "DONE", 0], [9.779, 1.143, "CHRG", 0], [33.723, 1.556, "PWR", 0]];
-// green "ESP powered" LED on the carrier (D2, Kingbright KA-3528, 1.9 mm tall),
-// just below the PowerBoost edge: thinner tube wall, it passes beside that edge
-d2_at       = [44, 75.5];
+// green "ESP powered" LED on the carrier (D2, Kingbright KA-3528, 1.9 mm tall), just
+// below the PowerBoost edge. On the lid its pipe sits in the row of DONE, CHRG and PWR,
+// one LED pitch (3.556 mm, as DONE-CHRG) left of DONE: the rod leans ~9 degrees from
+// the LED to that point, passing beside the PowerBoost edge (0.5 mm or more) and its
+// mounting stud. Its tube starts above the PowerBoost; below it the rod is free.
+d2_at       = [41.667, 76.3];   // board position (KiCad), carrier v0.7
 d2_h        = 1.9;
-d2_wall     = 0.8;
+d2_tube_z   = 22.5;             // bottom of its tube (above the PowerBoost top and stud)
 
 
 /* [230 V bay (bottom right corner of the board)] */
@@ -593,6 +599,10 @@ module lid_assembled() {
                 cylinder(d = lp_bore, h = base_h - lp_bot - p[2] + 0.1, $fn = 24);
                 translate([0, 0, base_h - lp_bot - p[2]]) cylinder(d = lp_hole, h = lid_t + 0.3, $fn = 24);
             }
+        if (use_lightpipes) {   // D2, along its leaning line
+            d2_rod(lp_bore, d2_tube_z - 0.1, base_h);
+            d2_rod(lp_hole, base_h - 0.01, base_h + lid_t + 0.3);
+        }
         // light window + diffuser pocket (on the inside)
         translate([0, strip_y, z0 - 0.1])
             linear_extrude(lid_t + 0.2) offset(win_h/2 - 0.01) square([win_w - win_h, 0.02], center = true);
@@ -639,11 +649,18 @@ lp_div_t   = 0.8;                      // divider between DONE and CHRG
 lp_bot = lp_led_top + lp_led_gap;      // bottom of the PowerBoost tubes and rods
 lp_len = base_h + lid_t - lp_bot;      // rod length, flush with the lid face
 lp_pos = [for (l = pb_leds) [pbp(l)[0], pbp(l)[1], l[3]]];
-d2_pos = bp(d2_at);
-d2_bot = pcb_top + d2_h + lp_led_gap;  // bottom of the D2 tube and rod
-d2_len = base_h + lid_t - d2_bot;
-// every hole: [x, y, bottom above lp_bot] (D2 starts lower: negative offset)
-lp_all = concat(lp_pos, [[d2_pos[0], d2_pos[1], d2_bot - lp_bot]]);
+lp_all = lp_pos;
+// D2: leaning rod from the LED (d2_p0) to the lid face (d2_p1)
+d2_bot = pcb_top + d2_h + lp_led_gap;  // rod end above the LED
+d2_p0  = [bp(d2_at)[0], bp(d2_at)[1], d2_bot];
+d2_p1  = [lp_pos[1][0] - 3.556, lp_pos[1][1], base_h + lid_t];   // in the row, left of DONE
+function d2_at_z(z) = d2_p0 + (z - d2_p0[2]) / (d2_p1[2] - d2_p0[2]) * (d2_p1 - d2_p0);
+d2_len = norm(d2_p1 - d2_p0);
+d2_tilt = atan(norm([d2_p1[0] - d2_p0[0], d2_p1[1] - d2_p0[1]]) / (d2_p1[2] - d2_p0[2]));
+// oblique cylinder along the D2 line between heights z0 and z1 (horizontal sections: circles)
+module d2_rod(d, z0, z1) {
+    hull() for (z = [z0, z1]) translate(d2_at_z(z)) cylinder(d = d, h = 0.01, $fn = 24);
+}
 
 module lp_tubes() {
     for (p = lp_pos) translate([p[0], p[1], lp_bot + p[2]])
@@ -655,12 +672,12 @@ module lp_tubes() {
     translate([(lp_pos[1][0] + lp_pos[2][0])/2 - lp_div_t/2, lp_pos[1][1] - (lp_bore/2 + lp_wall),
                lp_led_top + 0.1])
         cube([lp_div_t, lp_bore + 2*lp_wall, lp_bot - lp_led_top - 0.1 + 0.5]);
-    // D2 (on the carrier): long tube down beside the PowerBoost edge
-    translate([d2_pos[0], d2_pos[1], d2_bot])
-        cylinder(d = lp_bore + 2*d2_wall, h = base_h - d2_bot + 0.5, $fn = 24);
+    // D2 (on the carrier): leaning tube, from above the PowerBoost into the lid
+    d2_rod(lp_bore + 2*lp_wall, d2_tube_z, base_h + 0.5);
 }
 echo(str("LIGHT PIPES: acrylic rods d", lp_d, " mm: DONE, CHRG, PWR ", lp_len,
-         " mm, LOW ", lp_len - pb_leds[0][3], " mm, ESP (D2) ", d2_len, " mm"));
+         " mm, LOW ", lp_len - pb_leds[0][3], " mm, ESP (D2) ", d2_len, " mm, leaning ", d2_tilt,
+         " deg (sand its lid end flush with the lid)"));
 
 // ---------------- BATTERY DOOR (in assembled position) ----------------
 module door_assembled() {

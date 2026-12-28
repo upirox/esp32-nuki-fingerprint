@@ -19,6 +19,7 @@ A single carrier board that replaces the parts the indoor box is built from toda
 | `scatola-pcb-interna.scad` | indoor enclosure for the carrier, derived from `../scatola-esp32-interna.scad` (same outer size, cable opening, battery bay and door, LED window, logo). Board against the left wall with a hole for the USB-C, 230 V bay with a wall through the board's milled slot and a screwed cover, the 5 status LEDs brought to one labelled row on the lid with PMMA optical fibre. Check it with F5/F6 in OpenSCAD |
 | `tools/gen_schematic.py` | generator of the sheet. **The netlist is in this script** (`PARTS`): change it there and run `python3 pcb/tools/gen_schematic.py`, until the layout starts. After that the KiCad files become the source |
 | `tools/gen_bom.py`, `bom.csv` | BOM generator and the BOM for one board, with DigiKey MPNs |
+| `tools/gen_order.py`, `orders/` | purchase lists for N boards (Farnell, TME), see [`orders/README.md`](orders/README.md) |
 
 **How the sheet is drawn:** every connected pin has a short wire and a **net label**, so the connections are defined by the names. It is less pretty than a hand-drawn schematic, but every connection is explicit and the checks are reliable. Unused pins have a no-connect flag. The 3D model of the ESP32 module comes from Espressif's library: install "Espressif KiCad library" from KiCad's Plugin and Content Manager to see it.
 

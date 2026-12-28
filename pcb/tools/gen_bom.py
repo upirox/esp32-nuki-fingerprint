@@ -52,11 +52,11 @@ ORDER = {
     ("EN", "SW_PUSH_6mm"):
         ("Tactile switch 6 x 6 mm THT", "Omron", "B3F-1000", "order", "EN and BOOT"),
     ("BAT 18650x3", "JST_VH_S2P-VH_1x02_P3.96mm_Horizontal"):
-        ("JST VH 2 pins, side entry", "JST", "S2P-VH", "order", "battery, P1 power, P2 power"),
+        ("JST VH 2 pins, side entry", "JST", "S2P-VH(LF)(SN)", "order", "battery, P1 power, P2 power"),
     ("P1 plate cable 1", "JST_XH_S7B-XH-A_1x07_P2.50mm_Horizontal"):
-        ("JST XH 7 pins, side entry", "JST", "S7B-XH-A", "order", "plate cables 1 and 2"),
+        ("JST XH 7 pins, side entry", "JST", "S7B-XH-A(LF)(SN)", "order", "plate cables 1 and 2"),
     ("LED strip", "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"):
-        ("JST XH 3 pins, top entry", "JST", "B3B-XH-A", "order", "LED strip, indoor buzzer"),
+        ("JST XH 3 pins, top entry", "JST", "B3B-XH-A(LF)(SN)", "order", "LED strip, indoor buzzer"),
     ("PowerBoost 1000C", "PinSocket_1x08_P2.54mm_Vertical"):
         ("Female header 1 x 8, 2.54 mm, 8.5 mm", "Sullins", "PPTC081LFBN-RC", "order", "PowerBoost"),
     ("spare", "PinHeader_1x08_P2.54mm_Vertical"):

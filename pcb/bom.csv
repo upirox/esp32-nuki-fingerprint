@@ -26,10 +26,10 @@ R9,1,Resistor 47.5 k 1206,Yageo,RC1206FR-0747K5L,1206,order,
 R16,1,Resistor 330 1206,Yageo,RC1206FR-07330RL,1206,order,
 "SW1, SW2",2,Tactile switch 6 x 6 mm THT,Omron,B3F-1000,SW_PUSH_6mm,order,EN and BOOT
 J1,1,Screw terminal 2 pins 5.08 mm,Phoenix Contact,"MKDS 1,5/2-5,08 (1715721)","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",stock,spares of esp32-carrier-lab
-"J2, J10, J11",3,"JST VH 2 pins, side entry",JST,S2P-VH,JST_VH_S2P-VH_1x02_P3.96mm_Horizontal,order,"battery, P1 power, P2 power"
+"J2, J10, J11",3,"JST VH 2 pins, side entry",JST,S2P-VH(LF)(SN),JST_VH_S2P-VH_1x02_P3.96mm_Horizontal,order,"battery, P1 power, P2 power"
 J3,1,USB-C receptacle,GCT,USB4105-GF-A,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,order,
-"J4, J5",2,"JST XH 7 pins, side entry",JST,S7B-XH-A,JST_XH_S7B-XH-A_1x07_P2.50mm_Horizontal,order,plate cables 1 and 2
-"J6, J7",2,"JST XH 3 pins, top entry",JST,B3B-XH-A,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,order,"LED strip, indoor buzzer"
+"J4, J5",2,"JST XH 7 pins, side entry",JST,S7B-XH-A(LF)(SN),JST_XH_S7B-XH-A_1x07_P2.50mm_Horizontal,order,plate cables 1 and 2
+"J6, J7",2,"JST XH 3 pins, top entry",JST,B3B-XH-A(LF)(SN),JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,order,"LED strip, indoor buzzer"
 J8,1,"Female header 1 x 8, 2.54 mm, 8.5 mm",Sullins,PPTC081LFBN-RC,PinSocket_1x08_P2.54mm_Vertical,order,PowerBoost
 J9,1,"Male header 1 x 8, 2.54 mm",Sullins,PRPC040SAAN-RC,PinHeader_1x08_P2.54mm_Vertical,order,"40-pin strip, cut to 8"
 "J2, J10, J11",3,JST VH housing 2 pins,JST,VHR-2N,,order,

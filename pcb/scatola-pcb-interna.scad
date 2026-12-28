@@ -235,8 +235,8 @@ d2_h        = 1.9;
 // row on the lid, left to right: [LED, engraved label]
 // LED: "D2" (ESP powered), or a pb_leds name (PWR = PowerBoost 5 V out on,
 // CHRG = charging, DONE = charged, LOW = battery low)
-led_row     = [["D2", "ESP"], ["PWR", "5V"], ["CHRG", "CARICA"], ["DONE", "PIENA"], ["LOW", "BASSA"]];
-row_pitch   = 16;               // room for 3.5 mm labels (CARICA is ~15 mm wide)
+led_row     = [["D2", "ESP"], ["PWR", "PWR"], ["CHRG", "CHRG"], ["DONE", "FULL"], ["LOW", "LOW"]];
+row_pitch   = 16;               // 3.5 mm labels of up to 4 letters (~10 mm wide): ~6 mm gaps
 row_y       = strip_y - 16;     // below the light window
 row_x0      = -(led_n * led_pitch - 4) / 2;   // left end of the light window (win_w = strip length - 4)
 // Labels in colour, like the logo: "inlay" = recess in the lid + one more STL

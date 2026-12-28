@@ -5,3 +5,4 @@ secrets.yaml
 logo/
 pcb/kicad/.history/
 pcb/kicad/logs/
+pcb/kicad/gerber/

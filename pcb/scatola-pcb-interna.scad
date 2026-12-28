@@ -212,7 +212,7 @@ function pbp(p) = bp([pb_corner[0] + p[0], pb_corner[1] - p[1]]);
 /* [Status LEDs on the lid: PMMA optical fibre (PowerBoost LEDs + ESP "powered" LED)] */
 // End-glow PMMA fibre (light only at the tip) from each LED to a hole in a single
 // row on the lid, with the meaning engraved under each hole. The row starts in line
-// with the left end of the LED strip.
+// with the left end of the light window (the slot of the LED strip).
 //   LED end: a guide tube hangs from the lid down to the LED; its top part is open
 //   on the side facing the row (slot): lay the fibre in, push its end down to the LED.
 //   On its way the fibre is pressed into a notch of a comb under the lid, then goes
@@ -238,7 +238,7 @@ d2_h        = 1.9;
 led_row     = [["D2", "ESP"], ["PWR", "5V"], ["CHRG", "CARICA"], ["DONE", "PIENA"], ["LOW", "BASSA"]];
 row_pitch   = 15;
 row_y       = strip_y - 16;     // below the light window
-row_x0      = -led_n * led_pitch / 2;   // left end of the LED strip
+row_x0      = -(led_n * led_pitch - 4) / 2;   // left end of the light window (win_w = strip length - 4)
 label_size  = 2.8;
 label_dy    = 4.6;              // label centre below the hole
 label_depth = 0.6;

@@ -23,7 +23,7 @@
 //
 //  PARTS (set "part" and export one STL for each):
 //    "base", "lid", "lightbox", "door", "lid230", "diffuser",
-//    "logo_dark", "logo_accent", "all" (assembled preview, lid lifted)
+//    "logo_dark", "logo_accent", "labels", "all" (assembled preview, lid lifted)
 //
 //  Fixing: lid and battery door on 12 hidden 8 x 2 mm magnets; 230 V cover
 //  with 2 x M3 x 6 into heat-set inserts; carrier board with 4 x M3 x 6
@@ -43,7 +43,7 @@
 use <../oxid_logo.scad>
 
 /* [Part to export] */
-part = "all";            // "base", "lid", "lightbox", "door", "lid230", "diffuser", "logo_dark", "logo_accent", "all"
+part = "all";            // "base", "lid", "lightbox", "door", "lid230", "diffuser", "logo_dark", "logo_accent", "labels", "all"
 
 /* [Logo on the lid: OXID wordmark, two colours] */
 // "engrave": recessed wordmark, paint it: O, I, D navy, X + chip + dot blue
@@ -236,12 +236,26 @@ d2_h        = 1.9;
 // LED: "D2" (ESP powered), or a pb_leds name (PWR = PowerBoost 5 V out on,
 // CHRG = charging, DONE = charged, LOW = battery low)
 led_row     = [["D2", "ESP"], ["PWR", "5V"], ["CHRG", "CARICA"], ["DONE", "PIENA"], ["LOW", "BASSA"]];
-row_pitch   = 15;
+row_pitch   = 16;               // room for 3.5 mm labels (CARICA is ~15 mm wide)
 row_y       = strip_y - 16;     // below the light window
 row_x0      = -(led_n * led_pitch - 4) / 2;   // left end of the light window (win_w = strip length - 4)
-label_size  = 2.8;
-label_dy    = 4.6;              // label centre below the hole
-label_depth = 0.6;
+// Labels in colour, like the logo: "inlay" = recess in the lid + one more STL
+// ("labels") that fills it exactly; load it with the lid and the two logo parts as
+// ONE multi-part object and give it its own filament (white or light grey on a dark
+// lid, navy or black on a light one). "engrave" = recess only, "none" = no labels.
+labels_mode = "inlay";
+// For sharp colours (logo and labels), in the slicer:
+//   - layer height 0.2 mm, first layer 0.2 mm too: the 0.8 mm inlays are exactly
+//     4 layers, so every colour change falls on a layer boundary;
+//   - elephant foot compensation 0 for this object: it shrinks the first layer
+//     outlines and opens gaps between the inlays and the lid;
+//   - Arachne walls, line width 0.4 mm (0.35 for the inlay parts if the slicer
+//     allows per-part widths): thin strokes get a real line instead of nothing;
+//   - smooth plate (glossy front) or textured plate (matt front), clean and level.
+label_size  = 3.5;              // cap height ~2.5 mm: bold strokes ~0.55 mm, more than
+                                // one 0.4 mm line (2.8 was at the limit of the nozzle)
+label_dy    = 5.2;              // label centre below the hole
+label_depth = logo_depth;       // same layers as the logo: 4 x 0.2 mm
 label_font  = "Liberation Sans:style=Bold";
 boss_h      = 8;                // guide under each lid hole
 comb_y      = 50;               // comb under the lid holding the fibres on their way
@@ -614,11 +628,9 @@ module lid_assembled() {
                 cylinder(d = fiber_bore, h = boss_h + 0.1, $fn = 24);
                 translate([0, 0, boss_h]) cylinder(d = fiber_hole, h = lid_t + 0.3, $fn = 24);
             }
-            for (i = [0:len(led_row)-1])
-                translate([row_pos[i][0], row_pos[i][1] - label_dy, z0 + lid_t - label_depth])
-                    linear_extrude(label_depth + 0.1)
-                        text(led_row[i][1], size = label_size, font = label_font, halign = "center", valign = "center");
         }
+        if (use_lightpipes && labels_mode != "none")
+            translate([0, 0, z0 + lid_t - label_depth]) labels_solid(label_depth + 0.1);
         // light window + diffuser pocket (on the inside)
         translate([0, strip_y, z0 - 0.1])
             linear_extrude(lid_t + 0.2) offset(win_h/2 - 0.01) square([win_w - win_h, 0.02], center = true);
@@ -645,6 +657,18 @@ module lightbox(sep = false) {     // sep: separate part, it stops at the lid
         for (sx = [-1, 1]) translate([sx*(iw/2 + box_wall/2) - box_wall, -box_wire_w/2, -0.1])
             cube([2*box_wall, box_wire_w, box_wire_h + 0.1]);
     }
+}
+
+// ---------------- LED LABELS ----------------
+module labels_solid(h) {
+    for (i = [0:len(led_row)-1])
+        translate([row_pos[i][0], row_pos[i][1] - label_dy, 0]) linear_extrude(h)
+            text(led_row[i][1], size = label_size, font = label_font, halign = "center", valign = "center");
+}
+// inlay part, in the same position as the printed lid (visible face on the bed)
+module labels_part_print() {
+    rotate([180, 0, 0]) translate([0, 0, -(base_h + lid_t)])
+        translate([0, 0, base_h + lid_t - label_depth]) labels_solid(label_depth);
 }
 
 // ---------------- LOGO (oxid_logo.scad) ----------------
@@ -774,6 +798,7 @@ if (part == "lightbox" && use_lightbox && lightbox_part)
 if (part == "diffuser") diffuser();
 if (part == "logo_dark" && logo_mode == "inlay") logo_part_print("dark");
 if (part == "logo_accent" && logo_mode == "inlay") logo_part_print("accent");
+if (part == "labels" && labels_mode == "inlay" && use_lightpipes) labels_part_print();
 echo(str("ENCLOSURE: ", out_w, " x ", out_h, " x ", base_h + lid_t,
          " mm; side opening centre ", in_h/2 + wall - psu_y1, " mm below the top edge"));
 echo(str("CARRIER: board top ", pcb_top, " mm above the back; USB-C hole centre ", in_h/2 + wall - bp(usb_at)[1],
@@ -799,6 +824,8 @@ if (part == "all") {
         color("#0F1E3D") logo_solid("dark", logo_depth);
         color("#1F8BF5") logo_solid("accent", logo_depth);
     }
+    if (labels_mode != "none" && use_lightpipes)
+        color("White") translate([0, 0, 25 + base_h + lid_t - label_depth]) labels_solid(label_depth);
     if (diff_type == "plug")   // in place: front flush with the lid face
         color("White") translate([0, strip_y, 25 + base_h + lid_t]) mirror([0,0,1]) window_plug();
     else

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the purchase lists for N carrier boards from pcb/bom.csv.
 
-Writes pcb/orders/farnell.csv (for the Farnell BOM tool: the first column is
+Writes pcb/orders/digikey.csv (everything, for the DigiKey BOM manager),
+pcb/orders/farnell.csv (for the Farnell BOM tool: the first column is
 the manufacturer part number) and pcb/orders/tme.csv (what Farnell does not
 sell as a bare part). Parts already at home are left out (HOME), and so are
 the spares of esp32-carrier-lab (Source = stock in bom.csv): see
@@ -74,6 +75,28 @@ FARNELL = {
     "61300811821": ("3583755", 10),
     "61304011121": ("2356175", 1),
 }
+# DigiKey: part numbers where known (the BOM manager matches the MPN for the
+# others) and parts DigiKey does not stock: MPN -> (DigiKey PN, (MPN, maker)).
+DIGIKEY = {
+    "ESP32-WROOM-32UE-N8": ("1965-ESP32-WROOM-32UE-N8CT-ND", None),
+    "CP2102N-A02-GQFN28R": ("336-5890-1-ND", None),
+    "AZ1117CH-3.3TRG1": ("AZ1117CH-3.3TRG1DICT-ND", None),
+    "USBLC6-2SC6": ("497-5235-1-ND", None),
+    "MMBT3904LT1G": ("MMBT3904LT1GOSCT-ND", None),
+    "1N5819HW-7-F": ("1N5819HW-FDICT-ND", None),
+    "KA-3528CGCKT": ("754-2067-1-ND", ("AA3528CGCK", "Kingbright")),  # KA- not stocked
+    "CL31B104KBCNNNC": ("1276-1017-1-ND", None),
+    "CL31B226KPHNNNE": ("1276-2769-1-ND", None),
+    "CL31B105KAHNNNE": ("1276-1097-1-ND", None),
+    "CRCW120622K1FKEA": ("541-22.1KFCT-ND", None),
+    "RC1206FR-07100KL": ("311-100KFRCT-ND", None),
+    "RC1206FR-0710KL": ("311-10.0KFRCT-ND", None),
+    "RC1206FR-071KL": ("311-1.00KFRCT-ND", None),
+    "RC1206FR-075K1L": ("311-5.10KFRCT-ND", None),
+    "RC1206FR-07330RL": ("311-330FRCT-ND", None),
+    "USB4105-GF-A": ("2073-USB4105-GF-ACT-ND", None),
+    "61300811821": ("732-61300811821-ND", None),
+}
 SKIP_DESC = {"Nylon screw M2.5 x 6": "hardware store"}
 
 
@@ -95,6 +118,7 @@ def main():
     head = ["Manufacturer Part Number", "Manufacturer", "Quantity",
             "Farnell Order Code", "Reference Designator", "Description", "Note"]
     lists = {"farnell": [], "tme": []}
+    dk = []
     left = []
     for r in csv.DictReader(open(BOM)):
         mpn, desc, man = r["MPN"], r["Description"], r["Manufacturer"]
@@ -122,12 +146,24 @@ def main():
         note = "; ".join(x for x in (note, why) if x)
         lists[where].append([mpn, man, qty, code,
                              r["Refs"], desc, note])
+        # DigiKey takes everything; quantities as for Farnell (minimums set
+        # there), computed for the rest.
+        dqty = FARNELL[mpn][1] if mpn in FARNELL else need + spares(mpn, desc, need)
+        dpn, alt = DIGIKEY.get(mpn, ("", None))
+        dmpn, dman = alt or (mpn, man)
+        dk.append([dqty, dpn, dmpn, dman, f"{r['Refs']} {desc}"])
     for name, rows in lists.items():
         with open(os.path.join(OUT, f"{name}.csv"), "w", newline="") as f:
             w = csv.writer(f)
             w.writerow(head)
             w.writerows(rows)
         print(f"{name}: {len(rows)} lines")
+    with open(os.path.join(OUT, "digikey.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Quantity", "DigiKey Part Number", "Manufacturer Part Number",
+                    "Manufacturer", "Customer Reference"])
+        w.writerows(dk)
+    print(f"digikey: {len(dk)} lines")
     print("left out:\n  " + "\n  ".join(left))
 
 

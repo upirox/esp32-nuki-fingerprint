@@ -58,3 +58,5 @@ If the spares are not enough, add the missing rows to `farnell.csv` before uploa
   it has the same two holes as S2P-VH and its courtyard clashes with nothing on J2, J10 and J11
   (checked on v0.7); the cable then leaves upwards. Do not use the side-entry B2PS-VH: its pins
   stick out about 1 mm past the board edge.
+- DigiKey had `CP2102N-A02-GQFN28R` on backorder: `digikey.csv` has `CP2102N-A02-GQFN28`
+  (336-5889-ND), the same chip in a tube instead of tape.

@@ -81,7 +81,8 @@ FARNELL = {
 # others) and parts DigiKey does not stock: MPN -> (DigiKey PN, (MPN, maker)).
 DIGIKEY = {
     "ESP32-WROOM-32UE-N8": ("1965-ESP32-WROOM-32UE-N8CT-ND", None),
-    "CP2102N-A02-GQFN28R": ("336-5890-1-ND", None),
+    # The reel version (R) was on backorder: same chip in a tube.
+    "CP2102N-A02-GQFN28R": ("336-5889-ND", ("CP2102N-A02-GQFN28", "Silicon Labs")),
     "AZ1117CH-3.3TRG1": ("AZ1117CH-3.3TRG1DICT-ND", None),
     "USBLC6-2SC6": ("497-5235-1-ND", None),
     "MMBT3904LT1G": ("MMBT3904LT1GOSCT-ND", None),

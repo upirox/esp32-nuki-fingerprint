@@ -246,7 +246,6 @@ hv_y0       = -63;     // bottom wall
 hv_edge_x   = 27;      // short wall right of the board edge (board ends at 23.5; the head of the
                        // wall screw at [22,-22] reaches x 26.25)
 psu_posts   = [[64, -57.5], [-14, -59]];   // cover screws (heat-set inserts), off the board
-psu_post_d  = 7;
 
 /* [Antenna (top wall)] */
 ant_x    = -52;    // top wall, left: close to the ESP32 module (13 cm pigtail)

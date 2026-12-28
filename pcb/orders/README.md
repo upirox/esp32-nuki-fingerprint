@@ -7,7 +7,7 @@ of each IC, diode and LED, one more USB-C, and extra VH crimp contacts.
 | File | Supplier | What |
 |---|---|---|
 | `farnell.csv` | Farnell Italia | everything Farnell sells as a bare part |
-| `tme.csv` | TME | the ESP32-WROOM-32UE-N8 module: Farnell has it only on dev boards |
+| `tme.csv` | TME | the ESP32-WROOM-32UE-N8 module (Farnell has it only on dev boards) and the S2P-VH headers (not at Farnell) |
 
 ## Left out on purpose
 
@@ -30,3 +30,12 @@ If the spares are not enough, add the missing rows to `farnell.csv` before uploa
    tool rounds the quantity up by itself.
 3. Free shipping starts at 50 EUR. If the total is below that, add parts from the Farnell list of
    `irrigation-controller` (`hardware/ordini/farnell.csv`) and take them out of that list.
+
+## Parts the Farnell BOM tool cannot match
+
+- `1N5819HW-7-F`: several articles share the MPN. Take Diodes Inc. 1773475 (cut tape, min 5 / mult 5),
+  not the Multicomp Pro copies nor the full reels. The order code is in `farnell.csv`.
+- `S2P-VH(LF)(SN)`: not at Farnell, only the B2PS-VH / B2P-VH family. B2PS-VH has the same two holes
+  but its body is 1.5 mm longer, so on J2, J10 and J11 it would stick out of the board edge by about
+  1 mm. Buy S2P-VH at TME. If TME does not have it, the way out is a board revision with the three
+  connectors moved 1.5 mm inwards.

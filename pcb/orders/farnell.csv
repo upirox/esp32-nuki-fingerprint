@@ -21,9 +21,8 @@ RC1206JR-070RL,Yageo,8,,"R11, R12",Resistor 0 R 1206 (jumper),
 RC1206FR-0710KL,Yageo,11,,"R13, R14, R15",Resistor 10 k 1206,
 RC1206FR-07330RL,Yageo,5,,R16,Resistor 330 1206,
 B3F-1000,Omron,6,,"SW1, SW2",Tactile switch 6 x 6 mm THT,EN and BOOT
-S2P-VH(LF)(SN),JST,9,,"J2, J10, J11","JST VH 2 pins, side entry","battery, P1 power, P2 power"
 USB4105-GF-A,GCT,4,,J3,USB-C receptacle,
-S7B-XH-A(LF)(SN),JST,6,,"J4, J5","JST XH 7 pins, side entry",plate cables 1 and 2
+S7B-XH-A(LF)(SN),JST,6,1516295,"J4, J5","JST XH 7 pins, side entry",plate cables 1 and 2
 B3B-XH-A(LF)(SN),JST,6,,"J6, J7","JST XH 3 pins, top entry","LED strip, indoor buzzer"
 PPTC081LFBN-RC,Sullins,3,,J8,"Female header 1 x 8, 2.54 mm, 8.5 mm",PowerBoost
 PRPC040SAAN-RC,Sullins,1,,J9,"Male header 1 x 8, 2.54 mm","40-pin strip, cut to 8"

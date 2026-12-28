@@ -39,3 +39,6 @@ If the spares are not enough, add the missing rows to `farnell.csv` before uploa
   but its body is 1.5 mm longer, so on J2, J10 and J11 it would stick out of the board edge by about
   1 mm. Buy S2P-VH at TME. If TME does not have it, the way out is a board revision with the three
   connectors moved 1.5 mm inwards.
+- Sullins pin headers (`PRPC040SAAN-RC`, `PPTC081LFBN-RC`) are not at Farnell: the BOM uses the
+  Wurth WR-PHD ones, `61304011121` (male 1 x 40, Farnell 2356175) and `61300811821` (female 1 x 8,
+  8.5 mm, the same height as the Sullins one).

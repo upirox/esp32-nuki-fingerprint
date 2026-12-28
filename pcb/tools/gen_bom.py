@@ -58,9 +58,9 @@ ORDER = {
     ("LED strip", "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"):
         ("JST XH 3 pins, top entry", "JST", "B3B-XH-A(LF)(SN)", "order", "LED strip, indoor buzzer"),
     ("PowerBoost 1000C", "PinSocket_1x08_P2.54mm_Vertical"):
-        ("Female header 1 x 8, 2.54 mm, 8.5 mm", "Sullins", "PPTC081LFBN-RC", "order", "PowerBoost"),
+        ("Female header 1 x 8, 2.54 mm, 8.5 mm", "Wurth Elektronik", "61300811821", "order", "PowerBoost (WR-PHD)"),
     ("spare", "PinHeader_1x08_P2.54mm_Vertical"):
-        ("Male header 1 x 8, 2.54 mm", "Sullins", "PRPC040SAAN-RC", "order", "40-pin strip, cut to 8"),
+        ("Male header 1 x 8, 2.54 mm", "Wurth Elektronik", "61304011121", "order", "40-pin strip, cut to 8 (WR-PHD)"),
 }
 # Groups whose value differs but share the part above.
 ALIAS = {"BOOT": "EN", "P1 power": "BAT 18650x3", "P2 power": "BAT 18650x3",

@@ -30,8 +30,8 @@ J1,1,Screw terminal 2 pins 5.08 mm,Phoenix Contact,"MKDS 1,5/2-5,08 (1715721)","
 J3,1,USB-C receptacle,GCT,USB4105-GF-A,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,order,
 "J4, J5",2,"JST XH 7 pins, side entry",JST,S7B-XH-A(LF)(SN),JST_XH_S7B-XH-A_1x07_P2.50mm_Horizontal,order,plate cables 1 and 2
 "J6, J7",2,"JST XH 3 pins, top entry",JST,B3B-XH-A(LF)(SN),JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,order,"LED strip, indoor buzzer"
-J8,1,"Female header 1 x 8, 2.54 mm, 8.5 mm",Sullins,PPTC081LFBN-RC,PinSocket_1x08_P2.54mm_Vertical,order,PowerBoost
-J9,1,"Male header 1 x 8, 2.54 mm",Sullins,PRPC040SAAN-RC,PinHeader_1x08_P2.54mm_Vertical,order,"40-pin strip, cut to 8"
+J8,1,"Female header 1 x 8, 2.54 mm, 8.5 mm",Wurth Elektronik,61300811821,PinSocket_1x08_P2.54mm_Vertical,order,PowerBoost (WR-PHD)
+J9,1,"Male header 1 x 8, 2.54 mm",Wurth Elektronik,61304011121,PinHeader_1x08_P2.54mm_Vertical,order,"40-pin strip, cut to 8 (WR-PHD)"
 "J2, J10, J11",3,JST VH housing 2 pins,JST,VHR-2N,,order,
 "J2, J10, J11",6,JST VH crimp contact 0.33-0.83 mm2,JST,SVH-21T-P1.1,,order,buy about 12: spares for bad crimps
 "J4, J5",2,JST XH housing 7 pins,JST,XHP-7,,order,

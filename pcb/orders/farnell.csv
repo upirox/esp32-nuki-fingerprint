@@ -24,8 +24,8 @@ B3F-1000,Omron,6,,"SW1, SW2",Tactile switch 6 x 6 mm THT,EN and BOOT
 USB4105-GF-A,GCT,4,,J3,USB-C receptacle,
 S7B-XH-A(LF)(SN),JST,6,1516295,"J4, J5","JST XH 7 pins, side entry",plate cables 1 and 2
 B3B-XH-A(LF)(SN),JST,6,,"J6, J7","JST XH 3 pins, top entry","LED strip, indoor buzzer"
-PPTC081LFBN-RC,Sullins,3,,J8,"Female header 1 x 8, 2.54 mm, 8.5 mm",PowerBoost
-PRPC040SAAN-RC,Sullins,1,,J9,"Male header 1 x 8, 2.54 mm","40-pin strip, cut to 8"
+61300811821,Wurth Elektronik,3,,J8,"Female header 1 x 8, 2.54 mm, 8.5 mm",PowerBoost (WR-PHD)
+61304011121,Wurth Elektronik,1,2356175,J9,"Male header 1 x 8, 2.54 mm","40-pin strip, cut to 8 (WR-PHD)"
 VHR-2N,JST,9,,"J2, J10, J11",JST VH housing 2 pins,
 SVH-21T-P1.1,JST,30,,"J2, J10, J11",JST VH crimp contact 0.33-0.83 mm2,
 XHP-7,JST,6,,"J4, J5",JST XH housing 7 pins,

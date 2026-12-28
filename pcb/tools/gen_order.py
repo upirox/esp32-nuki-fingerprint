@@ -42,6 +42,7 @@ FARNELL = {
     "1N5819HW-7-F": ("1773475", 5),        # Diodes Inc., cut tape, min 5 / mult 5
     "CP2102N-A02-GQFN28R": ("3387003", 1),
     "S7B-XH-A(LF)(SN)": ("1516295", 1),
+    "61304011121": ("2356175", 1),          # Sullins headers are not at Farnell
 }
 SKIP_DESC = {"Nylon screw M2.5 x 6": "hardware store"}
 
@@ -77,7 +78,7 @@ def main():
         if desc in REPLACE:
             mpn, man, note = REPLACE[desc]
         need = boards * int(r["Qty"])
-        if mpn == "PRPC040SAAN-RC":
+        if mpn == "61304011121":
             need = math.ceil(boards * 8 / 40)      # 8 pins a board, 40 a strip
         qty = need + spares(mpn, desc, need)
         where, why = ELSEWHERE.get(mpn, ("farnell", ""))

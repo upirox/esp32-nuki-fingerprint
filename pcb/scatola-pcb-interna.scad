@@ -212,7 +212,7 @@ function pbp(p) = bp([pb_corner[0] + p[0], pb_corner[1] - p[1]]);
 /* [Status LEDs on the lid: PMMA optical fibre (PowerBoost LEDs + ESP "powered" LED)] */
 // End-glow PMMA fibre (light only at the tip) from each LED to a hole in a single
 // row on the lid, with the meaning engraved under each hole. The row starts in line
-// with the left end of the light window (the slot of the LED strip).
+// centred on the LED strip.
 //   LED end: a guide tube hangs from the lid down to the LED; its top part is open
 //   on the side facing the row (slot): lay the fibre in, push its end down to the LED.
 //   On its way the fibre is pressed into a notch of a comb under the lid, then goes
@@ -238,7 +238,7 @@ d2_h        = 1.9;
 led_row     = [["D2", "ESP"], ["PWR", "PWR"], ["CHRG", "CHRG"], ["DONE", "FULL"], ["LOW", "LOW"]];
 row_pitch   = 16;               // 3.5 mm labels of up to 4 letters (~10 mm wide): ~6 mm gaps
 row_y       = strip_y - 16;     // below the light window
-row_x0      = -(led_n * led_pitch - 4) / 2;   // left end of the light window (win_w = strip length - 4)
+row_x0      = -(len(led_row) - 1) * row_pitch / 2;   // row centred on the LED strip
 // Labels in colour, like the logo: "inlay" = recess in the lid + one more STL
 // ("labels") that fills it exactly; load it with the lid and the two logo parts as
 // ONE multi-part object and give it its own filament (white or light grey on a dark

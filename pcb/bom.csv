@@ -1,0 +1,41 @@
+Refs,Qty,Description,Manufacturer,MPN,Footprint,Source,Note
+U1,1,"ESP32 module, 8 MB flash, U.FL antenna",Espressif,ESP32-WROOM-32UE-N8,ESP32-WROOM-32UE,order,
+U2,1,USB-UART bridge,Silicon Labs,CP2102N-A02-GQFN28R,QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm,order,"QFN, hot plate"
+U3,1,3.3 V LDO 1 A,Diodes Inc.,AZ1117CH-3.3TRG1,SOT-223-3_TabPin2,order,AMS1117-3.3 is the same pinout
+U4,1,USB ESD protection,STMicroelectronics,USBLC6-2SC6,SOT-23-6,order,
+"Q1, Q2",2,"NPN transistor, auto-program",Micro Commercial Co,MMSS8050-H-TP,SOT-23,order,any SS8050 / MMBT8050 in SOT-23
+D1,1,Schottky diode USB -> 5V_SYS,Diodes Inc.,1N5819HW-7-F,D_SOD-123,order,SOD-123
+D2,1,"Green LED, ESP power",Kingbright,KA-3528CGCKT,LED_PLCC_2835_Handsoldering,order,as RainIQ
+PS1,1,AC-DC module 230 V -> 5 V 2 A,Mean Well,IRM-10-5,MeanWell_IRM-10,order,
+"F1, F2",2,Fuse TR5 T1A + socket,Littelfuse,37211000411 + 56000001009,Fuseholder_TR5_Littelfuse_No560_No460,stock,spares of esp32-carrier-lab
+RV1,1,"Varistor 470 V, 10 mm",Bourns,MOV-10D471K,Varistor_Disc_P7.5,order,
+C1,1,Electrolytic capacitor 470 uF 10 V,Panasonic,EEU-FR1A471,CP_Radial_D8.0mm_P3.50mm,stock,spares of esp32-carrier-lab
+"C2, C3, C4, C8, C9, C11",6,Capacitor 100 nF 50 V X7R 1206,Samsung,CL31B104KBCNNNC,1206,order,
+"C5, C6",2,Capacitor 22 uF 10 V X7R 1206,Samsung,CL31B226KPHNNNE,1206,order,
+"C7, C10",2,Capacitor 10 uF 25 V X7R 1206,Murata,GRM31CR71E106KA12L,1206,order,
+C12,1,Capacitor 1 uF 25 V X7R 1206,Samsung,CL31B105KAHNNNE,1206,order,
+R1,1,Resistor 12 k 1206,Yageo,RC1206FR-0712KL,1206,order,
+R2,1,Resistor 20 k 1206,Yageo,RC1206FR-0720KL,1206,order,
+"R3, R4",2,Resistor 100 k 1206,Yageo,RC1206FR-07100KL,1206,order,
+"R5, R10",2,Resistor 1 k 1206,Yageo,RC1206FR-071KL,1206,order,
+"R6, R7",2,Resistor 5.1 k 1206,Yageo,RC1206FR-075K1L,1206,order,
+R8,1,Resistor 22.1 k 1206,Yageo,RC1206FR-0722K1L,1206,order,
+R9,1,Resistor 47.5 k 1206,Yageo,RC1206FR-0747K5L,1206,order,
+"R11, R12",2,Resistor 0 R 1206 (jumper),Yageo,RC1206JR-070RL,1206,order,
+"R13, R14, R15",3,Resistor 10 k 1206,Yageo,RC1206FR-0710KL,1206,order,
+R16,1,Resistor 330 1206,Yageo,RC1206FR-07330RL,1206,order,
+"SW1, SW2",2,Tactile switch 6 x 6 mm THT,Omron,B3F-1000,SW_PUSH_6mm,order,EN and BOOT
+J1,1,Screw terminal 2 pins 5.08 mm,Phoenix Contact,"MKDS 1,5/2-5,08 (1715721)","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",stock,spares of esp32-carrier-lab
+"J2, J10, J11",3,"JST VH 2 pins, side entry",JST,S2P-VH,JST_VH_S2P-VH_1x02_P3.96mm_Horizontal,order,"battery, P1 power, P2 power"
+J3,1,USB-C receptacle,GCT,USB4105-GF-A,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,order,
+"J4, J5",2,"JST XH 7 pins, side entry",JST,S7B-XH-A,JST_XH_S7B-XH-A_1x07_P2.50mm_Horizontal,order,plate cables 1 and 2
+"J6, J7",2,"JST XH 3 pins, top entry",JST,B3B-XH-A,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,order,"LED strip, indoor buzzer"
+J8,1,"Female header 1 x 8, 2.54 mm, 8.5 mm",Sullins,PPTC081LFBN-RC,PinSocket_1x08_P2.54mm_Vertical,order,PowerBoost
+J9,1,"Male header 1 x 8, 2.54 mm",Sullins,PRPC040SAAN-RC,PinHeader_1x08_P2.54mm_Vertical,order,"40-pin strip, cut to 8"
+"J2, J10, J11",3,JST VH housing 2 pins,JST,VHR-2N,,order,
+"J2, J10, J11",6,JST VH crimp contact 0.33-0.83 mm2,JST,SVH-21T-P1.1,,order,buy about 12: spares for bad crimps
+"J4, J5",2,JST XH housing 7 pins,JST,XHP-7,,order,
+"J6, J7",2,JST XH housing 3 pins,JST,XHP-3,,order,
+J4-J7,20,JST XH crimp contact 0.08-0.33 mm2,JST,SXH-001T-P0.6,,order,buy about 30: spares for bad crimps
+"H5, H6",2,Nylon standoff M2.5 x 11 female-female,,,,order,"PowerBoost, screwed from under the carrier"
+"H5, H6",4,Nylon screw M2.5 x 6,,,,order,

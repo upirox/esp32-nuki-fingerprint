@@ -52,5 +52,8 @@ If the spares are not enough, add the missing rows to `farnell.csv` before uploa
   footprint). Fallback: Broadcom `HSME-A100-L01J1` (516-2490-1-ND). Not the OSRAM LG T676 the
   BOM manager offers: reels of 2000 only.
 - DigiKey sells the VH contacts (`SVH-21T-P1.1`, `SVH-21T-1.1`) only on reels of 4500 or 20000:
-  housings `VHR-2N` (9) and contacts (18, plus spares) are left out of `digikey.csv` and bought as a
-  JST VH 3.96 mm kit. The S2P-VH headers stay in the DigiKey order.
+  the whole VH set (9 headers, 9 housings `VHR-2N`, 18 contacts plus spares) is left out of
+  `digikey.csv` and bought as a JST VH 3.96 mm kit. Kits usually have the straight header B2P-VH:
+  it has the same two holes as S2P-VH and its courtyard clashes with nothing on J2, J10 and J11
+  (checked on v0.7); the cable then leaves upwards. Do not use the side-entry B2PS-VH: its pins
+  stick out about 1 mm past the board edge.

@@ -22,7 +22,6 @@ Quantity,DigiKey Part Number,Manufacturer Part Number,Manufacturer,Customer Refe
 9,311-10.0KFRCT-ND,RC1206FR-0710KL,Yageo,"R13, R14, R15 Resistor 10 k 1206"
 3,311-330FRCT-ND,RC1206FR-07330RL,Yageo,R16 Resistor 330 1206
 6,,B3F-1000,Omron,"SW1, SW2 Tactile switch 6 x 6 mm THT"
-9,,S2P-VH(LF)(SN),JST,"J2, J10, J11 JST VH 2 pins, side entry"
 3,2073-USB4105-GF-ACT-ND,USB4105-GF-A,GCT,J3 USB-C receptacle
 3,732-61300811821-ND,61300811821,Wurth Elektronik,"J8 Female header 1 x 8, 2.54 mm, 8.5 mm"
 1,,61304011121,Wurth Elektronik,"J9 Male header 1 x 8, 2.54 mm"

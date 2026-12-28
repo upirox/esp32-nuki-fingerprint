@@ -103,7 +103,9 @@ DIGIKEY = {
 # Not in the DigiKey order: VH contacts come only on reels of 4500 or more
 # there, so housings and contacts are bought as a JST VH kit elsewhere.
 DK_SKIP = {"SVH-21T-P1.1": "VH kit (housings + contacts)",
-           "VHR-2N": "VH kit (housings + contacts)"}
+           "VHR-2N": "VH kit (housings + contacts)",
+           "S2P-VH(LF)(SN)": "VH kit: straight B2P-VH headers fit (same holes, "
+                             "no courtyard clash); not B2PS-VH (past the board edge)"}
 SKIP_DESC = {"Nylon screw M2.5 x 6": "hardware store"}
 
 

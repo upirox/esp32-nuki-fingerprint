@@ -3,7 +3,7 @@ U1,1,"ESP32 module, 8 MB flash, U.FL antenna",Espressif,ESP32-WROOM-32UE-N8,ESP3
 U2,1,USB-UART bridge,Silicon Labs,CP2102N-A02-GQFN28R,QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm,order,"QFN, hot plate"
 U3,1,3.3 V LDO 1 A,Diodes Inc.,AZ1117CH-3.3TRG1,SOT-223-3_TabPin2,order,AMS1117-3.3 is the same pinout
 U4,1,USB ESD protection,STMicroelectronics,USBLC6-2SC6,SOT-23-6,order,
-"Q1, Q2",2,"NPN transistor, auto-program",Micro Commercial Co,MMSS8050-H-TP,SOT-23,order,any SS8050 / MMBT8050 in SOT-23
+"Q1, Q2",2,"NPN transistor, auto-program",onsemi,MMBT3904LT1G,SOT-23,order,B-E-C like SS8050; MMSS8050-H-TP not at Farnell
 D1,1,Schottky diode USB -> 5V_SYS,Diodes Inc.,1N5819HW-7-F,D_SOD-123,order,SOD-123
 D2,1,"Green LED, ESP power",Kingbright,KA-3528CGCKT,LED_PLCC_2835_Handsoldering,order,as RainIQ
 PS1,1,AC-DC module 230 V -> 5 V 2 A,Mean Well,IRM-10-5,MeanWell_IRM-10,order,
@@ -12,14 +12,14 @@ RV1,1,"Varistor 470 V, 10 mm",Bourns,MOV-10D471K,Varistor_Disc_P7.5,order,
 C1,1,Electrolytic capacitor 470 uF 10 V,Panasonic,EEU-FR1A471,CP_Radial_D8.0mm_P3.50mm,stock,spares of esp32-carrier-lab
 "C2, C3, C4, C8, C9, C11",6,Capacitor 100 nF 50 V X7R 1206,Samsung,CL31B104KBCNNNC,1206,order,
 "C5, C6",2,Capacitor 22 uF 10 V X7R 1206,Samsung,CL31B226KPHNNNE,1206,order,
-"C7, C10",2,Capacitor 10 uF 25 V X7R 1206,Murata,GRM31CR71E106KA12L,1206,order,
+"C7, C10",2,Capacitor 10 uF 25 V X7R 1206,Samsung,CL31B106KAHNNNE,1206,order,
 C12,1,Capacitor 1 uF 25 V X7R 1206,Samsung,CL31B105KAHNNNE,1206,order,
 R1,1,Resistor 12 k 1206,Yageo,RC1206FR-0712KL,1206,order,
 R2,1,Resistor 20 k 1206,Yageo,RC1206FR-0720KL,1206,order,
 "R3, R4",2,Resistor 100 k 1206,Yageo,RC1206FR-07100KL,1206,order,
 "R5, R10",2,Resistor 1 k 1206,Yageo,RC1206FR-071KL,1206,order,
 "R6, R7",2,Resistor 5.1 k 1206,Yageo,RC1206FR-075K1L,1206,order,
-R8,1,Resistor 22.1 k 1206,Yageo,RC1206FR-0722K1L,1206,order,
+R8,1,Resistor 22.1 k 1206,Vishay,CRCW120622K1FKEA,1206,order,RC1206FR-0722K1L out of stock at Farnell
 R9,1,Resistor 47.5 k 1206,Yageo,RC1206FR-0747K5L,1206,order,
 "R11, R12",2,Resistor 0 R 1206 (jumper),Yageo,RC1206JR-070RL,1206,order,
 "R13, R14, R15",3,Resistor 10 k 1206,Yageo,RC1206FR-0710KL,1206,order,

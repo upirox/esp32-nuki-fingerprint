@@ -32,7 +32,7 @@ ORDER = {
     ("USBLC6-2SC6", "SOT-23-6"):
         ("USB ESD protection", "STMicroelectronics", "USBLC6-2SC6", "order", ""),
     ("SS8050", "SOT-23"):
-        ("NPN transistor, auto-program", "Micro Commercial Co", "MMSS8050-H-TP", "order", "any SS8050 / MMBT8050 in SOT-23"),
+        ("NPN transistor, auto-program", "onsemi", "MMBT3904LT1G", "order", "B-E-C like SS8050; MMSS8050-H-TP not at Farnell"),
     ("BAT760", "D_SOD-123"):
         ("Schottky diode USB -> 5V_SYS", "Diodes Inc.", "1N5819HW-7-F", "order", "SOD-123"),
     ("green", "LED_PLCC_2835_Handsoldering"):
@@ -69,11 +69,17 @@ ALIAS = {"BOOT": "EN", "P1 power": "BAT 18650x3", "P2 power": "BAT 18650x3",
 CAPS = {  # 1206 capacitors
     "100n": ("Samsung", "CL31B104KBCNNNC", "100 nF 50 V X7R"),
     "1u": ("Samsung", "CL31B105KAHNNNE", "1 uF 25 V X7R"),
-    "10u": ("Murata", "GRM31CR71E106KA12L", "10 uF 25 V X7R"),
+    "10u": ("Samsung", "CL31B106KAHNNNE", "10 uF 25 V X7R"),  # GRM31CR71E106KA12L out of stock at Farnell
     "22u": ("Samsung", "CL31B226KPHNNNE", "22 uF 10 V X7R"),
 }
 R_CODE = {"0": "0R", "330": "330R", "1k": "1K", "5k1": "5K1", "10k": "10K",
           "12k": "12K", "20k": "20K", "22k1": "22K1", "47k5": "47K5", "100k": "100K"}
+
+# Resistors not taken from the Yageo RC1206 range.
+R_OTHER = {
+    "22k1": ("Vishay", "CRCW120622K1FKEA", "Resistor 22.1 k 1206",
+             "RC1206FR-0722K1L out of stock at Farnell"),
+}
 
 # Not in the schematic: mating parts and hardware.
 EXTRA = [
@@ -105,7 +111,10 @@ def main():
     rows = []
     for (val, fp), refs in groups.items():
         refs.sort(key=ref_key)
-        if fp == "R_1206_3216Metric":
+        if fp == "R_1206_3216Metric" and val in R_OTHER:
+            man, mpn, d, note = R_OTHER[val]
+            rows.append((", ".join(refs), len(refs), d, man, mpn, "1206", "order", note))
+        elif fp == "R_1206_3216Metric":
             code = R_CODE[val]
             jr = "JR" if val == "0" else "FR"
             desc = f"Resistor {val.replace('k', ' k').replace(' k1', '.1 k').replace(' k5', '.5 k')} 1206" if val != "0" else "Resistor 0 R 1206 (jumper)"

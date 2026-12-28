@@ -1,3 +1,5 @@
 Manufacturer Part Number,Manufacturer,Quantity,Farnell Order Code,Reference Designator,Description,Note
 ESP32-WROOM-32UE-N8,Espressif,4,,U1,"ESP32 module, 8 MB flash, U.FL antenna",Farnell sells it only on dev boards
 S2P-VH(LF)(SN),JST,9,,"J2, J10, J11","JST VH 2 pins, side entry","battery, P1 power, P2 power; not at Farnell; B2PS-VH has the same holes but a body 1.5 mm longer, past the board edge"
+VHR-2N,JST,9,,"J2, J10, J11",JST VH housing 2 pins,with the S2P-VH headers
+SVH-21T-P1.1,JST,30,,"J2, J10, J11",JST VH crimp contact 0.33-0.83 mm2,with the S2P-VH headers

@@ -2,20 +2,20 @@ Manufacturer Part Number,Manufacturer,Quantity,Farnell Order Code,Reference Desi
 CP2102N-A02-GQFN28R,Silicon Labs,4,3387003,U2,USB-UART bridge,"QFN, hot plate"
 AZ1117CH-3.3TRG1,Diodes Inc.,4,,U3,3.3 V LDO 1 A,AMS1117-3.3 is the same pinout
 USBLC6-2SC6,STMicroelectronics,4,,U4,USB ESD protection,
-MMSS8050-H-TP,Micro Commercial Co,7,,"Q1, Q2","NPN transistor, auto-program",any SS8050 / MMBT8050 in SOT-23
+MMBT3904LT1G,onsemi,7,1459100,"Q1, Q2","NPN transistor, auto-program",B-E-C like SS8050; MMSS8050-H-TP not at Farnell
 1N5819HW-7-F,Diodes Inc.,5,1773475,D1,Schottky diode USB -> 5V_SYS,SOD-123
 KA-3528CGCKT,Kingbright,4,,D2,"Green LED, ESP power",as RainIQ
 MOV-10D471K,Bourns,3,,RV1,"Varistor 470 V, 10 mm",
 CL31B104KBCNNNC,Samsung,22,,"C2, C3, C4, C8, C9, C11",Capacitor 100 nF 50 V X7R 1206,
 CL31B226KPHNNNE,Samsung,8,,"C5, C6",Capacitor 22 uF 10 V X7R 1206,
-GRM31CR71E106KA12L,Murata,8,,"C7, C10",Capacitor 10 uF 25 V X7R 1206,
+CL31B106KAHNNNE,Samsung,10,3013526,"C7, C10",Capacitor 10 uF 25 V X7R 1206,
 CL31B105KAHNNNE,Samsung,5,,C12,Capacitor 1 uF 25 V X7R 1206,
 RC1206FR-0712KL,Yageo,5,,R1,Resistor 12 k 1206,
 RC1206FR-0720KL,Yageo,5,,R2,Resistor 20 k 1206,
 RC1206FR-07100KL,Yageo,8,,"R3, R4",Resistor 100 k 1206,
 RC1206FR-071KL,Yageo,8,,"R5, R10",Resistor 1 k 1206,
 RC1206FR-075K1L,Yageo,8,,"R6, R7",Resistor 5.1 k 1206,
-RC1206FR-0722K1L,Yageo,5,,R8,Resistor 22.1 k 1206,
+CRCW120622K1FKEA,Vishay,4,,R8,Resistor 22.1 k 1206,RC1206FR-0722K1L out of stock at Farnell
 RC1206FR-0747K5L,Yageo,5,,R9,Resistor 47.5 k 1206,
 RC1206JR-070RL,Yageo,8,,"R11, R12",Resistor 0 R 1206 (jumper),
 RC1206FR-0710KL,Yageo,11,,"R13, R14, R15",Resistor 10 k 1206,
@@ -26,8 +26,6 @@ S7B-XH-A(LF)(SN),JST,6,1516295,"J4, J5","JST XH 7 pins, side entry",plate cables
 B3B-XH-A(LF)(SN),JST,6,,"J6, J7","JST XH 3 pins, top entry","LED strip, indoor buzzer"
 61300811821,Wurth Elektronik,3,,J8,"Female header 1 x 8, 2.54 mm, 8.5 mm",PowerBoost (WR-PHD)
 61304011121,Wurth Elektronik,1,2356175,J9,"Male header 1 x 8, 2.54 mm","40-pin strip, cut to 8 (WR-PHD)"
-VHR-2N,JST,9,,"J2, J10, J11",JST VH housing 2 pins,
-SVH-21T-P1.1,JST,30,,"J2, J10, J11",JST VH crimp contact 0.33-0.83 mm2,
 XHP-7,JST,6,,"J4, J5",JST XH housing 7 pins,
 XHP-3,JST,6,,"J6, J7",JST XH housing 3 pins,
 970110155,Wurth Elektronik,6,,"H5, H6",Nylon standoff M2.5 x 11 female-female,"if not found: Harwin R25-1001102 (brass, Farnell 3754478)"

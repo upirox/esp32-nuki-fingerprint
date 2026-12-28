@@ -26,6 +26,8 @@ HOME = {
 # Not sold by Farnell as a bare part: MPN -> (supplier, note).
 ELSEWHERE = {
     "ESP32-WROOM-32UE-N8": ("tme", "Farnell sells it only on dev boards"),
+    "VHR-2N": ("tme", "with the S2P-VH headers"),
+    "SVH-21T-P1.1": ("tme", "with the S2P-VH headers"),
     "S2P-VH(LF)(SN)": ("tme", "not at Farnell; B2PS-VH has the same holes but a "
                        "body 1.5 mm longer, past the board edge"),
 }
@@ -42,7 +44,9 @@ FARNELL = {
     "1N5819HW-7-F": ("1773475", 5),        # Diodes Inc., cut tape, min 5 / mult 5
     "CP2102N-A02-GQFN28R": ("3387003", 1),
     "S7B-XH-A(LF)(SN)": ("1516295", 1),
-    "61304011121": ("2356175", 1),          # Sullins headers are not at Farnell
+    "61304011121": ("2356175", 1),
+    "CL31B106KAHNNNE": ("3013526", 5),
+    "MMBT3904LT1G": ("1459100", 1),          # Sullins headers are not at Farnell
 }
 SKIP_DESC = {"Nylon screw M2.5 x 6": "hardware store"}
 

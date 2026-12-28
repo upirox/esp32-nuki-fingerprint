@@ -18,6 +18,7 @@ of each IC, diode and LED, one more USB-C, and extra VH crimp contacts.
 | Fuses TR5 T1A 37211000411 + sockets 56000001009 | 6 + 6 | spares of `esp32-carrier-lab` |
 | Electrolytic 470 uF 10 V EEU-FR1A471 | 3 | spares of `esp32-carrier-lab` |
 | Screw terminal MKDS 1,5/2-5,08 | 3 | spares of `esp32-carrier-lab` |
+| Nylon standoffs M2.5 x 11 F-F | 6 | at home |
 | Nylon screws M2.5 x 6 | 12 | hardware store |
 
 If the spares are not enough, add the missing rows to `farnell.csv` before uploading it.

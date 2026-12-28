@@ -22,6 +22,7 @@ OUT = os.path.join(HERE, "..", "orders")
 HOME = {
     "IRM-10-5": "at home",
     "SXH-001T-P0.6": "strip of 100 at home (irrigation-controller)",
+    "970110155": "at home",
 }
 # Not sold by Farnell as a bare part: MPN -> (supplier, note).
 ELSEWHERE = {
@@ -74,6 +75,9 @@ def main():
         mpn, desc, man = r["MPN"], r["Description"], r["Manufacturer"]
         if r["Source"] == "stock":
             left.append(f"{desc} x {boards * int(r['Qty'])}: spares of esp32-carrier-lab")
+            continue
+        if desc in REPLACE and REPLACE[desc][0] in HOME:
+            left.append(f"{desc}: {HOME[REPLACE[desc][0]]}")
             continue
         if mpn in HOME or desc in SKIP_DESC:
             left.append(f"{desc}: {HOME.get(mpn) or SKIP_DESC[desc]}")

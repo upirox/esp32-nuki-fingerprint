@@ -24,6 +24,8 @@ HOME = {
     "IRM-10-5": "at home",
     "SXH-001T-P0.6": "strip of 100 at home (irrigation-controller)",
     "970110155": "at home",
+    "61300811821": "at home",
+    "61304011121": "at home",
     "S7B-XH-A(LF)(SN)": "at home",
     "B3B-XH-A(LF)(SN)": "at home",
     "XHP-7": "at home",

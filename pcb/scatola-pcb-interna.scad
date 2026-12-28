@@ -211,7 +211,7 @@ function pbp(p) = bp([pb_corner[0] + p[0], pb_corner[1] - p[1]]);
 
 /* [Status LEDs on the lid: PMMA optical fibre (PowerBoost LEDs + ESP "powered" LED)] */
 // End-glow PMMA fibre (light only at the tip) from each LED to a hole in a single
-// row on the lid, with the meaning engraved under each hole. The row starts in line
+// row on the lid, with the meaning engraved under each hole. The row is
 // centred on the LED strip.
 //   LED end: a guide tube hangs from the lid down to the LED; its top part is open
 //   on the side facing the row (slot): lay the fibre in, push its end down to the LED.

@@ -730,7 +730,6 @@ module lp_tubes() {
 }
 echo(str("FIBRES (", fiber_d, " mm, end glow), cut lengths incl. 20 mm extra: ",
          [for (i = [0:len(led_row)-1]) str(led_row[i][1], " ", fiber_len[i], " mm")]));
-         " deg (sand its lid end flush with the lid)"));
 
 // ---------------- BATTERY DOOR (in assembled position) ----------------
 module door_assembled() {

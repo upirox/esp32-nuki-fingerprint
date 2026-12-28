@@ -34,6 +34,12 @@ REPLACE = {
         ("970110155", "Wurth Elektronik",
          "if not found: Harwin R25-1001102 (brass, Farnell 3754478)"),
 }
+# Farnell order codes picked by hand where the BOM tool finds more than one
+# article for the MPN: MPN -> (order code, sales multiple).
+FARNELL = {
+    "1N5819HW-7-F": ("1773475", 5),        # Diodes Inc., cut tape, min 5 / mult 5
+    "CP2102N-A02-GQFN28R": ("3387003", 1),
+}
 SKIP_DESC = {"Nylon screw M2.5 x 6": "hardware store"}
 
 
@@ -53,7 +59,7 @@ def main():
     boards = int(sys.argv[1]) if len(sys.argv) > 1 else 3
     os.makedirs(OUT, exist_ok=True)
     head = ["Manufacturer Part Number", "Manufacturer", "Quantity",
-            "Reference Designator", "Description", "Note"]
+            "Farnell Order Code", "Reference Designator", "Description", "Note"]
     lists = {"farnell": [], "tme": []}
     left = []
     for r in csv.DictReader(open(BOM)):
@@ -72,8 +78,11 @@ def main():
             need = math.ceil(boards * 8 / 40)      # 8 pins a board, 40 a strip
         qty = need + spares(mpn, desc, need)
         where, why = ELSEWHERE.get(mpn, ("farnell", ""))
+        code, mult = FARNELL.get(mpn, ("", 1))
+        qty = math.ceil(qty / mult) * mult
         note = "; ".join(x for x in (note, why) if x)
-        lists[where].append([mpn, man, qty, r["Refs"], desc, note])
+        lists[where].append([mpn, man, qty, code if where == "farnell" else "",
+                             r["Refs"], desc, note])
     for name, rows in lists.items():
         with open(os.path.join(OUT, f"{name}.csv"), "w", newline="") as f:
             w = csv.writer(f)

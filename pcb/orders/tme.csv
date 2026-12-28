@@ -1,2 +1,2 @@
-Manufacturer Part Number,Manufacturer,Quantity,Reference Designator,Description,Note
-ESP32-WROOM-32UE-N8,Espressif,4,U1,"ESP32 module, 8 MB flash, U.FL antenna",Farnell sells it only on dev boards
+Manufacturer Part Number,Manufacturer,Quantity,Farnell Order Code,Reference Designator,Description,Note
+ESP32-WROOM-32UE-N8,Espressif,4,,U1,"ESP32 module, 8 MB flash, U.FL antenna",Farnell sells it only on dev boards

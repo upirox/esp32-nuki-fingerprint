@@ -104,7 +104,8 @@ oled_hdr_w   = 21.5;  // groove for the header pins: 8 pins at 2.54 + margin
 oled_hdr_h   = 3.2;
 oled_hdr_side = -1;   // header on the bottom edge (-1) or the top edge (+1) (MEASURE)
 oled_hdr_top = 1.6;   // pin axis from that edge of the board (MEASURE)
-oled_hdr_d   = 0.4;   // groove depth into the skin (0.4 mm = 2 layers of skin left in front)
+oled_hdr_d   = 0;     // groove depth into the skin: 0 = no groove (header pins trimmed flush
+                      // with the board before soldering); 0.4 leaves 2 layers of skin
 
 /* [R503 reader (M25 thread, 28 mm flange)] */
 r503_x       = 21;    // top row, right of the display; its nut (~32 mm) stays
@@ -316,7 +317,7 @@ module oled_window() {
                 offset(0.5) square([oled_win_w, oled_win_h] - [1, 1], center = true);
     }
     // groove for the header pins
-    translate([oled_bx - oled_hdr_w/2,
+    if (oled_hdr_d > 0) translate([oled_bx - oled_hdr_w/2,
                oled_y + oled_hdr_side*(oled_pcb_h/2 - oled_hdr_top) - oled_hdr_h/2,
                oled_skin - oled_hdr_d])
         cube([oled_hdr_w, oled_hdr_h, oled_hdr_d + 0.02]);
@@ -333,8 +334,10 @@ module oled_preview() {
     translate([oled_bx - oled_pcb_w/2, oled_y - oled_pcb_h/2, oled_skin + oled_glass_t])
         color("navy", 0.6) cube([oled_pcb_w, oled_pcb_h, oled_pcb_t]);
 }
-echo(str("OLED: glass ", oled_skin, " mm behind the face; board back ",
-         oled_skin + oled_glass_t + oled_pcb_t - plate_t, " mm beyond the back of the plate"));
+echo(str("OLED: pocket ", oled_pcb_w + 2*oled_clr, " x ", oled_pcb_h + 2*oled_clr, " mm, ",
+         oled_pocket, " mm deep from the back; skin ", oled_skin, " mm (glass ", oled_skin,
+         " mm behind the face); board back ", oled_skin + oled_glass_t + oled_pcb_t - plate_t,
+         " mm beyond the back of the plate"));
 
 module pir_boss() {
     translate([pir_x, pir_y, plate_t])

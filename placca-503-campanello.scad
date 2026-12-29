@@ -89,9 +89,9 @@ oled_pcb_w   = 36;    // board, measured on the module in hand (29/12/2026)
 oled_pcb_h   = 33;
 oled_pcb_t   = 1.6;   // board thickness (peg length), measured
 oled_clr     = 0.55;  // clearance per side in the board pocket (0.3 was too tight)
-oled_skin    = 0.4;   // skin in front of the glass: glass -> face. 0.4 = 2 layers of 0.2,
-                      // the least that prints as a closed skin (0.6 = 3 layers if it is too
-                      // weak). Not 0: the glass edge would be open to rain and dust
+oled_skin    = 0.8;   // skin in front of the glass: glass -> face (4 layers of 0.2). With 0.4
+                      // the pegs showed through as bumps on the face once the display was
+                      // pushed in. Not 0: the glass edge would be open to rain and dust
 oled_glass_w = 34.5;  // glass (measured)
 oled_glass_h = 23;
 oled_glass_dy = 0;    // glass centre relative to board centre (+ = up): 5 mm from the top

@@ -89,7 +89,9 @@ oled_pcb_w   = 35;    // board (MEASURE)
 oled_pcb_h   = 35;
 oled_pcb_t   = 1.6;   // board thickness (peg length)
 oled_clr     = 0.3;   // clearance per side in the pocket
-oled_skin    = 0.8;   // skin in front of the glass (4 layers of 0.2): glass -> face
+oled_skin    = 0.4;   // skin in front of the glass: glass -> face. 0.4 = 2 layers of 0.2,
+                      // the least that prints as a closed skin (0.6 = 3 layers if it is too
+                      // weak). Not 0: the glass edge would be open to rain and dust
 oled_win_w   = 31;    // visible window: active area 29.42 x 14.70 + ~0.8 per side
 oled_win_h   = 16.5;
 oled_win_dy  = 0;     // window centre relative to board centre (+ = up) (MEASURE)

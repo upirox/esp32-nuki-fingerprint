@@ -104,7 +104,7 @@ oled_pin_d   = 2.2;   // pegs that go into the 2.5 mm board holes (secure with h
 oled_pin_h   = 2.5;   // peg length beyond the board
 oled_hdr_w   = 21.5;  // groove for the header pins: 8 pins at 2.54 + margin
 oled_hdr_h   = 3.2;
-oled_hdr_side = -1;   // header on the bottom edge (-1) or the top edge (+1) (MEASURE)
+oled_hdr_side = 1;    // header on the top edge (+1, as on the module in use) or the bottom (-1)
 oled_hdr_top = 1.6;   // pin axis from that edge of the board (MEASURE)
 oled_hdr_d   = 0;     // groove depth into the skin: 0 = no groove (header pins trimmed flush
                       // with the board before soldering); 0.4 leaves 2 layers of skin

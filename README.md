@@ -45,7 +45,7 @@ Tested with **ESPHome 2026.10.1**, an ESP32-WROOM-32U DevKit (38 pin) and a **Nu
 
 - ESP32-WROOM-32U DevKit (38 pin) on a screw terminal expansion board, external antenna
 - Grow R503 fingerprint sensor
-- 1.3" 128 × 64 OLED, Adafruit 938 (SSD1306, same firmware as the 0.96" one): cut the two jumpers on the back for SPI; **CS must be wired to a GPIO**, not tied to GND; power on Vin (3.3 V)
+- 1.3" 128 × 64 OLED, 7-pin SPI module (35.5 × 33.6 board): these are usually SH1106, so set `model: "SH1106 128x64"` in the display block (with SSD1306 the image is shifted by 2 px); **CS must be wired to a GPIO**, not tied to GND
 - AM312 PIR (HW-740) with a **100 kΩ** pull-down (10 kΩ is too strong for its output)
 - 2 × passive buzzer modules ("low level trigger"), outdoor and indoor
 - WS2812B strip, 144 LEDs/m, 12 mm wide PCB (e.g. BTF-LIGHTING ECO), cut to 12 LEDs (330 Ω in series with DIN). The enclosure lid has a light box and a diffuser: by default a white PETG plug printed separately that fills the window flush with the lid face (or a 2 mm opal acrylic bar behind the window, or a flat printed one), so the LEDs show as one even bar instead of separate dots. For a 60 LEDs/m strip or an 8-LED stick change `led_n`/`led_pitch` in the enclosure and `num_leds` in the firmware.

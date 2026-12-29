@@ -28,6 +28,7 @@ use <oxid_logo.scad>
 // "screw_cap": one cap for the 503 screws (print 2)
 // "gasket":    TPU gasket (only with seal = "tpu")
 // "rj45_tray": old RJ45 tray (only with use_rj45)
+// "oled_test": the part of the plate around the display, to try the real module first
 // "all":       assembled preview (switch, cord and caps drawn in place: do NOT export)
 part = "all";
 
@@ -70,21 +71,34 @@ screw_boss_d = 11;    // boss on the back around the screw hole
 screw_boss_h = 2.3;   // < box_recess (2.5): it never touches the box rim
 
 /* [0.96" OLED display (25.2 x 26 board)] */
+// The display sits almost flush with the face: a pocket as big as the board
+// is cut into the back of the plate and leaves only a thin skin in front of
+// the glass (as in esp32-carrier-lab case v3, checked on the real module).
+// The glass rests on the skin, oled_skin mm behind the face; the window goes
+// through the skin with a 45° bevel; the header pins, which stick out in
+// front of the board, get a shallow groove; four pegs from the bottom of the
+// pocket go through the board holes (secure them with heat or glue).
 oled_x       = -16;   // board centre position (left column, above the reader)
 oled_y       = 16;
 oled_pcb_w   = 25.2;
 oled_pcb_h   = 26;
+oled_pcb_t   = 1.2;   // board thickness (preview and peg length)
+oled_clr     = 0.3;   // clearance per side in the pocket
+oled_skin    = 0.8;   // skin in front of the glass (4 layers of 0.2): glass -> face
 oled_win_w   = 23;    // visible window (active area ~21.7 x 10.9)
 oled_win_h   = 12.5;
 oled_win_dy  = 1.5;   // window centre relative to board centre (+ = towards the pins)
 oled_pin_dx  = 0.3;   // board (pins) moved this much to the RIGHT of the window, seen from
                       // the street: the screen sat 0.5 mm left in the window (checked)
-oled_glass_t = 1.7;   // glass thickness above the PCB = standoff height
+oled_glass_t = 1.7;   // glass + adhesive tape in front of the board
 oled_hole_dx = 22;    // board hole spacing, horizontal (measured on the real board)
 oled_hole_dy = 21.6;  //                   vertical
-oled_pin_d   = 1.7;   // pins that go into the board holes (secure with heat or glue)
-oled_pin_h   = 3.5;
-oled_post_d  = 4;
+oled_pin_d   = 1.7;   // pegs that go into the board holes (secure with heat or glue)
+oled_pin_h   = 2.5;   // peg length beyond the board
+oled_hdr_w   = 19;    // groove for the header pins: 7 pins at 2.54 + margin
+oled_hdr_h   = 3.2;
+oled_hdr_top = 2.2;   // pin axis from the top edge of the board
+oled_hdr_d   = 0.4;   // groove depth into the skin (0.4 mm = 2 layers of skin left in front)
 
 /* [R503 reader (M25 thread, 28 mm flange)] */
 r503_x       = -16;   // left column, below the display (same x as the display)
@@ -279,25 +293,41 @@ else echo(str("SCREWS: countersunk, ", plate_t + screw_boss_h - screw_head_c
                                    - (screw_head_d + screw_head_cl - screw_d)/2,
          " mm of plastic under the heads; plastic at the screw ", plate_t + screw_boss_h, " mm"));
 
+oled_bx = oled_x + oled_pin_dx;   // board centre
+oled_pocket = plate_t - oled_skin;
+
 module oled_window() {
+    // pocket for the board, from the back down to the skin
+    translate([oled_bx - oled_pcb_w/2 - oled_clr, oled_y - oled_pcb_h/2 - oled_clr, oled_skin])
+        cube([oled_pcb_w + 2*oled_clr, oled_pcb_h + 2*oled_clr, oled_pocket + 0.01]);
+    // window through the skin, 45° bevel towards the face (easier to read from the side)
     translate([oled_x, oled_y + oled_win_dy, -0.01])
     hull() {
-        // window with a bevelled edge towards the front (easier to read from the side)
         linear_extrude(0.01)
-            offset(1) square([oled_win_w + 2, oled_win_h + 2] - [2, 2], center = true);
-        translate([0, 0, plate_t])
+            offset(1) square([oled_win_w + 2*oled_skin, oled_win_h + 2*oled_skin] - [2, 2], center = true);
+        translate([0, 0, oled_skin + 0.01])
             linear_extrude(0.02)
                 offset(0.5) square([oled_win_w, oled_win_h] - [1, 1], center = true);
     }
+    // groove for the header pins
+    translate([oled_bx - oled_hdr_w/2, oled_y + oled_pcb_h/2 - oled_hdr_top - oled_hdr_h/2,
+               oled_skin - oled_hdr_d])
+        cube([oled_hdr_w, oled_hdr_h, oled_hdr_d + 0.02]);
 }
 
 module oled_mounts() {
+    // pegs from the bottom of the pocket through the board holes
     for (sx = [-1, 1], sy = [-1, 1])
-        translate([oled_x + oled_pin_dx + sx*oled_hole_dx/2, oled_y + sy*oled_hole_dy/2, plate_t]) {
-            cylinder(d = oled_post_d, h = oled_glass_t);
-            cylinder(d = oled_pin_d, h = oled_glass_t + oled_pin_h);
-        }
+        translate([oled_bx + sx*oled_hole_dx/2, oled_y + sy*oled_hole_dy/2, oled_skin - 0.01])
+            cylinder(d = oled_pin_d, h = oled_glass_t + oled_pcb_t + oled_pin_h + 0.01, $fn = 16);
 }
+
+module oled_preview() {
+    translate([oled_bx - oled_pcb_w/2, oled_y - oled_pcb_h/2, oled_skin + oled_glass_t])
+        color("navy", 0.6) cube([oled_pcb_w, oled_pcb_h, oled_pcb_t]);
+}
+echo(str("OLED: glass ", oled_skin, " mm behind the face; board back ",
+         oled_skin + oled_glass_t + oled_pcb_t - plate_t, " mm beyond the back of the plate"));
 
 module pir_boss() {
     translate([pir_x, pir_y, plate_t])
@@ -526,6 +556,12 @@ if (use_rj45 && part == "all") rj45_preview();
 if (seal == "tpu" && (part == "gasket" || part == "all")) color("DimGray") gasket();
 if (seal == "cord" && part == "all") color("Black") cord_preview();
 if (use_ms && part == "all") microswitch_preview();
+if (part == "all") oled_preview();
+if (part == "oled_test") intersection() {
+    plate();
+    translate([oled_bx - oled_pcb_w/2 - 3, oled_y - oled_pcb_h/2 - 3, -1])
+        cube([oled_pcb_w + 6, oled_pcb_h + 6, 1 + oled_skin + oled_glass_t + oled_pcb_t + oled_pin_h + 0.05]);
+}
 }
 echo(str("MICROSWITCH: body from ", ms_z0 - plate_t, " to ", ms_z0 + ms_L - plate_t,
          " mm behind the plate, terminals to ", ms_z0 + ms_L + 8 - plate_t,

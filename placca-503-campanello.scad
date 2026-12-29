@@ -1,9 +1,11 @@
 // ============================================================
 //  Custom plate for an Italian 503 wall box (3-module flush box)
-//  0.96" SPI OLED display | R503 fingerprint reader | AM312 PIR |
-//  doorbell push button | buzzer
-//  Tamper: lever microswitch pressed by the box wall + reed switch (magnet
-//  glued inside the box), in series
+//  1.3" SPI OLED display (Adafruit 938) | R503 fingerprint reader |
+//  AM312 PIR | doorbell push button | buzzer
+//  Layout seen from the street: display and reader on the top row (reader
+//  on the right), push button under the reader, PIR and buzzer at the
+//  bottom, tamper lever microswitch in the bottom-left corner of the box.
+//  Tamper: lever microswitch pressed by the box wall
 //  Perimeter seal: 2 mm rubber cord (nitrile or closed-cell silicone
 //  foam) pressed into a groove on the back (seal = "cord"), or a TPU
 //  gasket printed separately or as multi-material (seal = "tpu").
@@ -70,44 +72,48 @@ cap_mag_h    = 1;
 screw_boss_d = 11;    // boss on the back around the screw hole
 screw_boss_h = 2.3;   // < box_recess (2.5): it never touches the box rim
 
-/* [0.96" OLED display (25.2 x 26 board)] */
+/* [1.3" OLED display, Adafruit 938 (35 x 35 board, SSD1306)] */
 // The display sits almost flush with the face: a pocket as big as the board
 // is cut into the back of the plate and leaves only a thin skin in front of
-// the glass (as in esp32-carrier-lab case v3, checked on the real module).
-// The glass rests on the skin, oled_skin mm behind the face; the window goes
-// through the skin with a 45° bevel; the header pins, which stick out in
-// front of the board, get a shallow groove; four pegs from the bottom of the
-// pocket go through the board holes (secure them with heat or glue).
-oled_x       = -16;   // board centre position (left column, above the reader)
-oled_y       = 16;
-oled_pcb_w   = 25.2;
-oled_pcb_h   = 26;
-oled_pcb_t   = 1.2;   // board thickness (preview and peg length)
+// the glass (as in esp32-carrier-lab case v3, checked there on a 0.96"
+// module). The glass rests on the skin, oled_skin mm behind the face; the
+// window goes through the skin with a 45° bevel; the header pins, which stick
+// out in front of the board, get a shallow groove; four pegs from the bottom
+// of the pocket go through the board holes (secure them with heat or glue).
+// SPI: cut the two jumpers on the back of the board (I2C is the default).
+// Board figures are Adafruit's published ones: MEASURE the real module and
+// print part = "oled_test" before the whole plate.
+oled_x       = -17.3; // window centre, seen from the street (left of the reader)
+oled_y       = 13;    // board centre: same row as the reader
+oled_pcb_w   = 35;    // board (MEASURE)
+oled_pcb_h   = 35;
+oled_pcb_t   = 1.6;   // board thickness (peg length)
 oled_clr     = 0.3;   // clearance per side in the pocket
 oled_skin    = 0.8;   // skin in front of the glass (4 layers of 0.2): glass -> face
-oled_win_w   = 23;    // visible window (active area ~21.7 x 10.9)
-oled_win_h   = 12.5;
-oled_win_dy  = 1.5;   // window centre relative to board centre (+ = towards the pins)
-oled_pin_dx  = 0.3;   // board (pins) moved this much to the RIGHT of the window, seen from
-                      // the street: the screen sat 0.5 mm left in the window (checked)
-oled_glass_t = 1.7;   // glass + adhesive tape in front of the board
-oled_hole_dx = 22;    // board hole spacing, horizontal (measured on the real board)
-oled_hole_dy = 21.6;  //                   vertical
-oled_pin_d   = 1.7;   // pegs that go into the board holes (secure with heat or glue)
+oled_win_w   = 31;    // visible window: active area 29.42 x 14.70 + ~0.8 per side
+oled_win_h   = 16.5;
+oled_win_dy  = 0;     // window centre relative to board centre (+ = up) (MEASURE)
+oled_pin_dx  = 0;     // board moved this much to the RIGHT of the window, seen from
+                      // the street (MEASURE: active area vs board centre)
+oled_glass_t = 1.7;   // glass (1.45) + adhesive tape in front of the board (MEASURE)
+oled_hole_dx = 29.5;  // board hole spacing, horizontal
+oled_hole_dy = 29;    //                   vertical
+oled_pin_d   = 2.2;   // pegs that go into the 2.5 mm board holes (secure with heat or glue)
 oled_pin_h   = 2.5;   // peg length beyond the board
-oled_hdr_w   = 19;    // groove for the header pins: 7 pins at 2.54 + margin
+oled_hdr_w   = 21.5;  // groove for the header pins: 8 pins at 2.54 + margin
 oled_hdr_h   = 3.2;
-oled_hdr_top = 2.2;   // pin axis from the top edge of the board
+oled_hdr_side = -1;   // header on the bottom edge (-1) or the top edge (+1) (MEASURE)
+oled_hdr_top = 1.6;   // pin axis from that edge of the board (MEASURE)
 oled_hdr_d   = 0.4;   // groove depth into the skin (0.4 mm = 2 layers of skin left in front)
 
 /* [R503 reader (M25 thread, 28 mm flange)] */
-r503_x       = -16;   // left column, below the display (same x as the display)
-r503_y       = -14;
+r503_x       = 21;    // top row, right of the display; its nut (~32 mm) stays
+r503_y       = 13;    //  4 mm from the right 503 screw boss
 r503_hole_d  = 25.6;  // M25 thread clearance
 
 /* [AM312 PIR (~10 mm lens, 12 mm wide)] */
-pir_x        = 16;   // right column, above the push button (same x)
-pir_y        = 18;
+pir_x        = -2;   // bottom row, under the display, between buzzer and push button
+pir_y        = -17;
 pir_hole_d   = 10.8;  // the 10.5 mm lens cylinder goes in from the front (10.3 too tight once printed)
 pir_chamfer  = 0.5;   // 45° lead-in on the front face: removes the elephant foot of the
                       // first layers (front face is on the bed); hidden by the dome
@@ -115,20 +121,20 @@ pir_boss_h   = 3;     // centring ring behind the plate
 pir_boss_w   = 1.6;
 
 /* [Vandal-proof doorbell button (22 head, 19 hole, 14 thread, 27 depth)] */
-btn_x        = 16;   // right column, below the PIR
-btn_y        = -12;
+btn_x        = 21;   // under the reader (same x); nut (~24 mm) 2.5 mm from the reader nut
+btn_y        = -17.5;
 btn_hole_d   = 19.3;  // 19 mm mounting hole + clearance
 
 /* [Buzzer (32.5 x 13 module, hidden behind the plate)] */
-buzz_x        = -38;   // centre of the buzzer cylinder (top-left: ring ~4 mm from the box wall,
-buzz_y        = 20;    //  2 mm from the display board). Module PCB pointing RIGHT, over the back of
-                       //  the display (down it would hit the 503 screw column, left/up the box walls)
+buzz_x        = -20;   // centre of the buzzer cylinder: bottom row, left of the PIR, right of
+buzz_y        = -19;   //  the tamper microswitch fin. Point the module PCB UP or RIGHT
+                       //  (left is the microswitch, deeper in the box)
 buzz_d        = 12;    // buzzer cylinder diameter
 buzz_h        = 9.5;   // cylinder height above the PCB
 buzz_ring_h   = 6;     // height of the retaining ring
 buzz_ring_w   = 1.2;
 buzz_lift     = 8;     // the buzzer sits on a tube this much further from the plate,
-                       // so its PCB (bent pins underneath) clears the back of the OLED
+                       // so its PCB (bent pins underneath) clears the parts around it
 buzz_ledge    = 1.5;   // ledge the buzzer rests on (the tube is a sound channel)
 buzz_pcb_dir  = 1;     // (only for the optional post) the module can be turned freely:
                        // point its PCB DOWN, beside the display, away from the OLED wires
@@ -141,6 +147,7 @@ sound_hole_d  = 1.4;   // small sound holes
 sound_holes   = true;  // false = solid plate (much quieter sound)
 
 /* [Reed tamper switch (14 x 3.2 mm body, 14 mm leads)] */
+use_reed      = false; // removed: the lever microswitch alone does the tamper
 // The reed sits in a cradle on the back, parallel to the bottom edge of
 // the box. The magnet (6 x 2 mm) is glued to the inside wall of the box,
 // facing ONE END of the reed body.
@@ -161,18 +168,17 @@ box_depth    = 55;    // from the wall surface to the bottom of the box
 // The switch sits inside the box, against a fin printed on the back of the
 // plate, with its lever facing a side inner wall of the box. When the plate
 // is screwed on, the lever slides along the box rim and stays pressed by the
-// inner wall (ms_side): plate removed = lever released = alarm. Wired in series with
-// the reed. Cut the lever to ms_lever_over mm beyond the body and bend it so
+// inner wall (ms_side): plate removed = lever released = alarm. Cut the lever to ms_lever_over mm beyond the body and bend it so
 // that its tip stands ~4 mm off the body: test with a multimeter that it
 // clicks when pressed flat against a wall ms_wall_gap mm from the body.
 use_ms        = true;
-ms_side       = 1;      // 1 = right inner wall (top-right corner), -1 = left
+ms_side       = -1;     // 1 = right inner wall, -1 = left (bottom-left corner)
 ms_L          = 28;     // body length (along the depth of the box)
 ms_H          = 16;     // body height: lever side faces the box wall
 ms_T          = 10;     // body thickness (screws go through it)
-ms_y          = 13.5;   // centre of the body thickness (top-left corner of the box, seen from
-                        //  the back). 21.5 was too high: the screw heads on the fin hit the
-                        //  top wall of the box. Body bottom at 8.5: clear of the box screw column
+ms_y          = -24;    // centre of the body thickness: bottom-left corner of the box. Body from
+                        //  -29 to -19 (2 mm off the bottom wall), well below the box screw
+                        //  column; the fin is above the body, so its screw heads face up
 ms_wall_gap   = 4.5;    // lever face of the body to the box inner wall (1.5 was too tight: bend
                         //  the lever out so its tip still presses on the wall)
 ms_lever_over = 10;     // lever length beyond the front end of the body (cut it)
@@ -216,8 +222,8 @@ rj_post_y     = 21;     // posts at (rj_jack_x - 1, +/- rj_post_y)
 // the parts. [x, y, a] seen from the street; a = 0: the tie runs left-right
 // around the bridge, a = 90: up-down. Keep them clear of the R503 nut
 // (~34 mm) and of the display board: the tie needs ~4 mm on both exit sides.
-plate_ties = [[2.5, 20, 90],    // top, between display and PIR: the tie runs up-down
-              [37, -20, 0]];    // bottom-right, near the conduit, clear of the button nut
+plate_ties = [[-32, -10, 0],    // left, under the display, above the microswitch fin
+              [40, -22, 90]];   // bottom-right, near the conduit, clear of the button nut
 
 /* [Seal] */
 seal             = "cord";   // "cord" (rubber cord in the groove), "tpu" or "none"
@@ -310,7 +316,8 @@ module oled_window() {
                 offset(0.5) square([oled_win_w, oled_win_h] - [1, 1], center = true);
     }
     // groove for the header pins
-    translate([oled_bx - oled_hdr_w/2, oled_y + oled_pcb_h/2 - oled_hdr_top - oled_hdr_h/2,
+    translate([oled_bx - oled_hdr_w/2,
+               oled_y + oled_hdr_side*(oled_pcb_h/2 - oled_hdr_top) - oled_hdr_h/2,
                oled_skin - oled_hdr_d])
         cube([oled_hdr_w, oled_hdr_h, oled_hdr_d + 0.02]);
 }
@@ -535,7 +542,7 @@ difference() {
 oled_mounts();
 pir_boss();
 buzzer_mount();
-reed_cradle();
+if (use_reed) reed_cradle();
 if (use_ms) microswitch_fin();
 if (use_rj45) rj45_posts();
 for (t = plate_ties) plate_tie(t[0], t[1], len(t) > 2 ? t[2] : 0);

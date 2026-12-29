@@ -11,7 +11,7 @@ Tested with **ESPHome 2026.10.1**, an ESP32-WROOM-32U DevKit (38 pin) and a **Nu
 - **Full Nuki control from Home Assistant**: the ESP32 replaces the Nuki Bridge, so the lock is still a regular `lock` entity you can lock, unlock and open from the HA app, dashboards and automations, together with battery level, door sensor and Bluetooth signal. Changes made from the Nuki app or by hand show up immediately.
 - **Fingerprint unlock** (R503 reader) with a configurable confidence threshold and sensor password protection against swapping the sensor.
 - **Alarm after 3 wrong fingerprints**: reader locked for 15 minutes, siren, Home Assistant entities for notifications. The lockout survives reboots and power cuts.
-- **Tamper detection**: a lever microswitch and a reed switch **in series** behind the outdoor plate. Removing the plate (or cutting the cable) opens the circuit, disables the reader until it is reset from Home Assistant and sounds the siren. The microswitch is pressed mechanically by the wall box, so it cannot be fooled with a magnet held outside the plate, which would keep a reed alone closed; the reed stays as a second, independent sensor.
+- **Tamper detection**: a lever microswitch behind the outdoor plate, pressed mechanically by the inner wall of the wall box, so it cannot be fooled with a magnet held outside the plate. Removing the plate (or cutting the cable) opens the circuit, disables the reader until it is reset from Home Assistant and sounds the siren. (The first plate also had a reed switch in series; the current layout drops it.)
 - **OLED display** woken by a PIR sensor. It never shows whether the door is locked (it faces the street): the fingerprint sensor ring tells it instead, blue = locked, green = already unlocked (colours set in `substitutions`).
 - **LED status strip** indoors: green = locked, red = unlocked, yellow = moving, red slow blink = alarm (reader locked out or tamper), purple = jammed, blue = Nuki unreachable.
 - **Doorbell** push button with LED ring; double ding-dong on an indoor buzzer, plus a Home Assistant `event` entity.
@@ -25,7 +25,7 @@ Tested with **ESPHome 2026.10.1**, an ESP32-WROOM-32U DevKit (38 pin) and a **Nu
 | `nuki_fingerprint.yaml` | ESPHome configuration. Wiring is documented in the header. |
 | `common/base_config.yaml` | Shared ESPHome package: Wi-Fi, encrypted OTA/API, SNTP, diagnostics (its diagnostic entity names are still in Italian, since other devices share it). |
 | `common/secrets.example.yaml` | Secrets you need to provide (copy to `secrets.yaml`). |
-| `placca-503-campanello.scad` | OpenSCAD outdoor plate for an Italian 503 flush box (OLED, R503, PIR, push button, buzzer, reed, rubber cord seal). The OLED sits in a pocket on the back with its glass 0.8 mm behind the face (`part = "oled_test"` prints just that area to try the module). The two 503 screws are black M3.5 × 20 countersunk screws (ISO 14581 / DIN 965), flush in a 90° countersink backed by a boss on the back (optional: hidden under flush printed caps held by small magnets, `screw_caps = true`, `part = "screw_cap"`); OXID icon engraved bottom-right. A fin on the back holds the tamper lever microswitch (pressed by the inner wall of the box), and two cable-tie bridges hold the JST pigtail bundle (the old RJ45 tray is still available with `use_rj45`). |
+| `placca-503-campanello.scad` | OpenSCAD outdoor plate for an Italian 503 flush box (1.3" OLED, R503, PIR, push button, buzzer, rubber cord seal). Layout seen from the street: display and reader on the top row (reader on the right), push button under the reader, PIR and buzzer at the bottom, tamper microswitch in the bottom-left corner of the box. The OLED (Adafruit 938) sits in a pocket on the back with its glass 0.8 mm behind the face (`part = "oled_test"` prints just that area to try the module). The 0.96" layout with the reed is in the git history. The two 503 screws are black M3.5 × 20 countersunk screws (ISO 14581 / DIN 965), flush in a 90° countersink backed by a boss on the back (optional: hidden under flush printed caps held by small magnets, `screw_caps = true`, `part = "screw_cap"`); OXID icon engraved bottom-right. A fin on the back holds the tamper lever microswitch (pressed by the inner wall of the box), and two cable-tie bridges hold the JST pigtail bundle (the old RJ45 tray is still available with `use_rj45`). |
 | `scatola-esp32-interna.scad` | OpenSCAD indoor enclosure (144.8 × 257.2 × 36.6 mm): ESP32 terminal board, PowerBoost, LED strip with light box and diffuser, indoor buzzer, optional holder for three Wago 221-412 (`use_wago`), cable-tie bridges along the wire runs, separate 230 V bay and, at the bottom, a battery bay for the 3 × 18650 pack with its own screwed door (part `door`), split from the rest by a full-height wall. Lid and door are held by hidden 8 × 2 mm magnets: no screws on the front (`lid_fix`). Mounted next to an indoor wall socket: all cables come in through one opening in the right wall, split by a rib into a signal part and a 230 V part that leads into the bay through a closed channel with a cable tie (no mains in the outdoor box). |
 | `copricavo-503.scad` | OpenSCAD cable cover from the indoor 503 (BTicino Livinglight, 3 modules) to the ESP32 box: it sits on a pre-drilled blank in the leftmost module, climbs over the curved plate border and ends at the side opening of the box, with a divider between the 230 V cable and the ethernet cables. Box 20 mm to the left of the plate, its top edge 124.4 mm above the plate centre. Fixed with removable tape (it must come off before the plate). |
 | `copricavo-anteprima.png` | Front view and section of the cable cover. |
@@ -45,23 +45,22 @@ Tested with **ESPHome 2026.10.1**, an ESP32-WROOM-32U DevKit (38 pin) and a **Nu
 
 - ESP32-WROOM-32U DevKit (38 pin) on a screw terminal expansion board, external antenna
 - Grow R503 fingerprint sensor
-- SSD1306 0.96" OLED, 7-pin SPI version (**CS must be wired to a GPIO**, not tied to GND)
+- 1.3" 128 × 64 OLED, Adafruit 938 (SSD1306, same firmware as the 0.96" one): cut the two jumpers on the back for SPI; **CS must be wired to a GPIO**, not tied to GND; power on Vin (3.3 V)
 - AM312 PIR (HW-740) with a **100 kΩ** pull-down (10 kΩ is too strong for its output)
 - 2 × passive buzzer modules ("low level trigger"), outdoor and indoor
 - WS2812B strip, 144 LEDs/m, 12 mm wide PCB (e.g. BTF-LIGHTING ECO), cut to 12 LEDs (330 Ω in series with DIN). The enclosure lid has a light box and a diffuser: by default a white PETG plug printed separately that fills the window flush with the lid face (or a 2 mm opal acrylic bar behind the window, or a flat printed one), so the LEDs show as one even bar instead of separate dots. For a 60 LEDs/m strip or an 8-LED stick change `led_n`/`led_pitch` in the enclosure and `num_leds` in the firmware.
 - 19 mm vandal-proof push button with 3–6 V LED ring
 - Subminiature lever microswitch (20 × 10.8 × 6.5 mm, steel lever, C/NO/NC contacts; use C + NO)
-- Reed switch + 6 × 2 mm magnet, wired in series with the microswitch
 - Mean Well IRM-10-5 (5 V 2 A) with fuse, varistor and output capacitors, on an 80 × 40 mm perfboard (2 mm mounting holes at 76 × 36, M2 self-tapping screws) with screw terminals; keep at least 6 mm between the 230 V and the 5 V copper
 - Adafruit PowerBoost 1000C + single-cell Li-ion pack (3.7 V)
 
 ### Tamper switch wiring
 
 ```
-GPIO19 ──── microswitch C ──── microswitch NO ──── reed ──── GND
+GPIO19 ──── microswitch C ──── microswitch NO ──── GND
 ```
 
-Both contacts are closed while the plate is screwed on, so GPIO19 reads LOW. If either opens (plate removed, cable cut, microswitch released even with a magnet holding the reed) the input goes HIGH through the internal pull-up and the tamper alarm fires. The firmware sees a single contact, so no configuration change is needed when adding the microswitch.
+The contact is closed while the plate is screwed on, so GPIO19 reads LOW. If it opens (plate removed, cable cut) the input goes HIGH through the internal pull-up and the tamper alarm fires. The firmware sees a single contact: removing the reed of the first plate (it was in series) needs no configuration change, just join its two wires.
 
 ### Plate connections (JST pigtails)
 

@@ -116,7 +116,7 @@ r503_hole_d  = 25.6;  // M25 thread clearance
 
 /* [AM312 PIR (~10 mm lens, 12 mm wide)] */
 pir_x        = -2;   // bottom row, under the display, between buzzer and push button
-pir_y        = -17;
+pir_y        = -17.5; // same horizontal axis as the push button and the buzzer
 pir_hole_d   = 10.8;  // the 10.5 mm lens cylinder goes in from the front (10.3 too tight once printed)
 pir_chamfer  = 0.5;   // 45° lead-in on the front face: removes the elephant foot of the
                       // first layers (front face is on the bed); hidden by the dome
@@ -125,12 +125,12 @@ pir_boss_w   = 1.6;
 
 /* [Vandal-proof doorbell button (22 head, 19 hole, 14 thread, 27 depth)] */
 btn_x        = 21;   // under the reader (same x); nut (~24 mm) 2.5 mm from the reader nut
-btn_y        = -17.5;
+btn_y        = -17.5; // same axis as the PIR and the buzzer
 btn_hole_d   = 19.3;  // 19 mm mounting hole + clearance
 
 /* [Buzzer (32.5 x 13 module, hidden behind the plate)] */
 buzz_x        = -20;   // centre of the buzzer cylinder: bottom row, left of the PIR, right of
-buzz_y        = -19;   //  the tamper microswitch fin. Point the module PCB UP or RIGHT
+buzz_y        = -17.5; //  the tamper microswitch fin; same axis as PIR and button. Point the module PCB UP or RIGHT
                        //  (left is the microswitch, deeper in the box)
 buzz_d        = 12;    // buzzer cylinder diameter
 buzz_h        = 9.5;   // cylinder height above the PCB

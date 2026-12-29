@@ -72,7 +72,7 @@ cap_mag_h    = 1;
 screw_boss_d = 11;    // boss on the back around the screw hole
 screw_boss_h = 2.3;   // < box_recess (2.5): it never touches the box rim
 
-/* [1.3" OLED display, Adafruit 938 (35 x 35 board, SSD1306)] */
+/* [1.3" OLED display, Adafruit 938 (36 x 33 board, SSD1306)] */
 // The display sits almost flush with the face: a pocket as big as the board
 // is cut into the back of the plate and leaves only a thin skin in front of
 // the glass (as in esp32-carrier-lab case v3, checked there on a 0.96"
@@ -81,25 +81,26 @@ screw_boss_h = 2.3;   // < box_recess (2.5): it never touches the box rim
 // out in front of the board, get a shallow groove; four pegs from the bottom
 // of the pocket go through the board holes (secure them with heat or glue).
 // SPI: cut the two jumpers on the back of the board (I2C is the default).
-// Board figures are Adafruit's published ones: MEASURE the real module and
-// print part = "oled_test" before the whole plate.
+// Board figures measured on the module in hand (36 x 33, header on top, two
+// ears with holes at the bottom); print part = "oled_test" before the plate.
 oled_x       = -17.3; // window centre, seen from the street (left of the reader)
 oled_y       = 13;    // board centre: same row as the reader
-oled_pcb_w   = 35;    // board (MEASURE)
-oled_pcb_h   = 35;
-oled_pcb_t   = 1.6;   // board thickness (peg length)
+oled_pcb_w   = 36;    // board, measured on the module in hand (29/12/2026)
+oled_pcb_h   = 33;
+oled_pcb_t   = 1.6;   // board thickness (peg length), measured
 oled_clr     = 0.3;   // clearance per side in the pocket
 oled_skin    = 0.4;   // skin in front of the glass: glass -> face. 0.4 = 2 layers of 0.2,
                       // the least that prints as a closed skin (0.6 = 3 layers if it is too
                       // weak). Not 0: the glass edge would be open to rain and dust
 oled_win_w   = 31;    // visible window: active area 29.42 x 14.70 + ~0.8 per side
 oled_win_h   = 16.5;
-oled_win_dy  = 0;     // window centre relative to board centre (+ = up) (MEASURE)
+oled_win_dy  = -0.15; // window centre relative to board centre (+ = up): the active area
+                      // (14.7 high) ends 9 mm above the bottom edge of the board (measured)
 oled_pin_dx  = 0;     // board moved this much to the RIGHT of the window, seen from
-                      // the street (MEASURE: active area vs board centre)
-oled_glass_t = 1.7;   // glass (1.45) + adhesive tape in front of the board (MEASURE)
-oled_hole_dx = 29.5;  // board hole spacing, horizontal
-oled_hole_dy = 29;    //                   vertical
+                      // the street (active area taken as centred across the board)
+oled_glass_t = 1.4;   // glass + adhesive tape in front of the board (3.0 - 1.6, measured)
+oled_hole_dx = 30.5;  // board hole spacing, horizontal (measured)
+oled_hole_dy = 28;    //                   vertical (measured)
 oled_pin_d   = 2.2;   // pegs that go into the 2.5 mm board holes (secure with heat or glue)
 oled_pin_h   = 2.5;   // peg length beyond the board
 oled_hdr_w   = 21.5;  // groove for the header pins: 8 pins at 2.54 + margin

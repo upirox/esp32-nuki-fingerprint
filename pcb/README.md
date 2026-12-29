@@ -20,6 +20,7 @@ A single carrier board that replaces the parts the indoor box is built from toda
 | `tools/gen_schematic.py` | generator of the sheet. **The netlist is in this script** (`PARTS`): change it there and run `python3 pcb/tools/gen_schematic.py`, until the layout starts. After that the KiCad files become the source |
 | `tools/gen_bom.py`, `bom.csv` | BOM generator and the BOM for one board, with DigiKey MPNs |
 | `tools/gen_order.py`, `orders/` | purchase lists for N boards (Farnell, TME), see [`orders/README.md`](orders/README.md) |
+| `tools/gen_placement_sheet.py`, `placement-sheet.pdf` | A4 sheet for placing the SMD parts: board at 1:1 (print at 100 %) with pads, pin 1 marks, reference and value of each part; 2:1 page to read it; checklist by value |
 
 **How the sheet is drawn:** every connected pin has a short wire and a **net label**, so the connections are defined by the names. It is less pretty than a hand-drawn schematic, but every connection is explicit and the checks are reliable. Unused pins have a no-connect flag. The 3D model of the ESP32 module comes from Espressif's library: install "Espressif KiCad library" from KiCad's Plugin and Content Manager to see it.
 
